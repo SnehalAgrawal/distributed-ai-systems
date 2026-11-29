@@ -1,0 +1,27 @@
+{
+ "started": "20261129T070118Z",
+ "dev": false,
+ "valid_so_far": true,
+ "checks": {
+  "python": "3.12.13",
+  "python_ok": true,
+  "temporalio": "1.36.1",
+  "temporalio_ok": true,
+  "cli_sha256_ok": true,
+  "cli_version": "temporal version 1.10.1 (Server 1.32.2, UI 2.56.4)",
+  "cli_version_ok": true,
+  "power": "Now drawing from 'AC Power'",
+  "ac_power": true,
+  "load_average_1m": 2.06,
+  "ports_busy": [],
+  "ports_ok": true,
+  "freeze": {
+   "ok": true,
+   "mismatches": []
+  }
+ },
+ "only": null,
+ "platform": "macOS-26.7.3-arm64-arm-64bit",
+ "finished": "20261129T070727Z",
+ "load_average_1m_end": 1.14
+}

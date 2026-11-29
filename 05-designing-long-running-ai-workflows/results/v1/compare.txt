@@ -1,0 +1,30 @@
+20261129T064858Z  b4c0e13bb26e5da6eef3af04950cfdffe7c39094e418357f3ac5d8c7db09297b
+20261129T065508Z  4d4772f375f200b9dfd374c82d8265d9dca1c6af0bfbc1203e1a7256a0b7ce6b
+20261129T070118Z  b4c0e13bb26e5da6eef3af04950cfdffe7c39094e418357f3ac5d8c7db09297b
+  differs from 20261129T064858Z: 20261129T065508Z W5a
+timing across runs (min / max):
+  W10a.model_calls_in_window               5 / 5   [5, 5, 5]
+  W10a.pending_attempt                     6 / 6   [6, 6, 6]
+  W4a.kill_to_second_call_s                3.509 / 3.515   [3.509, 3.515, 3.515]
+  W4a.second_minus_first_call_s            3.526 / 3.531   [3.526, 3.531, 3.531]
+  W4b.kill_to_second_call_s                3.509 / 3.514   [3.509, 3.513, 3.514]
+  W4b.second_minus_first_call_s            3.526 / 3.53   [3.526, 3.529, 3.53]
+  W4c.kill_to_second_call_s                3.499 / 3.516   [3.499, 3.515, 3.516]
+  W4c.second_minus_first_call_s            3.518 / 3.533   [3.518, 3.533, 3.533]
+  W5a.attempt1_start_to_retry_s            4.721 / 4.742   [4.721, 4.739, 4.742]
+  W5a.kill_to_retry_s                      2.56 / 2.589   [2.571, 2.589, 2.56]
+  W5a.repaid_chunks                        4 / 5   [5, 4, 5]
+  W5a.resume_chunk                         15 / 16   [15, 16, 15]
+  W5b.attempt1_start_to_retry_s            4.728 / 4.742   [4.742, 4.733, 4.728]
+  W5b.kill_to_retry_s                      2.562 / 2.576   [2.562, 2.571, 2.576]
+  W5b.repaid_chunks                        20 / 20   [20, 20, 20]
+  W5b.resume_chunk                         0 / 0   [0, 0, 0]
+  W5c.attempt1_start_to_retry_s            11.001 / 11.016   [11.013, 11.001, 11.016]
+  W5c.kill_to_retry_s                      8.86 / 8.873   [8.87, 8.873, 8.86]
+  W5c.repaid_chunks                        19 / 19   [19, 19, 19]
+  W5c.resume_chunk                         1 / 1   [1, 1, 1]
+  W8c.calls_after_cancel                   6 / 7   [6, 7, 7]
+  W8c.total_calls                          16 / 17   [16, 17, 17]
+  W8d.calls_after_cancel                   30 / 30   [30, 30, 30]
+  W8d.total_calls                          40 / 40   [40, 40, 40]
+stable digests identical: False

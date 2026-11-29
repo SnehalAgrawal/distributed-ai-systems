@@ -1,0 +1,23 @@
+{
+  "_note": "Fictional customer and billing records, shared with Article #48's demo (06). Amounts in cents. Prices follow the series' fictional billing guide (Pro $25 a month per organization, so $300.00 a year).",
+  "case_id": "case-1203",
+  "customer": "org-birch",
+  "conversation": "conv-42",
+  "customer_message": "We were charged twice for our annual Pro renewal on 2 November. Please refund the duplicate.",
+  "invoice": {"id": "INV-1203", "customer": "org-birch", "description": "Pro plan, annual renewal", "date": "2026-11-02", "amount_cents": 30000},
+  "charges": [
+    {"id": "CH-7201", "invoice": "INV-1203", "customer": "org-birch", "date": "2026-11-02", "amount_cents": 30000, "status": "succeeded"},
+    {"id": "CH-7202", "invoice": "INV-1203", "customer": "org-birch", "date": "2026-11-02", "amount_cents": 30000, "status": "succeeded"}
+  ],
+  "refund": {"charge_id": "CH-7202", "amount_cents": 30000},
+  "auto_refund_limit_cents": 5000,
+  "reviewers": [
+    {"id": "fin-1", "role": "finance", "refund_limit_cents": 50000},
+    {"id": "fin-lead-1", "role": "finance_lead", "refund_limit_cents": 500000},
+    {"id": "sup-1", "role": "support", "refund_limit_cents": 0}
+  ],
+  "prompts": {
+    "summary-v3": {"steps": ["summarize_case"]},
+    "summary-v4": {"steps": ["extract_payments", "summarize_case"]}
+  }
+}

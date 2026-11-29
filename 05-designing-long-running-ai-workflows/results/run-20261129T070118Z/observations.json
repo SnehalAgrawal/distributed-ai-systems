@@ -1,0 +1,768 @@
+{
+ "W1": {
+  "error": null,
+  "stable": {
+   "messages": {
+    "ask_finance": 1,
+    "close_ticket": 1,
+    "confirmation": 1,
+    "escalation": 1,
+    "reminder": 1
+   },
+   "model_calls": 2,
+   "model_calls_by_task": {
+    "confirmation": 1,
+    "summary": 1
+   },
+   "refund_calls": [
+    "created"
+   ],
+   "refunds": [
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    }
+   ],
+   "result": "refunded",
+   "sequence": [
+    "WorkflowExecutionStarted",
+    "ActivityTaskScheduled:summarize_case",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:send_message:ask_finance",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "TimerFired",
+    "ActivityTaskScheduled:send_message:reminder",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "TimerFired",
+    "ActivityTaskScheduled:send_message:escalation",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "WorkflowExecutionSignaled:finance_decided",
+    "TimerCanceled",
+    "ActivityTaskScheduled:verify_approval",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:issue_refund",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "WorkflowExecutionSignaled:settled",
+    "TimerCanceled",
+    "ActivityTaskScheduled:draft_confirmation",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:send_message:confirmation",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "TimerFired",
+    "ActivityTaskScheduled:send_message:close_ticket",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "WorkflowExecutionCompleted"
+   ]
+  },
+  "timing": {
+   "scenario_s": 23.8
+  }
+ },
+ "W10a": {
+  "error": null,
+  "stable": {
+   "activity_task_failed": 0,
+   "pending_attempt_at_least_2": true,
+   "status": "RUNNING"
+  },
+  "timing": {
+   "model_calls_in_window": 5,
+   "pending_attempt": 6,
+   "scenario_s": 21.8
+  }
+ },
+ "W10b": {
+  "error": null,
+  "stable": {
+   "activity_task_failed": 1,
+   "handoffs": 1,
+   "model_calls": 1,
+   "result": {
+    "outcome": "handed_over"
+   },
+   "started_attempt": 1
+  },
+  "timing": {
+   "scenario_s": 2.0
+  }
+ },
+ "W10c": {
+  "error": null,
+  "stable": {
+   "activity_task_failed": 0,
+   "handoffs": 0,
+   "model_calls": 3,
+   "result": {
+    "attempt": 3,
+    "outcome": "summarized"
+   },
+   "started_attempt": 3
+  },
+  "timing": {
+   "scenario_s": 4.0
+  }
+ },
+ "W2a": {
+  "error": null,
+  "stable": {
+   "messages": {
+    "ask_finance": 1,
+    "close_ticket": 1,
+    "confirmation": 1,
+    "escalation": 1,
+    "reminder": 1
+   },
+   "model_calls": 2,
+   "model_calls_by_task": {
+    "confirmation": 1,
+    "summary": 1
+   },
+   "refund_calls": [
+    "created"
+   ],
+   "refunds": [
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    }
+   ],
+   "result": "refunded",
+   "sequence": [
+    "WorkflowExecutionStarted",
+    "ActivityTaskScheduled:summarize_case",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:send_message:ask_finance",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "TimerFired",
+    "ActivityTaskScheduled:send_message:reminder",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "TimerFired",
+    "ActivityTaskScheduled:send_message:escalation",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "WorkflowExecutionSignaled:finance_decided",
+    "TimerCanceled",
+    "ActivityTaskScheduled:verify_approval",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:issue_refund",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "WorkflowExecutionSignaled:settled",
+    "TimerCanceled",
+    "ActivityTaskScheduled:draft_confirmation",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:send_message:confirmation",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "TimerFired",
+    "ActivityTaskScheduled:send_message:close_ticket",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "WorkflowExecutionCompleted"
+   ],
+   "summary_calls_after_kill": 0,
+   "timer_fired_before_second_worker": true
+  },
+  "timing": {
+   "scenario_s": 33.7
+  }
+ },
+ "W2b": {
+  "error": null,
+  "stable": {
+   "approval_status": 200,
+   "escalation_sent": false,
+   "messages": {
+    "ask_finance": 1,
+    "close_ticket": 1,
+    "confirmation": 1,
+    "reminder": 1
+   },
+   "model_calls": 2,
+   "model_calls_by_task": {
+    "confirmation": 1,
+    "summary": 1
+   },
+   "recorded_while_down": [
+    "TimerFired",
+    "WorkflowExecutionSignaled:finance_decided"
+   ],
+   "refund_calls": [
+    "created"
+   ],
+   "refunds": [
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    }
+   ],
+   "result": "refunded",
+   "sequence": [
+    "WorkflowExecutionStarted",
+    "ActivityTaskScheduled:summarize_case",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:send_message:ask_finance",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "TimerFired",
+    "ActivityTaskScheduled:send_message:reminder",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "TimerFired",
+    "WorkflowExecutionSignaled:finance_decided",
+    "ActivityTaskScheduled:verify_approval",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:issue_refund",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "WorkflowExecutionSignaled:settled",
+    "TimerCanceled",
+    "ActivityTaskScheduled:draft_confirmation",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:send_message:confirmation",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "WorkflowExecutionSignaled:customer_replied",
+    "TimerCanceled",
+    "ActivityTaskScheduled:send_message:close_ticket",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "WorkflowExecutionCompleted"
+   ]
+  },
+  "timing": {
+   "scenario_s": 16.9
+  }
+ },
+ "W4a": {
+  "error": null,
+  "stable": {
+   "messages": {
+    "ask_finance": 1,
+    "close_ticket": 1,
+    "confirmation": 1
+   },
+   "model_calls": 2,
+   "model_calls_by_task": {
+    "confirmation": 1,
+    "summary": 1
+   },
+   "refund_calls": [
+    "created",
+    "repeat"
+   ],
+   "refund_started_attempt": 2,
+   "refunds": [
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    }
+   ],
+   "result": "refunded",
+   "workflow_saw_repeat": true
+  },
+  "timing": {
+   "kill_to_second_call_s": 3.515,
+   "scenario_s": 15.8,
+   "second_minus_first_call_s": 3.531
+  }
+ },
+ "W4b": {
+  "error": null,
+  "stable": {
+   "messages": {
+    "ask_finance": 1,
+    "close_ticket": 1,
+    "confirmation": 1
+   },
+   "model_calls": 2,
+   "model_calls_by_task": {
+    "confirmation": 1,
+    "summary": 1
+   },
+   "refund_calls": [
+    "created",
+    "created"
+   ],
+   "refund_started_attempt": 2,
+   "refunds": [
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    },
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    }
+   ],
+   "result": "refunded",
+   "workflow_saw_repeat": false
+  },
+  "timing": {
+   "kill_to_second_call_s": 3.514,
+   "scenario_s": 15.8,
+   "second_minus_first_call_s": 3.53
+  }
+ },
+ "W4c": {
+  "error": null,
+  "stable": {
+   "messages": {
+    "ask_finance": 1,
+    "close_ticket": 1,
+    "confirmation": 1
+   },
+   "model_calls": 2,
+   "model_calls_by_task": {
+    "confirmation": 1,
+    "summary": 1
+   },
+   "refund_calls": [
+    "created",
+    "created"
+   ],
+   "refund_started_attempt": 2,
+   "refunds": [
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    },
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    }
+   ],
+   "result": "refunded",
+   "workflow_saw_repeat": false
+  },
+  "timing": {
+   "kill_to_second_call_s": 3.516,
+   "scenario_s": 15.8,
+   "second_minus_first_call_s": 3.533
+  }
+ },
+ "W5a": {
+  "error": null,
+  "stable": {
+   "attempt": 2,
+   "model_calls": 46,
+   "notes": 40,
+   "resume_in_1_to_20": true,
+   "resume_is_zero": false
+  },
+  "timing": {
+   "attempt1_start_to_retry_s": 4.742,
+   "kill_to_retry_s": 2.56,
+   "repaid_chunks": 5,
+   "resume_chunk": 15,
+   "scenario_s": 19.1
+  }
+ },
+ "W5b": {
+  "error": null,
+  "stable": {
+   "attempt": 2,
+   "model_calls": 61,
+   "notes": 40,
+   "resume_in_1_to_20": false,
+   "resume_is_zero": true
+  },
+  "timing": {
+   "attempt1_start_to_retry_s": 4.728,
+   "kill_to_retry_s": 2.576,
+   "repaid_chunks": 20,
+   "resume_chunk": 0,
+   "scenario_s": 20.9
+  }
+ },
+ "W5c": {
+  "error": null,
+  "stable": {
+   "attempt": 2,
+   "model_calls": 60,
+   "notes": 40,
+   "resume_in_1_to_20": true,
+   "resume_is_zero": false
+  },
+  "timing": {
+   "attempt1_start_to_retry_s": 11.016,
+   "kill_to_retry_s": 8.86,
+   "repaid_chunks": 19,
+   "resume_chunk": 1,
+   "scenario_s": 17.0
+  }
+ },
+ "W6a": {
+  "error": null,
+  "stable": {
+   "activities_scheduled": 0,
+   "failure": "RestrictedWorkflowAccessError: Cannot access datetime.datetime.now.__call__ from inside a workflow. If this is code from a module not used in a workflow or known to only be used deterministic",
+   "phase": "first run",
+   "status": "RUNNING"
+  },
+  "timing": {
+   "scenario_s": 3.9
+  }
+ },
+ "W6b": {
+  "error": null,
+  "stable": {
+   "activities_scheduled": 0,
+   "failure": "RestrictedWorkflowAccessError: Cannot access uuid.uuid4.__call__ from inside a workflow. If this is code from a module not used in a workflow or known to only be used deterministically from a",
+   "phase": "first run",
+   "status": "RUNNING"
+  },
+  "timing": {
+   "scenario_s": 3.9
+  }
+ },
+ "W6c": {
+  "error": null,
+  "stable": {
+   "activities_scheduled": 0,
+   "failure": "RestrictedWorkflowAccessError: Cannot access pathlib.Path.read_text.__call__ from inside a workflow. If this is code from a module not used in a workflow or known to only be used deterministi",
+   "phase": "first run",
+   "status": "RUNNING"
+  },
+  "timing": {
+   "scenario_s": 3.8
+  }
+ },
+ "W6control": {
+  "error": null,
+  "stable": {
+   "failure": null,
+   "phase": "after restart",
+   "result": {
+    "steps": [
+     "summarize_case"
+    ],
+    "version": "summary-v3"
+   },
+   "sequence": [
+    "WorkflowExecutionStarted",
+    "ActivityTaskScheduled:summarize_case",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "WorkflowExecutionSignaled:go",
+    "WorkflowExecutionCompleted"
+   ],
+   "status": "COMPLETED"
+  },
+  "timing": {
+   "scenario_s": 12.2
+  }
+ },
+ "W6d": {
+  "error": null,
+  "stable": {
+   "failure": "NondeterminismError: [TMPRL1100] Nondeterminism error: Activity type of scheduled event 'summarize_case' does not match activity type of activity command 'extract_payments'",
+   "phase": "after restart",
+   "sequence": [
+    "WorkflowExecutionStarted",
+    "ActivityTaskScheduled:summarize_case",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "WorkflowExecutionSignaled:go"
+   ],
+   "status": "RUNNING"
+  },
+  "timing": {
+   "scenario_s": 14.2
+  }
+ },
+ "W6e": {
+  "error": null,
+  "stable": {
+   "failure": "NondeterminismError: [TMPRL1100] Nondeterminism error: Activity type of scheduled event 'summarize_case' does not match activity type of activity command 'extract_payments'",
+   "phase": "after restart",
+   "sequence": [
+    "WorkflowExecutionStarted",
+    "ActivityTaskScheduled:summarize_case",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "WorkflowExecutionSignaled:go"
+   ],
+   "status": "RUNNING"
+  },
+  "timing": {
+   "scenario_s": 14.2
+  }
+ },
+ "W6f": {
+  "error": null,
+  "stable": {
+   "failure": null,
+   "phase": "after restart",
+   "result": {
+    "steps": [
+     "summarize_case"
+    ],
+    "version": "summary-v3"
+   },
+   "sequence": [
+    "WorkflowExecutionStarted",
+    "ActivityTaskScheduled:resolve_prompt",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:summarize_case",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "WorkflowExecutionSignaled:go",
+    "WorkflowExecutionCompleted"
+   ],
+   "status": "COMPLETED"
+  },
+  "timing": {
+   "scenario_s": 12.1
+  }
+ },
+ "W7d": {
+  "error": null,
+  "stable": {
+   "failure": null,
+   "fraud_check_ran": true,
+   "patch_marker": false,
+   "refunds": 1,
+   "result": "refunded",
+   "task_failures": 0
+  },
+  "timing": {
+   "scenario_s": 12.3
+  }
+ },
+ "W7e": {
+  "error": null,
+  "stable": {
+   "failure": null,
+   "fraud_check_ran": true,
+   "patch_marker": true,
+   "refunds": 1,
+   "result": "refunded",
+   "task_failures": 0
+  },
+  "timing": {
+   "scenario_s": 12.4
+  }
+ },
+ "W7f": {
+  "error": null,
+  "stable": {
+   "confirmations": 0,
+   "failure": "NondeterminismError: [TMPRL1100] Nondeterminism error: Activity type of scheduled event 'issue_refund' does not match activity type of activity command 'fraud_check'",
+   "fraud_check_ran": false,
+   "patch_marker": false,
+   "refunds": 1,
+   "status": "RUNNING",
+   "task_failures": 1
+  },
+  "timing": {
+   "scenario_s": 14.5
+  }
+ },
+ "W7g": {
+  "error": null,
+  "stable": {
+   "failure": null,
+   "fraud_check_ran": false,
+   "patch_marker": false,
+   "refunds": 1,
+   "result": "refunded",
+   "task_failures": 0
+  },
+  "timing": {
+   "scenario_s": 12.6
+  }
+ },
+ "W7offline": {
+  "error": null,
+  "stable": {
+   "W7a_v1": "ok",
+   "W7b_v2_unpatched": "NondeterminismError: Workflow activation completion failed: Failure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'issue_ref",
+   "W7c_v2_patched": "ok",
+   "W7h_none_to_24": "ok",
+   "W7i_24_to_none": "NondeterminismError: Workflow activation completion failed: Failure { failure: Some(Failure { message: \"[TMPRL1100] Nondeterminism error: No command scheduled for event HistoryEvent",
+   "W7j_24_to_12": "ok",
+   "control_24_on_24": "ok",
+   "control_none_on_none": "ok"
+  },
+  "timing": {
+   "scenario_s": 2.4
+  }
+ },
+ "W8a": {
+  "error": null,
+  "stable": {
+   "messages": {
+    "ask_finance": 1,
+    "cancelled_after_refund": 1,
+    "handoff": 1
+   },
+   "refunds": [
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    }
+   ],
+   "sequence_tail": [
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "WorkflowExecutionCancelRequested",
+    "TimerCanceled",
+    "ActivityTaskScheduled:send_message:handoff",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:send_message:cancelled_after_refund",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "WorkflowExecutionCanceled"
+   ],
+   "status": "CANCELED"
+  },
+  "timing": {
+   "scenario_s": 2.1
+  }
+ },
+ "W8b": {
+  "error": null,
+  "stable": {
+   "messages": {
+    "ask_finance": 1
+   },
+   "refunds": [
+    {
+     "amount_cents": 30000,
+     "charge_id": "CH-7202"
+    }
+   ],
+   "sequence_tail": [
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "WorkflowExecutionSignaled:finance_decided",
+    "TimerCanceled",
+    "ActivityTaskScheduled:verify_approval",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "ActivityTaskScheduled:issue_refund",
+    "ActivityTaskStarted",
+    "ActivityTaskCompleted",
+    "TimerStarted",
+    "WorkflowExecutionTerminated"
+   ],
+   "status": "TERMINATED"
+  },
+  "timing": {
+   "scenario_s": 2.0
+  }
+ },
+ "W8c": {
+  "error": null,
+  "stable": {
+   "all_chunks_paid": false,
+   "status": "CANCELED",
+   "stopped_early": true
+  },
+  "timing": {
+   "calls_after_cancel": 7,
+   "scenario_s": 5.6,
+   "total_calls": 17
+  }
+ },
+ "W8d": {
+  "error": null,
+  "stable": {
+   "all_chunks_paid": true,
+   "status": "CANCELED",
+   "stopped_early": false
+  },
+  "timing": {
+   "calls_after_cancel": 30,
+   "scenario_s": 6.0,
+   "total_calls": 40
+  }
+ },
+ "W9a": {
+  "error": null,
+  "stable": {
+   "messages": {
+    "ask_finance": 1,
+    "escalation": 1,
+    "expired": 1,
+    "reminder": 1
+   },
+   "model_calls": 1,
+   "model_calls_by_task": {
+    "summary": 1
+   },
+   "refund_calls": [],
+   "refunds": [],
+   "result": "expired"
+  },
+  "timing": {
+   "scenario_s": 23.6
+  }
+ },
+ "W9b-naive": {
+  "error": null,
+  "stable": {
+   "approvals_stored": 0,
+   "refunds": 1,
+   "result": "refunded",
+   "signal_recorded": true
+  },
+  "timing": {
+   "scenario_s": 2.1
+  }
+ },
+ "W9b-verified": {
+  "error": null,
+  "stable": {
+   "final_refunds": 1,
+   "i_refunds": 0,
+   "i_signal_recorded": false,
+   "i_status": 403,
+   "iii_refunds": 0,
+   "iii_rejected_message": [
+    "no such approval"
+   ],
+   "iii_signal_recorded": true,
+   "result": "refunded",
+   "valid_status": 200
+  },
+  "timing": {
+   "scenario_s": 3.2
+  }
+ }
+}

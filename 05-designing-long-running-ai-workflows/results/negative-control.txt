@@ -1,0 +1,70 @@
+run 20261129T070118Z  [NEGATIVE CONTROL]
+power: "Now drawing from 'AC Power'"; load average at start 2.06
+  PASS   firm      W1.1           refunded
+  PASS   firm      W1.2           2
+  PASS   firm      W1.3           [{'amount_cents': 30000, 'charge_id': 'CH-7202'}]
+  PASS   firm      W1.4           {'ask_finance': 1, 'close_ticket': 1, 'confirmation': 1, 'escalation': 1, 'reminder': 1}
+  PASS   firm      W1.5           ['TimerFired', 'TimerFired', 'TimerCanceled', 'TimerCanceled', 'TimerFired']
+  PASS   firm      W1.6           
+  PASS   firm      W2a.1          model calls 2
+  PASS   firm      W2a.2          {'ask_finance': 1, 'close_ticket': 1, 'confirmation': 1, 'escalation': 1, 'reminder': 1}
+  PASS   firm      W2a.3          
+  PASS   firm      W2a.4          
+  PASS   firm      W2b.0          precondition: ['TimerFired', 'WorkflowExecutionSignaled:finance_decided']
+  PASS   firm      W2b.1          
+  HELD   uncertain W2b.2          escalation sent: False
+  PASS   firm      W4.1 W4a       calls ['created', 'repeat'], attempt 2
+  FAIL   firm      W4.2 W4a       billing holds 1 refund(s)
+  PASS   firm      W4.3 W4a       
+  PASS   timing    W4.4 W4a       3.531 s
+  PASS   firm      W4.1 W4b       calls ['created', 'created'], attempt 2
+  PASS   firm      W4.2 W4b       billing holds 2 refund(s)
+  PASS   firm      W4.3 W4b       
+  PASS   timing    W4.4 W4b       3.53 s
+  PASS   firm      W4.1 W4c       calls ['created', 'created'], attempt 2
+  PASS   firm      W4.2 W4c       billing holds 2 refund(s)
+  PASS   firm      W4.3 W4c       
+  PASS   timing    W4.4 W4c       3.533 s
+  PASS   firm      W5.1           61
+  HELD   uncertain W5.2           resumed at chunk 15; model calls 46
+  PASS   firm      W5.2 range     1 <= resume <= 20, calls = 21 + 40 - resume
+  PASS   firm      W5.3           
+  PASS   timing    W5.4 W5a       kill to retry 2.56 s
+  PASS   timing    W5.4 W5b       kill to retry 2.576 s
+  PASS   timing    W5.4 W5c       attempt start to retry 11.016 s, kill to retry 8.86 s
+  PASS   firm      W6.1 W6a       RestrictedWorkflowAccessError: Cannot access datetime.datetime.now.__call__ from inside a workflow. If this is code from a module not used in a workflow or known to only be used deterministic
+  PASS   firm      W6.1 W6b       RestrictedWorkflowAccessError: Cannot access uuid.uuid4.__call__ from inside a workflow. If this is code from a module not used in a workflow or known to only be used deterministically from a
+  PASS   firm      W6.1 W6c       RestrictedWorkflowAccessError: Cannot access pathlib.Path.read_text.__call__ from inside a workflow. If this is code from a module not used in a workflow or known to only be used deterministi
+  PASS   firm      W6.2 W6d       NondeterminismError: [TMPRL1100] Nondeterminism error: Activity type of scheduled event 'summarize_case' does not match activity type of activity command 'extract_payments'
+  PASS   firm      W6.3 W6e       NondeterminismError: [TMPRL1100] Nondeterminism error: Activity type of scheduled event 'summarize_case' does not match activity type of activity command 'extract_payments'
+  PASS   firm      W6.4           {'steps': ['summarize_case'], 'version': 'summary-v3'}
+  PASS   firm      W6.5           
+  PASS   firm      W7a            ok
+  PASS   firm      W7b            NondeterminismError: Workflow activation completion failed: Failure { failure: Some(Failure { message: "[TMPRL1100] Nondeterminism error: Activity type of scheduled event 'issue_ref
+  PASS   firm      W7c            ok
+  PASS   firm      W7d            fraud_check ran: True
+  PASS   firm      W7e            fraud_check ran: True, marker True
+  PASS   firm      W7f            NondeterminismError: [TMPRL1100] Nondeterminism error: Activity type of scheduled event 'issue_refund' does not match activity type of activity command 'fraud_check'
+  PASS   firm      W7g            
+  PASS   firm      W7 controls    
+  FAIL   firm      W7h            ok
+  PASS   firm      W7i            NondeterminismError: Workflow activation completion failed: Failure { failure: Some(Failure { message: "[TMPRL1100] Nondeterminism error: No command scheduled for event HistoryEvent
+  HELD   uncertain W7j            ok
+  PASS   firm      W8a            {'ask_finance': 1, 'cancelled_after_refund': 1, 'handoff': 1}
+  PASS   firm      W8b            {'ask_finance': 1}
+  PASS   firm      W8c            calls after cancel 7
+  PASS   firm      W8d            calls after cancel 30
+  PASS   firm      W9a            {'ask_finance': 1, 'escalation': 1, 'expired': 1, 'reminder': 1}
+  PASS   firm      W9b i          
+  FAIL   firm      W9b ii         refunds 1
+  PASS   firm      W9b iii        rejected: ['no such approval']
+  PASS   firm      W10a           pending attempt 6
+  PASS   timing    W10a window    5 model calls in 20 s
+  PASS   firm      W10b           
+  PASS   firm      W10c           
+firm and timing: 56/59 pass; FAIL: W4.2 W4a, W7h, W9b ii
+uncertain: 3/3 held
+expected tracebacks (addendum 2): {'W10a': 5, 'W10b': 1, 'W10c': 2, 'W6a': 2, 'W6b': 2, 'W6c': 2, 'W8c': 1}
+timing: {"W10a": {"model_calls_in_window": 5, "pending_attempt": 6}, "W4a": {"kill_to_second_call_s": 3.515, "second_minus_first_call_s": 3.531}, "W4b": {"kill_to_second_call_s": 3.514, "second_minus_first_call_s": 3.53}, "W4c": {"kill_to_second_call_s": 3.516, "second_minus_first_call_s": 3.533}, "W5a": {"attempt1_start_to_retry_s": 4.742, "kill_to_retry_s": 2.56, "repaid_chunks": 5, "resume_chunk": 15}, "W5b": {"attempt1_start_to_retry_s": 4.728, "kill_to_retry_s": 2.576, "repaid_chunks": 20, "resume_chunk": 0}, "W5c": {"attempt1_start_to_retry_s": 11.016, "kill_to_retry_s": 8.86, "repaid_chunks": 19, "resume_chunk": 1}, "W8c": {"calls_after_cancel": 7, "total_calls": 17}, "W8d": {"calls_after_cancel": 30, "total_calls": 40}}
+stable digest: 32201f7d0885750223b795f2d4f6751aec04f2d7de872c79fd61c44b17c81071
+validity: VALID

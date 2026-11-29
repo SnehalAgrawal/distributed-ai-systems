@@ -1,0 +1,10 @@
+{
+  "frozen_at": "2026-11-29T06:09:06Z",
+  "note": "Inputs frozen before any demo code existed (python/ was empty).",
+  "sha256": {
+    "PROTOCOL.md": "e88c65047566273c50c2ec7b378606ef23cdb34abce53d9538432c727c4175c7",
+    "data/case.json": "0d0c8cad85517f8f4cb881ba99014dd38660bf2400e27870795c16ae551d4738",
+    "data/config.json": "32247b72efff5edac65db17332fc7357905b6ea063b07cf1980c3d27eb56b49b",
+    ".tools/temporal": "3aa75ebc866fc7a995a560b748546902ac294ae071121ef091ccff48d5bcd8be"
+  }
+}
