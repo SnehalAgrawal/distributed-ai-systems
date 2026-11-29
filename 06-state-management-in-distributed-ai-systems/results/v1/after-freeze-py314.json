@@ -1,0 +1,422 @@
+{
+ "E1": {
+  "memory": {
+   "a_restart_context_turns": 0,
+   "b_answer": "I don't have an address for the confirmation yet.",
+   "b_context_turns": 0
+  },
+  "store": {
+   "a_restart_context_turns": 16,
+   "b_answer": "The confirmation will go to finance@birch.example.",
+   "b_context_turns": 14
+  }
+ },
+ "E10": {
+  "blind_retry": {
+   "attempts": 2,
+   "copies": 2,
+   "first_attempt": "connection_closed",
+   "lookups": 0,
+   "outcome": "added"
+  },
+  "control": {
+   "attempts": 1,
+   "copies": 1,
+   "first_attempt": "ok",
+   "lookups": 0,
+   "outcome": "added"
+  },
+  "delete_conversation_only": {
+   "conversation_exists": false,
+   "items_held": 12
+  },
+  "delete_items_then_conversation": {
+   "conversation_exists": false,
+   "items_held": 0
+  },
+  "list_then_add": {
+   "attempts": 1,
+   "copies": 1,
+   "first_attempt": "connection_closed",
+   "lookups": 1,
+   "outcome": "found_after_lookup"
+  }
+ },
+ "E2": {
+  "append": {
+   "a_message_held": true,
+   "b_context_turns": 12,
+   "b_message_held": true,
+   "b_outcome": "written_after_conflict",
+   "conflicts": 1,
+   "max_concurrent_runs": 0,
+   "model_calls": 2,
+   "seqs_contiguous": true,
+   "turns_held": 16
+  },
+  "control_sequential_rewrite": {
+   "a_message_held": true,
+   "b_context_turns": 14,
+   "b_message_held": true,
+   "b_outcome": "written",
+   "conflicts": 0,
+   "max_concurrent_runs": 0,
+   "model_calls": 2,
+   "seqs_contiguous": true,
+   "turns_held": 16
+  },
+  "rewrite": {
+   "a_message_held": false,
+   "b_context_turns": 12,
+   "b_message_held": true,
+   "b_outcome": "written",
+   "conflicts": 0,
+   "max_concurrent_runs": 0,
+   "model_calls": 2,
+   "seqs_contiguous": true,
+   "turns_held": 14
+  },
+  "serialize_enqueue": {
+   "a_message_held": true,
+   "b_context_turns": 14,
+   "b_message_held": true,
+   "b_outcome": "completed",
+   "conflicts": 0,
+   "max_concurrent_runs": 1,
+   "model_calls": 2,
+   "seqs_contiguous": true,
+   "turns_held": 16
+  },
+  "serialize_reject": {
+   "a_message_held": true,
+   "b_context_turns": null,
+   "b_message_held": false,
+   "b_outcome": "rejected",
+   "conflicts": 0,
+   "max_concurrent_runs": 1,
+   "model_calls": 1,
+   "seqs_contiguous": true,
+   "turns_held": 14
+  }
+ },
+ "E3": {
+  "blind": {
+   "covers_to": 12,
+   "final_version": 3,
+   "model_calls": 1,
+   "refusals": 0,
+   "summary_has_phone": true,
+   "worker_outcome": "written"
+  },
+  "busy_cap": {
+   "covers_to": 12,
+   "final_version": 4,
+   "model_calls": 3,
+   "refusals": 3,
+   "summary_has_phone": true,
+   "worker_outcome": "gave_up"
+  },
+  "checked_drop": {
+   "covers_to": 12,
+   "final_version": 2,
+   "model_calls": 1,
+   "refusals": 1,
+   "summary_has_phone": false,
+   "worker_outcome": "dropped"
+  },
+  "checked_recompute": {
+   "covers_to": 12,
+   "final_version": 3,
+   "model_calls": 2,
+   "refusals": 1,
+   "summary_has_phone": false,
+   "worker_outcome": "written_after_retry"
+  },
+  "control": {
+   "covers_to": 12,
+   "final_version": 2,
+   "model_calls": 1,
+   "refusals": 0,
+   "summary_has_phone": true,
+   "worker_outcome": "written"
+  }
+ },
+ "E4": {
+  "check_then_insert": {
+   "checks_found_none": 2,
+   "deliveries": 2,
+   "executions": 2,
+   "model_calls": 2,
+   "notes_held": 5,
+   "second_write": "ok",
+   "sets_held": 2
+  },
+  "control_single": {
+   "deliveries": 1,
+   "executions": 1,
+   "model_calls": 1,
+   "notes_held": 2,
+   "sets_held": 1
+  },
+  "none": {
+   "deliveries": 2,
+   "executions": 2,
+   "model_calls": 2,
+   "notes_held": 5,
+   "second_write": "ok",
+   "sets_held": 2
+  },
+  "unique": {
+   "deliveries": 2,
+   "executions": 2,
+   "model_calls": 2,
+   "notes_held": 2,
+   "second_write": "already_derived",
+   "sets_held": 1
+  }
+ },
+ "E5": {
+  "conditional": {
+   "final_has_phone": false,
+   "r_first": "ok",
+   "w_write": "refused"
+  },
+  "lease_killed": {
+   "claim_at_0": "refused",
+   "claim_at_29": "refused",
+   "claim_at_30": "ok",
+   "new_token": 2
+  },
+  "lock_held": {
+   "final_has_phone": false,
+   "r_first": "locked",
+   "r_retry": "ok",
+   "w_write": "ok"
+  },
+  "lock_killed": {
+   "final_has_phone": false,
+   "final_version": 2,
+   "r_first": "ok"
+  }
+ },
+ "E6": {
+  "control_in_lease": {
+   "a_memory_write": "ok",
+   "a_record_write": "ok",
+   "b_claim": "refused",
+   "b_token": null,
+   "disagree": false,
+   "memory_by": "A",
+   "memory_notes": 2,
+   "record_by": "A"
+  },
+  "fenced": {
+   "a_memory_write": "stale_token",
+   "a_record_write": "refused",
+   "b_claim": "ok",
+   "b_token": 2,
+   "disagree": false,
+   "memory_by": "B",
+   "memory_notes": 3,
+   "record_by": "B"
+  },
+  "fenced_early": {
+   "a_memory_write": "ok",
+   "a_notes_seen_before_b": true,
+   "a_record_write": "refused",
+   "b_claim": "ok",
+   "b_token": 2,
+   "disagree": false,
+   "memory_by": "B",
+   "memory_notes": 3,
+   "record_by": "B"
+  },
+  "lease_only": {
+   "a_memory_write": "ok",
+   "a_record_write": "ok",
+   "b_claim": "ok",
+   "b_token": 2,
+   "disagree": false,
+   "memory_by": "A",
+   "memory_notes": 2,
+   "record_by": "A"
+  },
+  "own_check": {
+   "a_memory_write": "ok",
+   "a_record_write": "refused",
+   "b_claim": "ok",
+   "b_token": 2,
+   "disagree": true,
+   "memory_by": "A",
+   "memory_notes": 2,
+   "record_by": "B"
+  }
+ },
+ "E7": {
+  "summary_only": {
+   "answer": "The confirmation will go to billing@birch.example.",
+   "tail_turns": 0
+  },
+  "summary_plus_tail": {
+   "answer": "The confirmation will go to finance@birch.example.",
+   "tail_turns": 2
+  }
+ },
+ "E8": {
+  "before": {
+   "holders": [
+    "cache",
+    "chunks",
+    "evalset",
+    "memory",
+    "provider",
+    "summary",
+    "transcript"
+   ],
+   "raw_bytes_in": [
+    "memory.db",
+    "provider.db",
+    "store.db"
+   ]
+  },
+  "bg_blind": {
+   "holders": [
+    "summary"
+   ],
+   "raw_bytes_in": [
+    "memory.db",
+    "provider.db",
+    "store.db"
+   ],
+   "worker_outcome": "written"
+  },
+  "bg_checked": {
+   "holders": [],
+   "raw_bytes_in": [
+    "memory.db",
+    "provider.db",
+    "store.db"
+   ],
+   "worker_outcome": "dropped"
+  },
+  "customer_id": {
+   "erase": {
+    "conversations": [
+     "conv-42"
+    ],
+    "steps": [
+     "transcript",
+     "cache by key prefix",
+     "memory by user"
+    ]
+   },
+   "holders": [
+    "chunks",
+    "evalset",
+    "provider",
+    "summary"
+   ],
+   "raw_bytes_in": [
+    "memory.db",
+    "provider.db",
+    "store.db"
+   ]
+  },
+  "lineage": {
+   "erase": {
+    "conversations": [
+     "conv-42"
+    ],
+    "steps": [
+     "transcript",
+     "summary",
+     "chunks",
+     "cache by source",
+     "memory by conversation",
+     "evalset by source",
+     "provider items, then conversation"
+    ]
+   },
+   "holders": [],
+   "raw_bytes_in": [
+    "memory.db",
+    "provider.db",
+    "store.db"
+   ]
+  },
+  "rebuild_no_tombstone": {
+   "holders": [
+    "chunks",
+    "export"
+   ],
+   "raw_bytes_in": [
+    "memory.db",
+    "provider.db",
+    "store.db"
+   ],
+   "rebuild": {
+    "chunks": 6,
+    "rebuilt_from_source": 0
+   }
+  },
+  "rebuild_tombstone": {
+   "holders": [
+    "export"
+   ],
+   "raw_bytes_in": [
+    "memory.db",
+    "provider.db",
+    "store.db"
+   ],
+   "rebuild": {
+    "chunks": 6,
+    "rebuilt_from_source": 1
+   }
+  },
+  "transcript_only": {
+   "erase": {
+    "conversations": [
+     "conv-42"
+    ],
+    "steps": [
+     "transcript"
+    ]
+   },
+   "holders": [
+    "cache",
+    "chunks",
+    "evalset",
+    "memory",
+    "provider",
+    "summary"
+   ],
+   "raw_bytes_in": [
+    "memory.db",
+    "provider.db",
+    "store.db"
+   ]
+  }
+ },
+ "E9": {
+  "no_row": {
+   "assistant_row": "absent",
+   "client_chunks": 3,
+   "sweep_at_20": 0,
+   "turns_held": 15
+  },
+  "row": {
+   "client_chunks": 3,
+   "final_status": "interrupted",
+   "partial_content": "The confirmation will",
+   "sweep_at_20": 1,
+   "sweep_at_5": 0,
+   "turns_held": 16
+  }
+ },
+ "environment": {
+  "macos": "26.7.3",
+  "python": "3.14.7",
+  "secure_delete_default": 0,
+  "sqlite": "3.53.4"
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "tenant_id": "org-birch",
+  "user_id": "u-birch-7",
+  "conversation_id": "conv-42",
+  "case_id": "case-1203",
+  "provider_conversation_id": "pconv-42",
+  "phone": "555-0142",
+  "redaction_marker": "[removed]",
+  "ports": {"memory": 8671, "provider": 8672, "test_memory": 8676, "test_provider": 8677},
+  "clock_start": 1764400000,
+  "lease_seconds": 30,
+  "heartbeat_stale_seconds": 15,
+  "recompute_cap": 3,
+  "stream_chunks_before_kill": 3
+}

@@ -1,0 +1,6 @@
+{
+ "overrides": {
+  "C131": ["chunks", "export"],
+  "C132": ["export"]
+ }
+}

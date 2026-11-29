@@ -1,0 +1,8 @@
+{
+ "frozen_at_utc": "2026-11-29T06:38:10Z",
+ "note": "taken after the v1 delegated review and before any v2 code change",
+ "sha256": {
+  "PROTOCOL-ADDENDUM-2.md": "74f580601dbad7cd625764c82005386f4fe98e4d3e17b0fd54a17df2fe0a7932",
+  "data/predictions-addendum-2.json": "0e2b708c8c0820c2f38adb7d470e18c5358a8234b39b7b6efd7a2164a55d95e4"
+ }
+}

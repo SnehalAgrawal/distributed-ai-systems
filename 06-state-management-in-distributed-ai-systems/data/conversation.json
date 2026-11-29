@@ -1,0 +1,31 @@
+{
+  "conversation_id": "conv-42",
+  "turns": [
+    {"seq": 1, "role": "user", "content": "We were charged twice for our annual Pro renewal, invoice INV-1203."},
+    {"seq": 2, "role": "assistant", "content": "I can see two charges of $300.00 for INV-1203: CH-7201 and CH-7202."},
+    {"seq": 3, "role": "user", "content": "Please refund the duplicate, CH-7202. If you need me, my number is 555-0142."},
+    {"seq": 4, "role": "assistant", "content": "I've opened case case-1203 to refund CH-7202. Refunds above my limit go to finance for approval."},
+    {"seq": 5, "role": "user", "content": "How long does approval take?"},
+    {"seq": 6, "role": "assistant", "content": "Finance usually decides within two business days."},
+    {"seq": 7, "role": "user", "content": "Will we get a confirmation?"},
+    {"seq": 8, "role": "assistant", "content": "Yes. I'll send the confirmation to billing@birch.example when the refund is issued."},
+    {"seq": 9, "role": "user", "content": "Was the October invoice charged twice too?"},
+    {"seq": 10, "role": "assistant", "content": "No. INV-1103 for October was charged once."},
+    {"seq": 11, "role": "user", "content": "Thanks, that's all for now."},
+    {"seq": 12, "role": "assistant", "content": "You're welcome. I'll update case-1203 when finance decides."}
+  ],
+  "summary_v1": {"text": "Duplicate charge on INV-1203; refund CH-7202 (case-1203). Phone: 555-0142. Confirmation to billing@birch.example. Covers turns 1-12.", "covers_from": 1, "covers_to": 12},
+  "messages": {
+    "correction": "Please send the confirmation to finance@birch.example instead.",
+    "question": "Where will the confirmation go?",
+    "tab_a": "Please also check the November invoice.",
+    "tab_b": "Can you call me instead of emailing?",
+    "thanks": "Thanks."
+  },
+  "cached_reply": {"question": "Can you call me about the refund?", "answer": "Yes. We'll call you at 555-0142 when finance decides."},
+  "person_edits": [
+    "Agent note: finance has the case.",
+    "Agent note: customer asked for a call.",
+    "Agent note: approval expected tomorrow."
+  ]
+}

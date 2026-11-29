@@ -1,0 +1,812 @@
+{
+ "negative_control": {
+  "C007": 16,
+  "C105": "ok"
+ },
+ "checks": [
+  {
+   "id": "C001",
+   "path": "E1.memory.b_context_turns",
+   "expect": 0
+  },
+  {
+   "id": "C002",
+   "path": "E1.memory.b_answer",
+   "expect": "I don't have an address for the confirmation yet."
+  },
+  {
+   "id": "C003",
+   "path": "E1.memory.a_restart_context_turns",
+   "expect": 0
+  },
+  {
+   "id": "C004",
+   "path": "E1.store.b_context_turns",
+   "expect": 14
+  },
+  {
+   "id": "C005",
+   "path": "E1.store.b_answer",
+   "expect": "The confirmation will go to finance@birch.example."
+  },
+  {
+   "id": "C006",
+   "path": "E1.store.a_restart_context_turns",
+   "expect": 16
+  },
+  {
+   "id": "C007",
+   "path": "E2.rewrite.turns_held",
+   "expect": 14
+  },
+  {
+   "id": "C008",
+   "path": "E2.rewrite.a_message_held",
+   "expect": false
+  },
+  {
+   "id": "C009",
+   "path": "E2.rewrite.b_message_held",
+   "expect": true
+  },
+  {
+   "id": "C010",
+   "path": "E2.rewrite.conflicts",
+   "expect": 0
+  },
+  {
+   "id": "C011",
+   "path": "E2.rewrite.model_calls",
+   "expect": 2
+  },
+  {
+   "id": "C012",
+   "path": "E2.append.turns_held",
+   "expect": 16
+  },
+  {
+   "id": "C013",
+   "path": "E2.append.a_message_held",
+   "expect": true
+  },
+  {
+   "id": "C014",
+   "path": "E2.append.b_message_held",
+   "expect": true
+  },
+  {
+   "id": "C015",
+   "path": "E2.append.conflicts",
+   "expect": 1
+  },
+  {
+   "id": "C016",
+   "path": "E2.append.b_context_turns",
+   "expect": 12
+  },
+  {
+   "id": "C017",
+   "path": "E2.append.seqs_contiguous",
+   "expect": true
+  },
+  {
+   "id": "C018",
+   "path": "E2.serialize_reject.b_outcome",
+   "expect": "rejected"
+  },
+  {
+   "id": "C019",
+   "path": "E2.serialize_reject.model_calls",
+   "expect": 1
+  },
+  {
+   "id": "C020",
+   "path": "E2.serialize_reject.turns_held",
+   "expect": 14
+  },
+  {
+   "id": "C021",
+   "path": "E2.serialize_enqueue.b_outcome",
+   "expect": "completed"
+  },
+  {
+   "id": "C022",
+   "path": "E2.serialize_enqueue.b_context_turns",
+   "expect": 14
+  },
+  {
+   "id": "C023",
+   "path": "E2.serialize_enqueue.turns_held",
+   "expect": 16
+  },
+  {
+   "id": "C024",
+   "path": "E2.serialize_enqueue.model_calls",
+   "expect": 2
+  },
+  {
+   "id": "C025",
+   "path": "E2.serialize_enqueue.max_concurrent_runs",
+   "expect": 1
+  },
+  {
+   "id": "C026",
+   "path": "E2.control_sequential_rewrite.turns_held",
+   "expect": 16
+  },
+  {
+   "id": "C027",
+   "path": "E3.blind.worker_outcome",
+   "expect": "written"
+  },
+  {
+   "id": "C028",
+   "path": "E3.blind.summary_has_phone",
+   "expect": true
+  },
+  {
+   "id": "C029",
+   "path": "E3.blind.final_version",
+   "expect": 3
+  },
+  {
+   "id": "C030",
+   "path": "E3.blind.model_calls",
+   "expect": 1
+  },
+  {
+   "id": "C031",
+   "path": "E3.checked_drop.worker_outcome",
+   "expect": "dropped"
+  },
+  {
+   "id": "C032",
+   "path": "E3.checked_drop.summary_has_phone",
+   "expect": false
+  },
+  {
+   "id": "C033",
+   "path": "E3.checked_drop.final_version",
+   "expect": 2
+  },
+  {
+   "id": "C034",
+   "path": "E3.checked_drop.model_calls",
+   "expect": 1
+  },
+  {
+   "id": "C035",
+   "path": "E3.checked_drop.refusals",
+   "expect": 1
+  },
+  {
+   "id": "C036",
+   "path": "E3.checked_drop.covers_to",
+   "expect": 12
+  },
+  {
+   "id": "C037",
+   "path": "E3.checked_recompute.worker_outcome",
+   "expect": "written_after_retry"
+  },
+  {
+   "id": "C038",
+   "path": "E3.checked_recompute.summary_has_phone",
+   "expect": false
+  },
+  {
+   "id": "C039",
+   "path": "E3.checked_recompute.final_version",
+   "expect": 3
+  },
+  {
+   "id": "C040",
+   "path": "E3.checked_recompute.model_calls",
+   "expect": 2
+  },
+  {
+   "id": "C041",
+   "path": "E3.checked_recompute.refusals",
+   "expect": 1
+  },
+  {
+   "id": "C042",
+   "path": "E3.checked_recompute.covers_to",
+   "expect": 12
+  },
+  {
+   "id": "C043",
+   "path": "E3.busy_cap.worker_outcome",
+   "expect": "gave_up"
+  },
+  {
+   "id": "C044",
+   "path": "E3.busy_cap.final_version",
+   "expect": 4
+  },
+  {
+   "id": "C045",
+   "path": "E3.busy_cap.model_calls",
+   "expect": 3
+  },
+  {
+   "id": "C046",
+   "path": "E3.busy_cap.refusals",
+   "expect": 3
+  },
+  {
+   "id": "C047",
+   "path": "E3.control.worker_outcome",
+   "expect": "written"
+  },
+  {
+   "id": "C048",
+   "path": "E3.control.final_version",
+   "expect": 2
+  },
+  {
+   "id": "C049",
+   "path": "E3.control.model_calls",
+   "expect": 1
+  },
+  {
+   "id": "C050",
+   "path": "E3.control.refusals",
+   "expect": 0
+  },
+  {
+   "id": "C051",
+   "path": "E4.none.deliveries",
+   "expect": 2
+  },
+  {
+   "id": "C052",
+   "path": "E4.none.executions",
+   "expect": 2
+  },
+  {
+   "id": "C053",
+   "path": "E4.none.model_calls",
+   "expect": 2
+  },
+  {
+   "id": "C054",
+   "path": "E4.none.sets_held",
+   "expect": 2
+  },
+  {
+   "id": "C055",
+   "path": "E4.none.notes_held",
+   "expect": 5
+  },
+  {
+   "id": "C056",
+   "path": "E4.none.second_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C057",
+   "path": "E4.check_then_insert.deliveries",
+   "expect": 2
+  },
+  {
+   "id": "C058",
+   "path": "E4.check_then_insert.executions",
+   "expect": 2
+  },
+  {
+   "id": "C059",
+   "path": "E4.check_then_insert.model_calls",
+   "expect": 2
+  },
+  {
+   "id": "C060",
+   "path": "E4.check_then_insert.sets_held",
+   "expect": 2
+  },
+  {
+   "id": "C061",
+   "path": "E4.check_then_insert.notes_held",
+   "expect": 5
+  },
+  {
+   "id": "C062",
+   "path": "E4.check_then_insert.second_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C063",
+   "path": "E4.unique.deliveries",
+   "expect": 2
+  },
+  {
+   "id": "C064",
+   "path": "E4.unique.executions",
+   "expect": 2
+  },
+  {
+   "id": "C065",
+   "path": "E4.unique.model_calls",
+   "expect": 2
+  },
+  {
+   "id": "C066",
+   "path": "E4.unique.sets_held",
+   "expect": 1
+  },
+  {
+   "id": "C067",
+   "path": "E4.unique.notes_held",
+   "expect": 2
+  },
+  {
+   "id": "C068",
+   "path": "E4.unique.second_write",
+   "expect": "already_derived"
+  },
+  {
+   "id": "C069",
+   "path": "E4.check_then_insert.checks_found_none",
+   "expect": 2
+  },
+  {
+   "id": "C070",
+   "path": "E4.control_single.deliveries",
+   "expect": 1
+  },
+  {
+   "id": "C071",
+   "path": "E4.control_single.executions",
+   "expect": 1
+  },
+  {
+   "id": "C072",
+   "path": "E4.control_single.model_calls",
+   "expect": 1
+  },
+  {
+   "id": "C073",
+   "path": "E4.control_single.sets_held",
+   "expect": 1
+  },
+  {
+   "id": "C074",
+   "path": "E4.control_single.notes_held",
+   "expect": 2
+  },
+  {
+   "id": "C075",
+   "path": "E5.lock_held.r_first",
+   "expect": "locked"
+  },
+  {
+   "id": "C076",
+   "path": "E5.lock_held.r_retry",
+   "expect": "ok"
+  },
+  {
+   "id": "C077",
+   "path": "E5.lock_held.w_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C078",
+   "path": "E5.lock_held.final_has_phone",
+   "expect": false
+  },
+  {
+   "id": "C079",
+   "path": "E5.conditional.r_first",
+   "expect": "ok"
+  },
+  {
+   "id": "C080",
+   "path": "E5.conditional.w_write",
+   "expect": "refused"
+  },
+  {
+   "id": "C081",
+   "path": "E5.conditional.final_has_phone",
+   "expect": false
+  },
+  {
+   "id": "C082",
+   "path": "E5.lock_killed.r_first",
+   "expect": "ok"
+  },
+  {
+   "id": "C083",
+   "path": "E5.lease_killed.claim_at_0",
+   "expect": "refused"
+  },
+  {
+   "id": "C084",
+   "path": "E5.lease_killed.claim_at_29",
+   "expect": "refused"
+  },
+  {
+   "id": "C085",
+   "path": "E5.lease_killed.claim_at_30",
+   "expect": "ok"
+  },
+  {
+   "id": "C086",
+   "path": "E5.lease_killed.new_token",
+   "expect": 2
+  },
+  {
+   "id": "C087",
+   "path": "E6.lease_only.b_claim",
+   "expect": "ok"
+  },
+  {
+   "id": "C088",
+   "path": "E6.lease_only.b_token",
+   "expect": 2
+  },
+  {
+   "id": "C089",
+   "path": "E6.lease_only.a_memory_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C090",
+   "path": "E6.lease_only.a_record_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C091",
+   "path": "E6.lease_only.memory_by",
+   "expect": "A"
+  },
+  {
+   "id": "C092",
+   "path": "E6.lease_only.record_by",
+   "expect": "A"
+  },
+  {
+   "id": "C093",
+   "path": "E6.lease_only.memory_notes",
+   "expect": 2
+  },
+  {
+   "id": "C094",
+   "path": "E6.lease_only.disagree",
+   "expect": false
+  },
+  {
+   "id": "C095",
+   "path": "E6.own_check.b_claim",
+   "expect": "ok"
+  },
+  {
+   "id": "C096",
+   "path": "E6.own_check.b_token",
+   "expect": 2
+  },
+  {
+   "id": "C097",
+   "path": "E6.own_check.a_memory_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C098",
+   "path": "E6.own_check.a_record_write",
+   "expect": "refused"
+  },
+  {
+   "id": "C099",
+   "path": "E6.own_check.memory_by",
+   "expect": "A"
+  },
+  {
+   "id": "C100",
+   "path": "E6.own_check.record_by",
+   "expect": "B"
+  },
+  {
+   "id": "C101",
+   "path": "E6.own_check.memory_notes",
+   "expect": 2
+  },
+  {
+   "id": "C102",
+   "path": "E6.own_check.disagree",
+   "expect": true
+  },
+  {
+   "id": "C103",
+   "path": "E6.fenced.b_claim",
+   "expect": "ok"
+  },
+  {
+   "id": "C104",
+   "path": "E6.fenced.b_token",
+   "expect": 2
+  },
+  {
+   "id": "C105",
+   "path": "E6.fenced.a_memory_write",
+   "expect": "stale_token"
+  },
+  {
+   "id": "C106",
+   "path": "E6.fenced.a_record_write",
+   "expect": "refused"
+  },
+  {
+   "id": "C107",
+   "path": "E6.fenced.memory_by",
+   "expect": "B"
+  },
+  {
+   "id": "C108",
+   "path": "E6.fenced.record_by",
+   "expect": "B"
+  },
+  {
+   "id": "C109",
+   "path": "E6.fenced.memory_notes",
+   "expect": 3
+  },
+  {
+   "id": "C110",
+   "path": "E6.fenced.disagree",
+   "expect": false
+  },
+  {
+   "id": "C111",
+   "path": "E6.fenced_early.a_memory_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C112",
+   "path": "E6.fenced_early.a_record_write",
+   "expect": "refused"
+  },
+  {
+   "id": "C113",
+   "path": "E6.fenced_early.a_notes_seen_before_b",
+   "expect": true
+  },
+  {
+   "id": "C114",
+   "path": "E6.fenced_early.memory_by",
+   "expect": "B"
+  },
+  {
+   "id": "C115",
+   "path": "E6.fenced_early.record_by",
+   "expect": "B"
+  },
+  {
+   "id": "C116",
+   "path": "E6.control_in_lease.b_claim",
+   "expect": "refused"
+  },
+  {
+   "id": "C117",
+   "path": "E6.control_in_lease.a_memory_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C118",
+   "path": "E6.control_in_lease.a_record_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C119",
+   "path": "E6.control_in_lease.memory_by",
+   "expect": "A"
+  },
+  {
+   "id": "C120",
+   "path": "E6.control_in_lease.record_by",
+   "expect": "A"
+  },
+  {
+   "id": "C121",
+   "path": "E7.summary_only.answer",
+   "expect": "The confirmation will go to billing@birch.example."
+  },
+  {
+   "id": "C122",
+   "path": "E7.summary_only.tail_turns",
+   "expect": 0
+  },
+  {
+   "id": "C123",
+   "path": "E7.summary_plus_tail.answer",
+   "expect": "The confirmation will go to finance@birch.example."
+  },
+  {
+   "id": "C124",
+   "path": "E7.summary_plus_tail.tail_turns",
+   "expect": 2
+  },
+  {
+   "id": "C125",
+   "path": "E8.before.holders",
+   "expect": [
+    "cache",
+    "chunks",
+    "evalset",
+    "memory",
+    "provider",
+    "summary",
+    "transcript"
+   ]
+  },
+  {
+   "id": "C126",
+   "path": "E8.transcript_only.holders",
+   "expect": [
+    "cache",
+    "chunks",
+    "evalset",
+    "memory",
+    "provider",
+    "summary"
+   ]
+  },
+  {
+   "id": "C127",
+   "path": "E8.customer_id.holders",
+   "expect": [
+    "chunks",
+    "evalset",
+    "provider",
+    "summary"
+   ]
+  },
+  {
+   "id": "C128",
+   "path": "E8.lineage.holders",
+   "expect": []
+  },
+  {
+   "id": "C129",
+   "path": "E8.bg_blind.holders",
+   "expect": [
+    "summary"
+   ]
+  },
+  {
+   "id": "C130",
+   "path": "E8.bg_checked.holders",
+   "expect": []
+  },
+  {
+   "id": "C131",
+   "path": "E8.rebuild_no_tombstone.holders",
+   "expect": [
+    "chunks"
+   ]
+  },
+  {
+   "id": "C132",
+   "path": "E8.rebuild_tombstone.holders",
+   "expect": []
+  },
+  {
+   "id": "C133",
+   "path": "E9.no_row.client_chunks",
+   "expect": 3
+  },
+  {
+   "id": "C134",
+   "path": "E9.no_row.assistant_row",
+   "expect": "absent"
+  },
+  {
+   "id": "C135",
+   "path": "E9.no_row.turns_held",
+   "expect": 15
+  },
+  {
+   "id": "C136",
+   "path": "E9.no_row.sweep_at_20",
+   "expect": 0
+  },
+  {
+   "id": "C137",
+   "path": "E9.row.client_chunks",
+   "expect": 3
+  },
+  {
+   "id": "C138",
+   "path": "E9.row.sweep_at_5",
+   "expect": 0
+  },
+  {
+   "id": "C139",
+   "path": "E9.row.sweep_at_20",
+   "expect": 1
+  },
+  {
+   "id": "C140",
+   "path": "E9.row.final_status",
+   "expect": "interrupted"
+  },
+  {
+   "id": "C141",
+   "path": "E9.row.partial_content",
+   "expect": "The confirmation will"
+  },
+  {
+   "id": "C142",
+   "path": "E9.row.turns_held",
+   "expect": 16
+  },
+  {
+   "id": "C143",
+   "path": "E10.control.attempts",
+   "expect": 1
+  },
+  {
+   "id": "C144",
+   "path": "E10.control.copies",
+   "expect": 1
+  },
+  {
+   "id": "C145",
+   "path": "E10.blind_retry.first_attempt",
+   "expect": "connection_closed"
+  },
+  {
+   "id": "C146",
+   "path": "E10.blind_retry.attempts",
+   "expect": 2
+  },
+  {
+   "id": "C147",
+   "path": "E10.blind_retry.copies",
+   "expect": 2
+  },
+  {
+   "id": "C148",
+   "path": "E10.list_then_add.first_attempt",
+   "expect": "connection_closed"
+  },
+  {
+   "id": "C149",
+   "path": "E10.list_then_add.attempts",
+   "expect": 1
+  },
+  {
+   "id": "C150",
+   "path": "E10.list_then_add.lookups",
+   "expect": 1
+  },
+  {
+   "id": "C151",
+   "path": "E10.list_then_add.copies",
+   "expect": 1
+  },
+  {
+   "id": "C152",
+   "path": "E10.list_then_add.outcome",
+   "expect": "found_after_lookup"
+  },
+  {
+   "id": "C153",
+   "path": "E10.delete_conversation_only.conversation_exists",
+   "expect": false
+  },
+  {
+   "id": "C154",
+   "path": "E10.delete_conversation_only.items_held",
+   "expect": 12
+  },
+  {
+   "id": "C155",
+   "path": "E10.delete_items_then_conversation.conversation_exists",
+   "expect": false
+  },
+  {
+   "id": "C156",
+   "path": "E10.delete_items_then_conversation.items_held",
+   "expect": 0
+  }
+ ]
+}

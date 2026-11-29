@@ -1,0 +1,10 @@
+{
+ "frozen_at_utc": "2026-11-29T06:10:14Z",
+ "note": "taken before any code for this demo existed",
+ "sha256": {
+  "PROTOCOL.md": "0ad73aaee9238dbeb69c1434a51785762e81ab1353e3e45b4544d35eef0c6c8c",
+  "data/config.json": "3885c34942277a8a27f0a251bca75cec9a405ad3a98003b9dc008ce16235bb28",
+  "data/conversation.json": "7111459d9469890fc67cc2477875d98a1c129d1b00b39346ca07e13f00f74e25",
+  "data/predictions.json": "fcbde2ded3b3ca74b386be395ee9074aad1dd29ac601a7d9e3d72d37fc8d22a9"
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "checks": [
+  {
+   "id": "C157",
+   "path": "E2.stale_reply_refile.b_reply",
+   "expect": "The confirmation will go to billing@birch.example."
+  },
+  {
+   "id": "C158",
+   "path": "E2.stale_reply_refile.turns_held",
+   "expect": 16
+  },
+  {
+   "id": "C159",
+   "path": "E2.stale_reply_refile.conflicts",
+   "expect": 1
+  },
+  {
+   "id": "C160",
+   "path": "E2.stale_reply_refile.b_context_turns",
+   "expect": 12
+  },
+  {
+   "id": "C161",
+   "path": "E2.stale_reply_refile.model_calls",
+   "expect": 2
+  },
+  {
+   "id": "C162",
+   "path": "E2.stale_reply_regenerate.b_reply",
+   "expect": "The confirmation will go to finance@birch.example."
+  },
+  {
+   "id": "C163",
+   "path": "E2.stale_reply_regenerate.turns_held",
+   "expect": 16
+  },
+  {
+   "id": "C164",
+   "path": "E2.stale_reply_regenerate.conflicts",
+   "expect": 1
+  },
+  {
+   "id": "C165",
+   "path": "E2.stale_reply_regenerate.b_context_turns",
+   "expect": 14
+  },
+  {
+   "id": "C166",
+   "path": "E2.stale_reply_regenerate.model_calls",
+   "expect": 3
+  },
+  {
+   "id": "C167",
+   "path": "E2.serialize_reject_expired.b_outcome",
+   "expect": "completed"
+  },
+  {
+   "id": "C168",
+   "path": "E2.serialize_reject_expired.max_concurrent_runs",
+   "expect": 2
+  },
+  {
+   "id": "C169",
+   "path": "E2.serialize_reject_expired.turns_held",
+   "expect": 16
+  },
+  {
+   "id": "C170",
+   "path": "E2.serialize_reject_expired.conflicts",
+   "expect": 1
+  },
+  {
+   "id": "C171",
+   "path": "E2.serialize_reject_expired.model_calls",
+   "expect": 2
+  },
+  {
+   "id": "C172",
+   "path": "E6.fenced_new_holder_dies.a_memory_write",
+   "expect": "ok"
+  },
+  {
+   "id": "C173",
+   "path": "E6.fenced_new_holder_dies.a_record_write",
+   "expect": "refused"
+  },
+  {
+   "id": "C174",
+   "path": "E6.fenced_new_holder_dies.memory_by",
+   "expect": "A"
+  },
+  {
+   "id": "C175",
+   "path": "E6.fenced_new_holder_dies.record_by",
+   "expect": null
+  },
+  {
+   "id": "C176",
+   "path": "E6.fenced_new_holder_dies.disagree",
+   "expect": true
+  },
+  {
+   "id": "C177",
+   "path": "E8.echo_customer_id.holders",
+   "expect": [
+    "chunks",
+    "evalset",
+    "provider",
+    "summary",
+    "transcript"
+   ]
+  },
+  {
+   "id": "C178",
+   "path": "E8.echo_lineage.holders",
+   "expect": []
+  },
+  {
+   "id": "C179",
+   "path": "E8.lineage_after_transcript_only.holders",
+   "expect": []
+  },
+  {
+   "id": "C180",
+   "path": "E9.live_swept.sweep_marked",
+   "expect": 1
+  },
+  {
+   "id": "C181",
+   "path": "E9.live_swept.writer_outcome",
+   "expect": "superseded"
+  },
+  {
+   "id": "C182",
+   "path": "E9.live_swept.client_chunks",
+   "expect": 3
+  },
+  {
+   "id": "C183",
+   "path": "E9.live_swept.final_status",
+   "expect": "interrupted"
+  },
+  {
+   "id": "C184",
+   "path": "E9.live_swept.partial_content",
+   "expect": "The confirmation will"
+  }
+ ]
+}

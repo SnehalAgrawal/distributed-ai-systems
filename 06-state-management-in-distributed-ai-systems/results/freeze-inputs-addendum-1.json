@@ -1,0 +1,8 @@
+{
+ "frozen_at_utc": "2026-11-29T06:12:13Z",
+ "note": "taken before any code for this demo existed; PROTOCOL.md and data/ unchanged since freeze-inputs.json",
+ "sha256": {
+  "PROTOCOL-ADDENDUM-1.md": "473fc5aa571f90180c97169557c6fc6f4ea7a00e080674304e33d627b4a58d9a",
+  "data/predictions-addendum-1.json": "73807b232d78bcbfc36772a8cb2c0e1a98874dec60d53e23ca366e36a2793ac5"
+ }
+}

@@ -1,0 +1,10 @@
+Reported runs (Python 3.12.13, SQLite 3.51.0, macOS 26.7.3; code freeze 2026-11-29T06:19:42Z)
+20261129T061947Z  results.json sha256 2de30f712322b92d63e383156975e446911de13311e993b89ea3ade0a3647a94  checks: 156/156 checks passed  PASS/FAIL lines sha256 fc61e4427fbc4377
+20261129T061953Z  results.json sha256 2de30f712322b92d63e383156975e446911de13311e993b89ea3ade0a3647a94  checks: 156/156 checks passed  PASS/FAIL lines sha256 fc61e4427fbc4377
+20261129T061958Z  results.json sha256 ed287bd0d1324f368615c5461b8efde5bb890df021005d6026ad34a45b9bb37c  checks: 156/156 checks passed  PASS/FAIL lines sha256 fc61e4427fbc4377
+
+Difference between run 2 and run 3 (diff of results.json):
+279d278
+<     "provider.db-wal",
+
+Only E8.before.raw_bytes_in differs (an unpredicted observation, not a check): provider.db-wal is present in runs 1-2 and absent in run 3. PROTOCOL.md predicted byte-identical results.json files; that prediction FAILED. See README, Deviations D2.

@@ -1,0 +1,6 @@
+v2 reported runs (Python 3.12.13, SQLite 3.51.0, macOS 26.7.3; code freeze 2026-11-29T06:48:14Z)
+20261129T064814Z  results.json sha256 e53e4c610563e3b80562928ffa8e6f420791ef92316eae11f0a937bad937e31c  184/184 checks passed  PASS/FAIL lines sha256 1178736cd04cbdac
+20261129T064821Z  results.json sha256 e53e4c610563e3b80562928ffa8e6f420791ef92316eae11f0a937bad937e31c  184/184 checks passed  PASS/FAIL lines sha256 1178736cd04cbdac
+20261129T064828Z  results.json sha256 e53e4c610563e3b80562928ffa8e6f420791ef92316eae11f0a937bad937e31c  184/184 checks passed  PASS/FAIL lines sha256 1178736cd04cbdac
+
+All three results.json files are byte-identical in v2. (v1's run 3 differed in one unpredicted field; see results/v1/compare.txt and README D2.)
