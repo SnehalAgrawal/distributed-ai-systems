@@ -1,4 +1,4 @@
-"""Check results.json against the frozen predictions (data/predictions.json, addendum 1 overrides, addendum 2 additions).
+"""Check results.json against the frozen predictions (data/predictions.json, addendum 1 overrides, addenda 2 and 3 additions).
 
     python report.py <results.json> [--negative-control]
 
@@ -15,7 +15,7 @@ from common import DATA
 def checks(negative_control=False):
     spec = json.loads((DATA / "predictions.json").read_text())
     overrides = json.loads((DATA / "predictions-addendum-1.json").read_text())["overrides"]
-    added = json.loads((DATA / "predictions-addendum-2.json").read_text())["checks"]
+    added = [c for n in (2, 3) for c in json.loads((DATA / f"predictions-addendum-{n}.json").read_text())["checks"]]
     out = []
     for c in spec["checks"] + added:
         expect = overrides.get(c["id"], c["expect"])

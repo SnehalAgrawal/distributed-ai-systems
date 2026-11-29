@@ -21,7 +21,12 @@ def sha(path):
 def check():
     """Returns (problems, code_frozen)."""
     problems = []
-    for name in ("freeze-inputs.json", "freeze-inputs-addendum-1.json", "freeze-inputs-addendum-2.json"):
+    for name in (
+        "freeze-inputs.json",
+        "freeze-inputs-addendum-1.json",
+        "freeze-inputs-addendum-2.json",
+        "freeze-inputs-addendum-3.json",
+    ):
         for path, digest in json.loads((DEMO / "results" / name).read_text())["sha256"].items():
             if sha(path) != digest:
                 problems.append(f"{path} changed since {name}")

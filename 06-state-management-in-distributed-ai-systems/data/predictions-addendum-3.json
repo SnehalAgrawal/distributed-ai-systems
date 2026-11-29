@@ -1,0 +1,106 @@
+{
+ "checks": [
+  {
+   "id": "C185",
+   "path": "E2.stale_reply_regenerate_twice.b_reply",
+   "expect": "The confirmation will go to finance@birch.example."
+  },
+  {
+   "id": "C186",
+   "path": "E2.stale_reply_regenerate_twice.conflicts",
+   "expect": 2
+  },
+  {
+   "id": "C187",
+   "path": "E2.stale_reply_regenerate_twice.b_context_turns",
+   "expect": 16
+  },
+  {
+   "id": "C188",
+   "path": "E2.stale_reply_regenerate_twice.turns_held",
+   "expect": 18
+  },
+  {
+   "id": "C189",
+   "path": "E2.stale_reply_regenerate_twice.model_calls",
+   "expect": 5
+  },
+  {
+   "id": "C190",
+   "path": "E2.stale_reply_regenerate_twice.b_outcome",
+   "expect": "written_after_conflict"
+  },
+  {
+   "id": "C191",
+   "path": "E2.regenerate_cap.b_outcome",
+   "expect": "gave_up"
+  },
+  {
+   "id": "C192",
+   "path": "E2.regenerate_cap.b_message_held",
+   "expect": false
+  },
+  {
+   "id": "C193",
+   "path": "E2.regenerate_cap.turns_held",
+   "expect": 18
+  },
+  {
+   "id": "C194",
+   "path": "E2.regenerate_cap.model_calls",
+   "expect": 6
+  },
+  {
+   "id": "C195",
+   "path": "E2.regenerate_cap.b_model_calls",
+   "expect": 3
+  },
+  {
+   "id": "C196",
+   "path": "E8.owner_differs.holders",
+   "expect": []
+  },
+  {
+   "id": "C197",
+   "path": "E8.rebuild_after_narrow.holders",
+   "expect": [
+    "export"
+   ]
+  },
+  {
+   "id": "C198",
+   "path": "E8.rebuild_after_narrow.tombstones",
+   "expect": [
+    [
+     "conv-42",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "C199",
+   "path": "E9.swept_before_complete.sweep_marked",
+   "expect": 1
+  },
+  {
+   "id": "C200",
+   "path": "E9.swept_before_complete.writer_outcome",
+   "expect": "superseded"
+  },
+  {
+   "id": "C201",
+   "path": "E9.swept_before_complete.client_chunks",
+   "expect": 6
+  },
+  {
+   "id": "C202",
+   "path": "E9.swept_before_complete.final_status",
+   "expect": "interrupted"
+  },
+  {
+   "id": "C203",
+   "path": "E9.swept_before_complete.partial_content",
+   "expect": "The confirmation will go to finance@birch.example."
+  }
+ ]
+}

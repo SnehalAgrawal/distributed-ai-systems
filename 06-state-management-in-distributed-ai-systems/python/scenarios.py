@@ -85,7 +85,7 @@ def e1(base):
 # E2 ----------------------------------------------------------------------------------------------
 
 
-def _e2_measure(sdir, design, rb):
+def _e2_measure(sdir, design, rb, a_msg=MSG["tab_a"], b_msg=MSG["tab_b"]):
     if design.startswith("rewrite") or design == "control_sequential_rewrite":
         doc = json.loads(query(sdir / "store.db", "SELECT doc FROM conversations")[0][0])
         contents = [t["content"] for t in doc]
@@ -101,14 +101,14 @@ def _e2_measure(sdir, design, rb):
         peak = max(peak, active)
     return {
         "turns_held": len(contents),
-        "a_message_held": MSG["tab_a"] in contents,
-        "b_message_held": MSG["tab_b"] in contents,
+        "a_message_held": a_msg in contents,
+        "b_message_held": b_msg in contents,
         "conflicts": rb.get("conflicts", 0),
         "model_calls": model_calls(sdir),
         "b_context_turns": rb.get("context_turns"),
         "b_outcome": rb["outcome"],
         "seqs_contiguous": seqs == list(range(1, len(seqs) + 1)),
-        "max_concurrent_runs": peak,
+        "max_concurrent_runs": peak if starts else None,  # addendum 3, D4: no run lease, no count
     }
 
 
@@ -171,7 +171,13 @@ def e2(base):
         ).wait_at("model_done")
         ra = a.go().done()
         rb = b.go().done()
-        row = _e2_measure(sdir, "append", {**rb, "conflicts": ra["conflicts"] + rb["conflicts"]})
+        row = _e2_measure(
+            sdir,
+            "append",
+            {**rb, "conflicts": ra["conflicts"] + rb["conflicts"]},
+            a_msg=MSG["correction"],
+            b_msg=MSG["question"],
+        )
         row["b_reply"] = query(
             sdir / "store.db", "SELECT content FROM turns WHERE author = 'B' AND role = 'assistant'"
         )[0][0]
@@ -188,6 +194,55 @@ def e2(base):
     out["serialize_reject_expired"] = _e2_measure(
         sdir, "serialize_reject_expired", {**rb, "conflicts": ra["conflicts"] + rb["conflicts"]}
     )
+
+    # Addendum 3 (R2-1): a write lands while B regenerates; and B keeps losing until its cap.
+    sdir = base / "stale_reply_regenerate_twice"
+    store.create(sdir)
+    b = Actor(
+        sdir,
+        "app_turn",
+        "B",
+        design="append",
+        message=MSG["question"],
+        on_conflict="regenerate",
+        gates=["model_done", "regenerated"],
+    ).wait_at("model_done")
+    r0 = run(sdir, "app_turn", "A0", design="append", message=MSG["tab_a"])
+    b.go().wait_at("regenerated")
+    r1 = run(sdir, "app_turn", "A1", design="append", message=MSG["correction"])
+    b.go().wait_at("regenerated")
+    rb = b.go().done()
+    row = _e2_measure(
+        sdir,
+        "append",
+        {**rb, "conflicts": r0["conflicts"] + r1["conflicts"] + rb["conflicts"]},
+        a_msg=MSG["correction"],
+        b_msg=MSG["question"],
+    )
+    row["b_reply"] = query(sdir / "store.db", "SELECT content FROM turns WHERE author = 'B' AND role = 'assistant'")[0][
+        0
+    ]
+    out["stale_reply_regenerate_twice"] = row
+
+    sdir = base / "regenerate_cap"
+    store.create(sdir)
+    b = Actor(
+        sdir,
+        "app_turn",
+        "B",
+        design="append",
+        message=MSG["question"],
+        on_conflict="regenerate",
+        gates=["model_done", "regenerated"],
+    ).wait_at("model_done")
+    for i in range(1, CONFIG["recompute_cap"] + 1):
+        run(sdir, "app_turn", f"A{i}", design="append", message=MSG["tab_a"])
+        if i < CONFIG["recompute_cap"]:
+            b.go().wait_at("regenerated")
+    rb = b.go().done()
+    row = _e2_measure(sdir, "append", rb, a_msg=MSG["tab_a"], b_msg=MSG["question"])
+    row["b_model_calls"] = rb["model_calls"]
+    out["regenerate_cap"] = row
     return out
 
 
@@ -556,6 +611,31 @@ def e8(base):
         for svc in services:
             svc.stop()
     out["lineage_after_transcript_only"].update(_e8_measure(sdir))
+
+    # Addendum 3: the conversation's owner isn't the customer (R2-2); tombstones after a narrow erasure (R2-3).
+    sdir = base / "owner_differs"
+    services = _e8_setup(sdir)
+    try:
+        db = connect(sdir / "store.db")
+        db.execute("UPDATE conversations SET user_id = 'agent-3' WHERE conversation_id = ?", (CONV,))
+        db.close()
+        out["owner_differs"] = {"erase": run(sdir, "erase", "ERASE", design="lineage", **erase_args)}
+    finally:
+        for svc in services:
+            svc.stop()
+    out["owner_differs"].update(_e8_measure(sdir))
+
+    sdir = base / "rebuild_after_narrow"
+    services = _e8_setup(sdir, export=True)
+    try:
+        run(sdir, "erase", "ERASE1", design="transcript_only", **erase_args)
+        run(sdir, "erase", "ERASE2", design="lineage", tombstones=True, **erase_args)
+        rebuilt = run(sdir, "rebuild_chunks", "REBUILD")
+    finally:
+        for svc in services:
+            svc.stop()
+    tombs = [list(t) for t in query(sdir / "store.db", "SELECT conversation_id, seq FROM tombstones ORDER BY 1, 2")]
+    out["rebuild_after_narrow"] = {"rebuild": rebuilt, "tombstones": tombs, **_e8_measure(sdir)}
     return out
 
 
@@ -593,6 +673,21 @@ def e9(base):
     marked = run(sdir, "sweeper", "SWEEP20")["marked"]
     rs = s.go().done()
     content, status = query(sdir / "store.db", "SELECT content, status FROM turns WHERE seq = 16")[0]
+    # Addendum 3 (R2-4, D4): the sweep lands after every chunk was sent, before the final "completed".
+    sdir = base / "swept_before_complete"
+    store.create(sdir, turns_through=14)
+    s2 = Actor(sdir, "stream_turn", "APP", design="row", gates=["before_complete"]).wait_at("before_complete")
+    advance(sdir, 20)
+    marked2 = run(sdir, "sweeper", "SWEEP20")["marked"]
+    rs2 = s2.go().done()
+    content2, status2 = query(sdir / "store.db", "SELECT content, status FROM turns WHERE seq = 16")[0]
+    out["swept_before_complete"] = {
+        "sweep_marked": marked2,
+        "writer_outcome": rs2["outcome"],
+        "client_chunks": len(s2.chunks),
+        "final_status": status2,
+        "partial_content": content2,
+    }
     out["live_swept"] = {
         "sweep_marked": marked,
         "writer_outcome": rs["outcome"],

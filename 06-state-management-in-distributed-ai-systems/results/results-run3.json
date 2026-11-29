@@ -49,7 +49,7 @@
    "b_message_held": true,
    "b_outcome": "written_after_conflict",
    "conflicts": 1,
-   "max_concurrent_runs": 0,
+   "max_concurrent_runs": null,
    "model_calls": 2,
    "seqs_contiguous": true,
    "turns_held": 16
@@ -60,10 +60,22 @@
    "b_message_held": true,
    "b_outcome": "written",
    "conflicts": 0,
-   "max_concurrent_runs": 0,
+   "max_concurrent_runs": null,
    "model_calls": 2,
    "seqs_contiguous": true,
    "turns_held": 16
+  },
+  "regenerate_cap": {
+   "a_message_held": true,
+   "b_context_turns": 16,
+   "b_message_held": false,
+   "b_model_calls": 3,
+   "b_outcome": "gave_up",
+   "conflicts": 3,
+   "max_concurrent_runs": null,
+   "model_calls": 6,
+   "seqs_contiguous": true,
+   "turns_held": 18
   },
   "rewrite": {
    "a_message_held": false,
@@ -71,7 +83,7 @@
    "b_message_held": true,
    "b_outcome": "written",
    "conflicts": 0,
-   "max_concurrent_runs": 0,
+   "max_concurrent_runs": null,
    "model_calls": 2,
    "seqs_contiguous": true,
    "turns_held": 14
@@ -110,28 +122,40 @@
    "turns_held": 16
   },
   "stale_reply_refile": {
-   "a_message_held": false,
+   "a_message_held": true,
    "b_context_turns": 12,
-   "b_message_held": false,
+   "b_message_held": true,
    "b_outcome": "written_after_conflict",
    "b_reply": "The confirmation will go to billing@birch.example.",
    "conflicts": 1,
-   "max_concurrent_runs": 0,
+   "max_concurrent_runs": null,
    "model_calls": 2,
    "seqs_contiguous": true,
    "turns_held": 16
   },
   "stale_reply_regenerate": {
-   "a_message_held": false,
+   "a_message_held": true,
    "b_context_turns": 14,
-   "b_message_held": false,
+   "b_message_held": true,
    "b_outcome": "written_after_conflict",
    "b_reply": "The confirmation will go to finance@birch.example.",
    "conflicts": 1,
-   "max_concurrent_runs": 0,
+   "max_concurrent_runs": null,
    "model_calls": 3,
    "seqs_contiguous": true,
    "turns_held": 16
+  },
+  "stale_reply_regenerate_twice": {
+   "a_message_held": true,
+   "b_context_turns": 16,
+   "b_message_held": true,
+   "b_outcome": "written_after_conflict",
+   "b_reply": "The confirmation will go to finance@birch.example.",
+   "conflicts": 2,
+   "max_concurrent_runs": null,
+   "model_calls": 5,
+   "seqs_contiguous": true,
+   "turns_held": 18
   }
  },
  "E3": {
@@ -478,6 +502,50 @@
     "provider_items": 0
    }
   },
+  "owner_differs": {
+   "erase": {
+    "conversations": [
+     "conv-42"
+    ],
+    "steps": [
+     "transcript",
+     "summary",
+     "chunks",
+     "cache by source",
+     "memory by conversation",
+     "evalset by source",
+     "provider items, then conversation"
+    ]
+   },
+   "holders": [],
+   "raw_bytes_in": [],
+   "remaining": {
+    "cache_entries": 0,
+    "memory_notes": 0,
+    "provider_items": 0
+   }
+  },
+  "rebuild_after_narrow": {
+   "holders": [
+    "export"
+   ],
+   "raw_bytes_in": [],
+   "rebuild": {
+    "chunks": 6,
+    "rebuilt_from_source": 6
+   },
+   "remaining": {
+    "cache_entries": 0,
+    "memory_notes": 0,
+    "provider_items": 0
+   },
+   "tombstones": [
+    [
+     "conv-42",
+     0
+    ]
+   ]
+  },
   "rebuild_no_tombstone": {
    "holders": [
     "chunks",
@@ -503,7 +571,7 @@
    "raw_bytes_in": [],
    "rebuild": {
     "chunks": 6,
-    "rebuilt_from_source": 1
+    "rebuilt_from_source": 6
    },
    "remaining": {
     "cache_entries": 0,
@@ -561,6 +629,13 @@
    "sweep_at_20": 1,
    "sweep_at_5": 0,
    "turns_held": 16
+  },
+  "swept_before_complete": {
+   "client_chunks": 6,
+   "final_status": "interrupted",
+   "partial_content": "The confirmation will go to finance@birch.example.",
+   "sweep_marked": 1,
+   "writer_outcome": "superseded"
   }
  },
  "environment": {

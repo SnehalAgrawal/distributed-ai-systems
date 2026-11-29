@@ -1,5 +1,5 @@
-After the v2 freeze: one run on Python 3.14.7 (SQLite 3.53.4), an observation, not a reported run. Same frozen code.
-run 20261129T064835Z; reportable (code frozen, all scenarios)
+After the v3 freeze: one run on Python 3.14.7 (SQLite 3.53.4), an observation, not a reported run. Same frozen code.
+run 20261129T072519Z; reportable (code frozen, all scenarios)
 
 PASS C001 E1.memory.b_context_turns = 0
 PASS C002 E1.memory.b_answer = "I don't have an address for the confirmation yet."
@@ -185,8 +185,27 @@ PASS C181 E9.live_swept.writer_outcome = "superseded"
 PASS C182 E9.live_swept.client_chunks = 3
 PASS C183 E9.live_swept.final_status = "interrupted"
 PASS C184 E9.live_swept.partial_content = "The confirmation will"
+PASS C185 E2.stale_reply_regenerate_twice.b_reply = "The confirmation will go to finance@birch.example."
+PASS C186 E2.stale_reply_regenerate_twice.conflicts = 2
+PASS C187 E2.stale_reply_regenerate_twice.b_context_turns = 16
+PASS C188 E2.stale_reply_regenerate_twice.turns_held = 18
+PASS C189 E2.stale_reply_regenerate_twice.model_calls = 5
+PASS C190 E2.stale_reply_regenerate_twice.b_outcome = "written_after_conflict"
+PASS C191 E2.regenerate_cap.b_outcome = "gave_up"
+PASS C192 E2.regenerate_cap.b_message_held = false
+PASS C193 E2.regenerate_cap.turns_held = 18
+PASS C194 E2.regenerate_cap.model_calls = 6
+PASS C195 E2.regenerate_cap.b_model_calls = 3
+PASS C196 E8.owner_differs.holders = []
+PASS C197 E8.rebuild_after_narrow.holders = ["export"]
+PASS C198 E8.rebuild_after_narrow.tombstones = [["conv-42", 0]]
+PASS C199 E9.swept_before_complete.sweep_marked = 1
+PASS C200 E9.swept_before_complete.writer_outcome = "superseded"
+PASS C201 E9.swept_before_complete.client_chunks = 6
+PASS C202 E9.swept_before_complete.final_status = "interrupted"
+PASS C203 E9.swept_before_complete.partial_content = "The confirmation will go to finance@birch.example."
 
-184/184 checks passed
+203/203 checks passed
 
 Observations (not checks):
   E8 before: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 1, "memory_notes": 2, "provider_items": 12}
@@ -197,6 +216,8 @@ Observations (not checks):
   E8 echo_lineage: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
   E8 lineage: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
   E8 lineage_after_transcript_only: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
+  E8 owner_differs: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
+  E8 rebuild_after_narrow: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
   E8 rebuild_no_tombstone: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
   E8 rebuild_tombstone: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
   E8 transcript_only: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 1, "memory_notes": 2, "provider_items": 12}

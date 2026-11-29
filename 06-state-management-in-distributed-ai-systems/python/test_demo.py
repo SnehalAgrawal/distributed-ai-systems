@@ -183,6 +183,59 @@ class AddendumTwo(Tmp):
         )
 
 
+class AddendumThree(Tmp):
+    def test_lineage_finds_a_conversation_owned_by_someone_else(self):
+        store.create(self.dir, provider_link=True)
+        db = sqlite3.connect(self.dir / "store.db")
+        db.execute("UPDATE conversations SET user_id = 'agent-3'")
+        db.commit()
+        db.close()
+        (self.dir / "evalset.jsonl").write_text(json.dumps({"source_conversation": CONV, "turns": []}) + "\n")
+        services = [Service("memory_service.py", self.dir, TMEM), Service("provider_standin.py", self.dir, TPROV)]
+        try:
+            result = run(self.dir, "erase", "E", design="lineage", memory_port=TMEM, provider_port=TPROV)
+        finally:
+            for svc in services:
+                svc.stop()
+        self.assertEqual(result["conversations"], [CONV])
+        self.assertNotIn(PHONE, query(self.dir / "store.db", "SELECT text FROM summaries")[0][0])
+
+    def test_final_completed_is_conditional(self):
+        store.create(self.dir, turns_through=14)
+        s = Actor(self.dir, "stream_turn", "S", design="row", gates=["before_complete"]).wait_at("before_complete")
+        db = sqlite3.connect(self.dir / "store.db")
+        db.execute("UPDATE turns SET status = 'interrupted' WHERE seq = 16")
+        db.commit()
+        db.close()
+        self.assertEqual(s.go().done(), {"outcome": "superseded"})
+        self.assertEqual(query(self.dir / "store.db", "SELECT status FROM turns WHERE seq = 16"), [("interrupted",)])
+
+    def test_regenerated_reply_conflicts_with_a_newer_write(self):
+        store.create(self.dir)
+        b = Actor(
+            self.dir,
+            "app_turn",
+            "B",
+            design="append",
+            message="Where will the confirmation go?",
+            on_conflict="regenerate",
+            gates=["model_done", "regenerated"],
+        ).wait_at("model_done")
+        run(self.dir, "app_turn", "A0", design="append", message="Please also check the November invoice.")
+        b.go().wait_at("regenerated")
+        run(
+            self.dir,
+            "app_turn",
+            "A1",
+            design="append",
+            message="Please send the confirmation to finance@birch.example instead.",
+        )
+        b.go().wait_at("regenerated")
+        self.assertEqual(b.go().done()["conflicts"], 2)
+        reply_b = query(self.dir / "store.db", "SELECT content FROM turns WHERE author = 'B' AND role = 'assistant'")
+        self.assertEqual(reply_b, [("The confirmation will go to finance@birch.example.",)])
+
+
 class HolderSearch(Tmp):
     def test_finds_tables_files_and_logs(self):
         store.create(self.dir)

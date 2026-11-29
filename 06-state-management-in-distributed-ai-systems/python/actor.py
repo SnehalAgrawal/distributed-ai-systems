@@ -133,7 +133,10 @@ def op_app_turn():
         db.execute("UPDATE conversations SET doc = ? WHERE conversation_id = ?", (json.dumps(doc), CONV))
         outcome = "written"
     else:
+        regenerate = ARGS.get("on_conflict", "refile") == "regenerate"
+        calls = 1
         seq = len(history) + 1
+        outcome = None
         while True:
             try:
                 db.execute("BEGIN IMMEDIATE")
@@ -144,12 +147,20 @@ def op_app_turn():
             except sqlite3.IntegrityError:
                 db.execute("ROLLBACK")
                 conflicts += 1
-                if ARGS.get("on_conflict", "refile") == "regenerate":  # addendum 2, C4: answer from what's there now
-                    history = load_turns(db)
-                    answer = reply(turn_text(history), message)
-                    n = call_model(db, "reply", NAME)
-                seq = db.execute("SELECT MAX(seq) FROM turns WHERE conversation_id = ?", (CONV,)).fetchone()[0] + 1
-        outcome = "written_after_conflict" if conflicts else "written"
+                if not regenerate:  # v1's re-file: the old reply, at the next free number
+                    seq = db.execute("SELECT MAX(seq) FROM turns WHERE conversation_id = ?", (CONV,)).fetchone()[0] + 1
+                    continue
+                if calls >= CONFIG["recompute_cap"]:  # addendum 3, D1: give up at the cap, write nothing
+                    outcome = "gave_up"
+                    break
+                # addendum 2, C4 + addendum 3, D1: answer from what's there now, at the position it was made for
+                history = load_turns(db)
+                answer = reply(turn_text(history), message)
+                n = call_model(db, "reply", NAME)
+                calls += 1
+                seq = len(history) + 1
+                gate("regenerated")
+        outcome = outcome or ("written_after_conflict" if conflicts else "written")
     if design.startswith("serialize"):
         db.execute("INSERT INTO events (kind, actor, conversation_id) VALUES ('run_end', ?, ?)", (NAME, CONV))
         db.execute("DELETE FROM runs WHERE conversation_id = ? AND owner = ?", (CONV, NAME))
@@ -158,6 +169,7 @@ def op_app_turn():
         "outcome": "completed" if design.startswith("serialize") else outcome,
         "context_turns": len(history),
         "conflicts": conflicts,
+        "model_calls": 1 if design == "rewrite" else calls,
     }
 
 
@@ -349,23 +361,22 @@ def op_erase():
     if design == "lineage":
         # addendum 2, C2: start from the user's conversations, not from a search for the value;
         # C1: redact every turn in them, the assistant's included.
+        # addendum 3, D2: the conversations the customer owns or wrote in
         conversations = [
-            c for (c,) in db.execute("SELECT conversation_id FROM conversations WHERE user_id = ? ORDER BY 1", (USER,))
-        ]
-        rows = [
-            r
-            for c in conversations
-            for r in db.execute(
-                "SELECT conversation_id, seq FROM turns WHERE conversation_id = ? AND content LIKE ?", (c, f"%{PHONE}%")
-            ).fetchall()
+            c
+            for (c,) in db.execute(
+                "SELECT conversation_id FROM conversations WHERE user_id = ?"
+                " UNION SELECT conversation_id FROM turns WHERE user_id = ? ORDER BY 1",
+                (USER, USER),
+            )
         ]
         for c in conversations:
             db.execute(
                 "UPDATE turns SET content = replace(content, ?, ?) WHERE conversation_id = ?", (PHONE, MARKER, c)
             )
-        if ARGS.get("tombstones"):
-            for c, s in rows:
-                db.execute("INSERT INTO tombstones VALUES (?, ?, ?)", (c, s, now(db)))
+        if ARGS.get("tombstones"):  # addendum 3, D3: one per erased conversation (seq 0 = all of it), ids only
+            for c in conversations:
+                db.execute("INSERT INTO tombstones VALUES (?, 0, ?)", (c, now(db)))
     else:
         rows = db.execute(
             "SELECT conversation_id, seq FROM turns WHERE user_id = ? AND content LIKE ?", (USER, f"%{PHONE}%")
@@ -422,7 +433,9 @@ def op_rebuild_chunks():
     rebuilt_from_source = 0
     for r in records:
         text = r["text"]
-        if any((r["conversation_id"], s) in tomb for s in range(r["from_seq"], r["to_seq"] + 1)):
+        if (r["conversation_id"], 0) in tomb or any(
+            (r["conversation_id"], s) in tomb for s in range(r["from_seq"], r["to_seq"] + 1)
+        ):
             turns = [t for t in load_turns(db, r["conversation_id"]) if r["from_seq"] <= t["seq"] <= r["to_seq"]]
             text = turn_text(turns)
             rebuilt_from_source += 1
@@ -467,6 +480,7 @@ def op_stream_turn():
         if i == CONFIG["stream_chunks_before_kill"]:
             gate("streamed_3")
     if design == "row":
+        gate("before_complete")  # addendum 3, D4
         cur = db.execute(
             "UPDATE turns SET status = 'completed' WHERE conversation_id = ? AND seq = ? AND status = 'generating'",
             (CONV, seq + 1),

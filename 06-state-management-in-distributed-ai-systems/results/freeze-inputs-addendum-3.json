@@ -1,0 +1,8 @@
+{
+ "frozen_at_utc": "2026-11-29T07:22:56Z",
+ "note": "taken after the round-2 re-probe of v2 and before any v3 code change",
+ "sha256": {
+  "PROTOCOL-ADDENDUM-3.md": "5b8bd16e9eeb637f3452601bc75f93ef8ffacb628aec47b13a0ed08e01472bac",
+  "data/predictions-addendum-3.json": "cdac4a0c63aa94d21b525123ea9726b39472cb1ffd991ba492cd73f870e033e5"
+ }
+}

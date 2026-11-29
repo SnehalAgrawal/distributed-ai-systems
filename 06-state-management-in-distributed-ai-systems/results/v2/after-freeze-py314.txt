@@ -1,0 +1,203 @@
+After the v2 freeze: one run on Python 3.14.7 (SQLite 3.53.4), an observation, not a reported run. Same frozen code.
+run 20261129T064835Z; reportable (code frozen, all scenarios)
+
+PASS C001 E1.memory.b_context_turns = 0
+PASS C002 E1.memory.b_answer = "I don't have an address for the confirmation yet."
+PASS C003 E1.memory.a_restart_context_turns = 0
+PASS C004 E1.store.b_context_turns = 14
+PASS C005 E1.store.b_answer = "The confirmation will go to finance@birch.example."
+PASS C006 E1.store.a_restart_context_turns = 16
+PASS C007 E2.rewrite.turns_held = 14
+PASS C008 E2.rewrite.a_message_held = false
+PASS C009 E2.rewrite.b_message_held = true
+PASS C010 E2.rewrite.conflicts = 0
+PASS C011 E2.rewrite.model_calls = 2
+PASS C012 E2.append.turns_held = 16
+PASS C013 E2.append.a_message_held = true
+PASS C014 E2.append.b_message_held = true
+PASS C015 E2.append.conflicts = 1
+PASS C016 E2.append.b_context_turns = 12
+PASS C017 E2.append.seqs_contiguous = true
+PASS C018 E2.serialize_reject.b_outcome = "rejected"
+PASS C019 E2.serialize_reject.model_calls = 1
+PASS C020 E2.serialize_reject.turns_held = 14
+PASS C021 E2.serialize_enqueue.b_outcome = "completed"
+PASS C022 E2.serialize_enqueue.b_context_turns = 14
+PASS C023 E2.serialize_enqueue.turns_held = 16
+PASS C024 E2.serialize_enqueue.model_calls = 2
+PASS C025 E2.serialize_enqueue.max_concurrent_runs = 1
+PASS C026 E2.control_sequential_rewrite.turns_held = 16
+PASS C027 E3.blind.worker_outcome = "written"
+PASS C028 E3.blind.summary_has_phone = true
+PASS C029 E3.blind.final_version = 3
+PASS C030 E3.blind.model_calls = 1
+PASS C031 E3.checked_drop.worker_outcome = "dropped"
+PASS C032 E3.checked_drop.summary_has_phone = false
+PASS C033 E3.checked_drop.final_version = 2
+PASS C034 E3.checked_drop.model_calls = 1
+PASS C035 E3.checked_drop.refusals = 1
+PASS C036 E3.checked_drop.covers_to = 12
+PASS C037 E3.checked_recompute.worker_outcome = "written_after_retry"
+PASS C038 E3.checked_recompute.summary_has_phone = false
+PASS C039 E3.checked_recompute.final_version = 3
+PASS C040 E3.checked_recompute.model_calls = 2
+PASS C041 E3.checked_recompute.refusals = 1
+PASS C042 E3.checked_recompute.covers_to = 12
+PASS C043 E3.busy_cap.worker_outcome = "gave_up"
+PASS C044 E3.busy_cap.final_version = 4
+PASS C045 E3.busy_cap.model_calls = 3
+PASS C046 E3.busy_cap.refusals = 3
+PASS C047 E3.control.worker_outcome = "written"
+PASS C048 E3.control.final_version = 2
+PASS C049 E3.control.model_calls = 1
+PASS C050 E3.control.refusals = 0
+PASS C051 E4.none.deliveries = 2
+PASS C052 E4.none.executions = 2
+PASS C053 E4.none.model_calls = 2
+PASS C054 E4.none.sets_held = 2
+PASS C055 E4.none.notes_held = 5
+PASS C056 E4.none.second_write = "ok"
+PASS C057 E4.check_then_insert.deliveries = 2
+PASS C058 E4.check_then_insert.executions = 2
+PASS C059 E4.check_then_insert.model_calls = 2
+PASS C060 E4.check_then_insert.sets_held = 2
+PASS C061 E4.check_then_insert.notes_held = 5
+PASS C062 E4.check_then_insert.second_write = "ok"
+PASS C063 E4.unique.deliveries = 2
+PASS C064 E4.unique.executions = 2
+PASS C065 E4.unique.model_calls = 2
+PASS C066 E4.unique.sets_held = 1
+PASS C067 E4.unique.notes_held = 2
+PASS C068 E4.unique.second_write = "already_derived"
+PASS C069 E4.check_then_insert.checks_found_none = 2
+PASS C070 E4.control_single.deliveries = 1
+PASS C071 E4.control_single.executions = 1
+PASS C072 E4.control_single.model_calls = 1
+PASS C073 E4.control_single.sets_held = 1
+PASS C074 E4.control_single.notes_held = 2
+PASS C075 E5.lock_held.r_first = "locked"
+PASS C076 E5.lock_held.r_retry = "ok"
+PASS C077 E5.lock_held.w_write = "ok"
+PASS C078 E5.lock_held.final_has_phone = false
+PASS C079 E5.conditional.r_first = "ok"
+PASS C080 E5.conditional.w_write = "refused"
+PASS C081 E5.conditional.final_has_phone = false
+PASS C082 E5.lock_killed.r_first = "ok"
+PASS C083 E5.lease_killed.claim_at_0 = "refused"
+PASS C084 E5.lease_killed.claim_at_29 = "refused"
+PASS C085 E5.lease_killed.claim_at_30 = "ok"
+PASS C086 E5.lease_killed.new_token = 2
+PASS C087 E6.lease_only.b_claim = "ok"
+PASS C088 E6.lease_only.b_token = 2
+PASS C089 E6.lease_only.a_memory_write = "ok"
+PASS C090 E6.lease_only.a_record_write = "ok"
+PASS C091 E6.lease_only.memory_by = "A"
+PASS C092 E6.lease_only.record_by = "A"
+PASS C093 E6.lease_only.memory_notes = 2
+PASS C094 E6.lease_only.disagree = false
+PASS C095 E6.own_check.b_claim = "ok"
+PASS C096 E6.own_check.b_token = 2
+PASS C097 E6.own_check.a_memory_write = "ok"
+PASS C098 E6.own_check.a_record_write = "refused"
+PASS C099 E6.own_check.memory_by = "A"
+PASS C100 E6.own_check.record_by = "B"
+PASS C101 E6.own_check.memory_notes = 2
+PASS C102 E6.own_check.disagree = true
+PASS C103 E6.fenced.b_claim = "ok"
+PASS C104 E6.fenced.b_token = 2
+PASS C105 E6.fenced.a_memory_write = "stale_token"
+PASS C106 E6.fenced.a_record_write = "refused"
+PASS C107 E6.fenced.memory_by = "B"
+PASS C108 E6.fenced.record_by = "B"
+PASS C109 E6.fenced.memory_notes = 3
+PASS C110 E6.fenced.disagree = false
+PASS C111 E6.fenced_early.a_memory_write = "ok"
+PASS C112 E6.fenced_early.a_record_write = "refused"
+PASS C113 E6.fenced_early.a_notes_seen_before_b = true
+PASS C114 E6.fenced_early.memory_by = "B"
+PASS C115 E6.fenced_early.record_by = "B"
+PASS C116 E6.control_in_lease.b_claim = "refused"
+PASS C117 E6.control_in_lease.a_memory_write = "ok"
+PASS C118 E6.control_in_lease.a_record_write = "ok"
+PASS C119 E6.control_in_lease.memory_by = "A"
+PASS C120 E6.control_in_lease.record_by = "A"
+PASS C121 E7.summary_only.answer = "The confirmation will go to billing@birch.example."
+PASS C122 E7.summary_only.tail_turns = 0
+PASS C123 E7.summary_plus_tail.answer = "The confirmation will go to finance@birch.example."
+PASS C124 E7.summary_plus_tail.tail_turns = 2
+PASS C125 E8.before.holders = ["cache", "chunks", "evalset", "memory", "provider", "summary", "transcript"]
+PASS C126 E8.transcript_only.holders = ["cache", "chunks", "evalset", "memory", "provider", "summary"]
+PASS C127 E8.customer_id.holders = ["chunks", "evalset", "provider", "summary"]
+PASS C128 E8.lineage.holders = []
+PASS C129 E8.bg_blind.holders = ["summary"]
+PASS C130 E8.bg_checked.holders = []
+PASS C131 E8.rebuild_no_tombstone.holders = ["chunks", "export"] (addendum 1)
+PASS C132 E8.rebuild_tombstone.holders = ["export"] (addendum 1)
+PASS C133 E9.no_row.client_chunks = 3
+PASS C134 E9.no_row.assistant_row = "absent"
+PASS C135 E9.no_row.turns_held = 15
+PASS C136 E9.no_row.sweep_at_20 = 0
+PASS C137 E9.row.client_chunks = 3
+PASS C138 E9.row.sweep_at_5 = 0
+PASS C139 E9.row.sweep_at_20 = 1
+PASS C140 E9.row.final_status = "interrupted"
+PASS C141 E9.row.partial_content = "The confirmation will"
+PASS C142 E9.row.turns_held = 16
+PASS C143 E10.control.attempts = 1
+PASS C144 E10.control.copies = 1
+PASS C145 E10.blind_retry.first_attempt = "connection_closed"
+PASS C146 E10.blind_retry.attempts = 2
+PASS C147 E10.blind_retry.copies = 2
+PASS C148 E10.list_then_add.first_attempt = "connection_closed"
+PASS C149 E10.list_then_add.attempts = 1
+PASS C150 E10.list_then_add.lookups = 1
+PASS C151 E10.list_then_add.copies = 1
+PASS C152 E10.list_then_add.outcome = "found_after_lookup"
+PASS C153 E10.delete_conversation_only.conversation_exists = false
+PASS C154 E10.delete_conversation_only.items_held = 12
+PASS C155 E10.delete_items_then_conversation.conversation_exists = false
+PASS C156 E10.delete_items_then_conversation.items_held = 0
+PASS C157 E2.stale_reply_refile.b_reply = "The confirmation will go to billing@birch.example."
+PASS C158 E2.stale_reply_refile.turns_held = 16
+PASS C159 E2.stale_reply_refile.conflicts = 1
+PASS C160 E2.stale_reply_refile.b_context_turns = 12
+PASS C161 E2.stale_reply_refile.model_calls = 2
+PASS C162 E2.stale_reply_regenerate.b_reply = "The confirmation will go to finance@birch.example."
+PASS C163 E2.stale_reply_regenerate.turns_held = 16
+PASS C164 E2.stale_reply_regenerate.conflicts = 1
+PASS C165 E2.stale_reply_regenerate.b_context_turns = 14
+PASS C166 E2.stale_reply_regenerate.model_calls = 3
+PASS C167 E2.serialize_reject_expired.b_outcome = "completed"
+PASS C168 E2.serialize_reject_expired.max_concurrent_runs = 2
+PASS C169 E2.serialize_reject_expired.turns_held = 16
+PASS C170 E2.serialize_reject_expired.conflicts = 1
+PASS C171 E2.serialize_reject_expired.model_calls = 2
+PASS C172 E6.fenced_new_holder_dies.a_memory_write = "ok"
+PASS C173 E6.fenced_new_holder_dies.a_record_write = "refused"
+PASS C174 E6.fenced_new_holder_dies.memory_by = "A"
+PASS C175 E6.fenced_new_holder_dies.record_by = null
+PASS C176 E6.fenced_new_holder_dies.disagree = true
+PASS C177 E8.echo_customer_id.holders = ["chunks", "evalset", "provider", "summary", "transcript"]
+PASS C178 E8.echo_lineage.holders = []
+PASS C179 E8.lineage_after_transcript_only.holders = []
+PASS C180 E9.live_swept.sweep_marked = 1
+PASS C181 E9.live_swept.writer_outcome = "superseded"
+PASS C182 E9.live_swept.client_chunks = 3
+PASS C183 E9.live_swept.final_status = "interrupted"
+PASS C184 E9.live_swept.partial_content = "The confirmation will"
+
+184/184 checks passed
+
+Observations (not checks):
+  E8 before: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 1, "memory_notes": 2, "provider_items": 12}
+  E8 bg_blind: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
+  E8 bg_checked: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
+  E8 customer_id: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 12}
+  E8 echo_customer_id: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 12}
+  E8 echo_lineage: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
+  E8 lineage: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
+  E8 lineage_after_transcript_only: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
+  E8 rebuild_no_tombstone: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
+  E8 rebuild_tombstone: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 0, "memory_notes": 0, "provider_items": 0}
+  E8 transcript_only: raw_bytes_in = ["memory.db", "provider.db", "store.db"]; remaining = {"cache_entries": 1, "memory_notes": 2, "provider_items": 12}
+  environment: {"macos": "26.7.3", "python": "3.14.7", "secure_delete_default": 0, "sqlite": "3.53.4"}
