@@ -1,0 +1,11 @@
+{
+ "frozen_at_utc": "2026-11-29T05:50:00+00:00",
+ "note": "Third input freeze: PROTOCOL-ADDENDUM-2.md (fixes after the delegated review), hashed before any code change. Earlier: freeze-inputs-v1.json (before any code), freeze-inputs-v2.json (addendum 1). config.json and documents.json unchanged since v2.",
+ "files": {
+  "PROTOCOL.md": "a774c2e1025bbb062067d471583bc77328d3f4f01644217d7b8ef849d69ff59c",
+  "PROTOCOL-ADDENDUM-1.md": "e92c95bb71eaabf5180728d991f1cef415e3a083a3186e85605797efa02797f8",
+  "PROTOCOL-ADDENDUM-2.md": "ee66817858d60c5e26f344ec8ec1f1e8122a74e1b9e34a9a2ccf431fbe223f0c",
+  "data/config.json": "9fb2b4e8b74f5a2e16e142414200dafe2ee9f912eae97a942cbb4ba7b431be57",
+  "data/documents.json": "30d14950025fedbd9d687301f51fb760975a5d45f2db1ab2a429f8d730ac641c"
+ }
+}

@@ -1,0 +1,54 @@
+Runs: 2026-11-29T05:51:22+00:00, 2026-11-29T05:53:49+00:00, 2026-11-29T05:56:16+00:00
+
+S1: stable section identical across 3 runs
+S2: stable section identical across 3 runs
+S3: stable section identical across 3 runs
+S4: stable section identical across 3 runs
+S5: stable section identical across 3 runs
+S6: stable section identical across 3 runs
+S7: stable section identical across 3 runs
+S8: stable section identical across 3 runs
+S9: stable section identical across 3 runs
+S10: stable section identical across 3 runs
+
+Timings (min .. max across runs):
+  S1 s1a_response_s: 0.835 .. 0.856  [0.856, 0.835, 0.836]
+  S1 s1b_accept_s: 0.004 .. 0.007  [0.007, 0.004, 0.007]
+  S1 s1b_job_s: 0.836 .. 0.864  [0.864, 0.856, 0.836]
+  S1 s1b_polls: 1 .. 1  [1, 1, 1]
+  S1 s1c_accept_s: 0.003 .. 0.004  [0.004, 0.003, 0.003]
+  S1 s1c_job_s: 7.991 .. 8.036  [8.006, 8.036, 7.991]
+  S1 s1c_polls: 8 .. 8  [8, 8, 8]
+  S2 s2_first_504_s: 6.004 .. 6.005  [6.004, 6.004, 6.005]
+  S2 s2_first_server_done_s: 8.015 .. 8.042  [8.042, 8.017, 8.015]
+  S2 s2_retry_504_s: 6.003 .. 6.005  [6.005, 6.004, 6.003]
+  S2 s2_retry_server_done_s: 8.015 .. 8.025  [8.019, 8.015, 8.025]
+  S3 s3_response_s: 4.507 .. 4.512  [4.512, 4.51, 4.507]
+  S3 s3_calls: 12 .. 12  [12, 12, 12]
+  S3 s3_last_call_arrived_s: 4.379 .. 4.391  [4.385, 4.379, 4.391]
+  S3 s3_last_call_ended_s: 4.679 .. 4.696  [4.689, 4.679, 4.696]
+  S4 s4d_response_s: 8.012 .. 8.039  [8.039, 8.034, 8.012]
+  S4 s4a_server_done_s: 7.988 .. 8.011  [8.011, 8.008, 7.988]
+  S4 s4b_server_stopped_s: 4.966 .. 4.981  [4.981, 4.97, 4.966]
+  S4 s4c_accept_s: 0.004 .. 0.007  [0.007, 0.007, 0.004]
+  S6 s6b_job_s: 2.174 .. 2.177  [2.174, 2.177, 2.174]
+  S7 s7a_calls: 7 .. 7  [7, 7, 7]
+  S7 s7a_restart_s: 0.11 .. 0.116  [0.11, 0.115, 0.116]
+  S7 s7a_connection_errors: 0 .. 0  [0, 0, 0]
+  S7 s7b_calls: 27 .. 27  [27, 27, 27]
+  S7 s7b_restart_s: 0.053 .. 0.133  [0.133, 0.118, 0.053]
+  S7 s7b_connection_errors: 0 .. 0  [0, 0, 0]
+  S8 s8a_200: 0 .. 0  [0, 0, 0]
+  S8 s8a_504: 24 .. 24  [24, 24, 24]
+  S8 s8a_fastest_s: 6.006 .. 6.008  [6.008, 6.007, 6.006]
+  S8 s8a_slowest_s: 6.014 .. 6.015  [6.014, 6.015, 6.014]
+  S8 s8a_max_waiting_calls: 20 .. 20  [20, 20, 20]
+  S8 s8b_burst_s: 0.029 .. 0.044  [0.032, 0.029, 0.044]
+  S8 s8b_all_done_s: 6.314 .. 6.347  [6.314, 6.328, 6.347]
+  S8 s8b_longest_queue_wait_s: 4.21 .. 4.219  [4.21, 4.215, 4.219]
+  S9 s9_calls_arrived_after_delete: 9 .. 9  [9, 9, 9]
+  S9 s9_cancelled_at_s: 4.997 .. 5.021  [4.997, 5.021, 5.006]
+  S10 s10a_response_s: 0.859 .. 0.87  [0.866, 0.859, 0.87]
+  S10 s10b_response_s: 2.051 .. 2.058  [2.058, 2.058, 2.051]
+
+RESULT: stable sections identical

@@ -1,0 +1,490 @@
+{
+ "environment": {
+  "started_utc": "2026-11-29T06:10:39+00:00",
+  "finished_utc": "2026-11-29T06:13:04+00:00",
+  "python": "3.12.13",
+  "sqlite": "3.51.0",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "load_average_1m_at_start": 2.17,
+  "sleep_overshoot_median_ms": 3.1,
+  "scenarios": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "S7",
+   "S8",
+   "S9",
+   "S10"
+  ],
+  "dev_run": false,
+  "inputs_frozen_at": "2026-11-29T06:05:48+00:00",
+  "code_frozen": true
+ },
+ "observations": {
+  "S1": {
+   "stable": {
+    "s1a_status": 200,
+    "s1a_calls": 4,
+    "s1a_result_hash": "ceffbfa18edc8245988b07ac080da9177073a9d98b2bc9e07817dcf859873681",
+    "s1b_status": 202,
+    "s1b_location": true,
+    "s1b_retry_after": "1",
+    "s1b_final": "succeeded",
+    "s1b_calls": 4,
+    "s1b_result_hash": "ceffbfa18edc8245988b07ac080da9177073a9d98b2bc9e07817dcf859873681",
+    "s1c_status": 202,
+    "s1c_final": "succeeded",
+    "s1c_calls": 27,
+    "s1c_poll_http_statuses": [
+     200
+    ],
+    "s1c_result_hash": "d843a156877ecf16bf344acb64c929f33d0b72dffa72088a5bfea4510ef4a693"
+   },
+   "timing": {
+    "s1a_response_s": 0.838,
+    "s1b_accept_s": 0.007,
+    "s1b_job_s": 0.858,
+    "s1b_polls": 1,
+    "s1c_accept_s": 0.002,
+    "s1c_job_s": 8.013,
+    "s1c_polls": 8
+   },
+   "detail": {
+    "s1a_body_keys": [
+     "result"
+    ],
+    "s1b_202_body": {
+     "job_id": "09fd5e1707c8",
+     "status": "queued",
+     "duplicate": false
+    },
+    "s1c_last_poll": {
+     "steps_done": 5,
+     "steps_total": 5,
+     "current_step": null
+    }
+   }
+  },
+  "S2": {
+   "stable": {
+    "s2_first_status": 504,
+    "s2_first_by": "proxy",
+    "s2_first_server_completed": true,
+    "s2_first_completed_after_client_504": true,
+    "s2_first_calls": 27,
+    "s2_retry_status": 504,
+    "s2_retry_by": "proxy",
+    "s2_retry_server_completed": true,
+    "s2_total_calls": 54,
+    "s2_results_received_by_client": 0
+   },
+   "timing": {
+    "s2_first_504_s": 6.004,
+    "s2_first_server_done_s": 7.999,
+    "s2_retry_504_s": 6.003,
+    "s2_retry_server_done_s": 7.993
+   },
+   "detail": {
+    "server_write_results": [
+     {
+      "run_id": "s2-1",
+      "ok": true
+     },
+     {
+      "run_id": "s2-2",
+      "ok": true
+     }
+    ]
+   }
+  },
+  "S3": {
+   "stable": {
+    "s3_status": 504,
+    "s3_by": "app",
+    "s3_error": "deadline_exceeded",
+    "s3_completed_steps": [
+     "extract"
+    ],
+    "s3_stopped_in": "summarize",
+    "s3_fewer_calls_than_full_run": true,
+    "s3_calls_started_after_deadline": 0,
+    "s3_server_logged_stop": "deadline_exceeded"
+   },
+   "timing": {
+    "s3_response_s": 4.507,
+    "s3_calls": 12,
+    "s3_last_call_arrived_s": 4.382,
+    "s3_last_call_ended_s": 4.685
+   },
+   "detail": {}
+  },
+  "S4": {
+   "stable": {
+    "s4d_status": 200,
+    "s4d_result_hash": "d843a156877ecf16bf344acb64c929f33d0b72dffa72088a5bfea4510ef4a693",
+    "s4a_server_outcome": "completed",
+    "s4a_calls": 27,
+    "s4b_server_outcome": "stopped",
+    "s4b_reason": "client_gone",
+    "s4b_stopped_before": "classify",
+    "s4b_completed": [
+     "extract",
+     "summarize"
+    ],
+    "s4b_calls": 13,
+    "s4b_calls_per_step": {
+     "extract": 1,
+     "summarize": 12
+    },
+    "s4c_status": 202,
+    "s4c_final": "succeeded",
+    "s4c_calls": 27,
+    "s4c_result_hash": "d843a156877ecf16bf344acb64c929f33d0b72dffa72088a5bfea4510ef4a693"
+   },
+   "timing": {
+    "s4d_response_s": 8.047,
+    "s4a_server_done_s": 8.009,
+    "s4b_server_stopped_s": 4.962,
+    "s4c_accept_s": 0.004
+   },
+   "detail": {
+    "s4a_response_write_ok": true
+   }
+  },
+  "S5": {
+   "stable": {
+    "s5a_statuses": [
+     202,
+     202
+    ],
+    "s5a_distinct_jobs": 2,
+    "s5a_calls": 16,
+    "s5b_statuses": [
+     202,
+     202,
+     202
+    ],
+    "s5b_same_location": true,
+    "s5b_second_marked_duplicate": true,
+    "s5b_status_at_third_submit": "succeeded",
+    "s5b_job_rows_with_key": 1,
+    "s5b_calls": 8,
+    "s5c_status": 422,
+    "s5c_new_rows": 0,
+    "s5d_statuses": [
+     202,
+     202
+    ],
+    "s5d_same_job": true,
+    "s5d_job_rows_with_key": 1,
+    "s5d_calls": 8
+   },
+   "timing": {},
+   "detail": {
+    "s5b_status_at_second_submit": "queued",
+    "s5c_body": {
+     "error": "idempotency key already used with a different request body"
+    },
+    "s5d_duplicate_flags": [
+     false,
+     true
+    ]
+   }
+  },
+  "S6": {
+   "stable": {
+    "s6a_statuses": [
+     502,
+     502
+    ],
+    "s6a_failed_step": "entities",
+    "s6a_body_keys": [
+     "by",
+     "detail",
+     "error",
+     "failed_step"
+    ],
+    "s6a_calls_first": 8,
+    "s6a_calls_total": 16,
+    "s6a_calls_per_step": {
+     "classify": 2,
+     "entities": 6,
+     "extract": 2,
+     "summarize": 6
+    },
+    "s6b_status": 202,
+    "s6b_final": "failed",
+    "s6b_failed_step": "entities",
+    "s6b_partial_steps": [
+     "extract",
+     "summarize",
+     "classify"
+    ],
+    "s6b_progress": {
+     "steps_done": 3,
+     "steps_total": 4,
+     "current_step": null
+    },
+    "s6b_calls": 8
+   },
+   "timing": {
+    "s6b_job_s": 2.19
+   },
+   "detail": {
+    "s6a_body": {
+     "error": "step_failed",
+     "by": "app",
+     "failed_step": "entities",
+     "detail": "model returned 500 for entities chunk 2 (attempt 2)"
+    },
+    "s6b_error": "model returned 500 for entities chunk 2 (attempt 2)",
+    "s6b_partial": {
+     "extract": {
+      "title": "Plan change request with three invoices (scanned copy)",
+      "pages": 30
+     },
+     "summarize": {
+      "summary": "[pages 1-10: summary of 'Plan change request with three invoices (scanned copy)'] [pages 11-20: summary of 'Plan change request with three invoices (scanned copy)'] [pages 21-30: summary of 'Plan change request with three invoices (scanned copy)']"
+     },
+     "classify": {
+      "label": "plan_change"
+     }
+    }
+   }
+  },
+  "S7": {
+   "stable": {
+    "s7a_status": 202,
+    "s7a_final_status": "running",
+    "s7a_poll_statuses_after_restart": [
+     "running"
+    ],
+    "s7a_steps_done_changed_after_restart": false,
+    "s7a_calls_complete": false,
+    "s7a_calls_arrived_after_kill": 0,
+    "s7a_result_hash": null,
+    "s7b_status": 202,
+    "s7b_final_status": "succeeded",
+    "s7b_poll_statuses_after_restart": [
+     "running",
+     "succeeded"
+    ],
+    "s7b_steps_done_changed_after_restart": true,
+    "s7b_calls_complete": true,
+    "s7b_calls_arrived_after_kill": 20,
+    "s7b_result_hash": "d843a156877ecf16bf344acb64c929f33d0b72dffa72088a5bfea4510ef4a693"
+   },
+   "timing": {
+    "s7a_calls": 7,
+    "s7a_restart_s": 0.112,
+    "s7a_connection_errors": 0,
+    "s7b_calls": 27,
+    "s7b_restart_s": 0.058,
+    "s7b_connection_errors": 0
+   },
+   "detail": {
+    "s7a_at_kill": {
+     "status": "running",
+     "steps_done": 1
+    },
+    "s7a_polls": [
+     {
+      "t": 4.123,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     },
+     {
+      "t": 5.125,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     },
+     {
+      "t": 6.13,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     },
+     {
+      "t": 7.132,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     },
+     {
+      "t": 8.139,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     },
+     {
+      "t": 9.146,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     },
+     {
+      "t": 10.148,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     },
+     {
+      "t": 11.151,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     },
+     {
+      "t": 12.158,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     }
+    ],
+    "s7b_at_kill": {
+     "status": "running",
+     "steps_done": 1
+    },
+    "s7b_polls": [
+     {
+      "t": 4.064,
+      "http": 200,
+      "status": "running",
+      "steps_done": 1
+     },
+     {
+      "t": 5.065,
+      "http": 200,
+      "status": "running",
+      "steps_done": 2
+     },
+     {
+      "t": 6.069,
+      "http": 200,
+      "status": "running",
+      "steps_done": 3
+     },
+     {
+      "t": 7.075,
+      "http": 200,
+      "status": "running",
+      "steps_done": 3
+     },
+     {
+      "t": 8.077,
+      "http": 200,
+      "status": "succeeded",
+      "steps_done": 5
+     },
+     {
+      "t": 9.08,
+      "http": 200,
+      "status": "succeeded",
+      "steps_done": 5
+     },
+     {
+      "t": 10.085,
+      "http": 200,
+      "status": "succeeded",
+      "steps_done": 5
+     },
+     {
+      "t": 11.093,
+      "http": 200,
+      "status": "succeeded",
+      "steps_done": 5
+     },
+     {
+      "t": 12.095,
+      "http": 200,
+      "status": "succeeded",
+      "steps_done": 5
+     }
+    ]
+   }
+  },
+  "S8": {
+   "stable": {
+    "s8a_requests": 24,
+    "s8a_504_at_least_13": true,
+    "s8a_only_200_or_504": true,
+    "s8a_all_completed_server_side": true,
+    "s8a_completed_after_504": true,
+    "s8a_calls": 192,
+    "s8a_max_in_flight": 4,
+    "s8a_calls_waited": true,
+    "s8b_statuses": "AAAAAAAAAAAARRRRRRRRRRRR",
+    "s8b_429_retry_after": [
+     "1"
+    ],
+    "s8b_job_rows": 12,
+    "s8b_final_statuses": [
+     "succeeded"
+    ],
+    "s8b_calls": 96,
+    "s8b_max_in_flight": 4,
+    "s8b_max_waiting": 0
+   },
+   "timing": {
+    "s8a_200": 0,
+    "s8a_504": 24,
+    "s8a_fastest_s": 6.006,
+    "s8a_slowest_s": 6.013,
+    "s8a_max_waiting_calls": 20,
+    "s8b_burst_s": 0.033,
+    "s8b_all_done_s": 6.305,
+    "s8b_longest_queue_wait_s": 4.187
+   },
+   "detail": {}
+  },
+  "S9": {
+   "stable": {
+    "s9_status": 202,
+    "s9_delete_status": 202,
+    "s9_delete_body_status": "cancel_requested",
+    "s9_final": "cancelled",
+    "s9_calls": 13,
+    "s9_calls_per_step": {
+     "extract": 1,
+     "summarize": 12
+    },
+    "s9_progress": {
+     "steps_done": 2,
+     "steps_total": 5,
+     "current_step": null
+    },
+    "s9_partial_steps": [
+     "extract",
+     "summarize"
+    ]
+   },
+   "timing": {
+    "s9_calls_arrived_after_delete": 9,
+    "s9_cancelled_at_s": 4.996
+   },
+   "detail": {}
+  },
+  "S10": {
+   "stable": {
+    "s10a_status": 200,
+    "s10a_job_status": "succeeded",
+    "s10a_result_hash": "ceffbfa18edc8245988b07ac080da9177073a9d98b2bc9e07817dcf859873681",
+    "s10b_status": 202,
+    "s10b_has_location": true,
+    "s10b_final": "succeeded",
+    "s10b_calls": 27
+   },
+   "timing": {
+    "s10a_response_s": 0.867,
+    "s10b_response_s": 2.051
+   },
+   "detail": {}
+  }
+ }
+}

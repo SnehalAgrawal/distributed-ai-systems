@@ -1,0 +1,5 @@
+S8a: server-side completion of the 24 synchronous pipelines, in seconds after the first request arrived (demo time; x10 for the article). The client got the proxy's 504 at about 6 s.
+
+2026-11-29T06:10:39+00:00: 24 completed; first at 10.33 s, last at 12.57 s
+2026-11-29T06:13:06+00:00: 24 completed; first at 10.89 s, last at 12.57 s
+2026-11-29T06:15:33+00:00: 24 completed; first at 11.47 s, last at 12.50 s

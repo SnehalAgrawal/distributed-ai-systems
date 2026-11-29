@@ -1,0 +1,126 @@
+Report for the run started 2026-11-29T06:15:33+00:00 (S1, S2, S3, S4, S5, S6, S7, S8, S9, S10)
+Python 3.12.13, SQLite 3.51.0, macOS-26.7.3-arm64-arm-64bit; load average 2.82; median sleep overshoot 3.14 ms; code frozen: True
+
+
+
+PASS  S1a   sync small: status: observed 200, expected 200
+PASS  S1a   sync small: response time (s): observed 0.828, expected 0.79 ± 0.4
+PASS  S1a   sync small: calls: observed 4, expected 4
+PASS  S1b   async small: status: observed 202, expected 202
+PASS  S1b   async small: time to 202 (s): observed 0.008, expected < 0.3
+PASS  S1b   async small: Location is /jobs/<id>: observed true, expected true
+PASS  S1b   async small: Retry-After: observed "1", expected 1
+PASS  S1b   async small: final status: observed "succeeded", expected succeeded
+PASS  S1b   async small: calls: observed 4, expected 4
+PASS  S1b   async small: result identical to S1a (hash): observed "ceffbfa18edc8245988b07ac080da9177073a9d98b2bc9e07817dcf859873681", expected ceffbfa18edc8245988b07ac080da9177073a9d98b2bc9e07817dcf859873681
+PASS  S1c   async large: status: observed 202, expected 202
+PASS  S1c   async large: time to 202 (s): observed 0.004, expected < 0.3
+PASS  S1c   async large: final status: observed "succeeded", expected succeeded
+PASS  S1c   async large: job duration in the record (s): observed 8.009, expected 7.85 ± 0.4
+PASS  S1c   async large: calls: observed 27, expected 27
+PASS  S1c   async large: HTTP statuses of every poll through the proxy: observed [200], expected [200]
+PASS  S2    first attempt: status: observed 504, expected 504
+PASS  S2    first attempt: 504 came from the proxy: observed "proxy", expected proxy
+PASS  S2    first attempt: time to 504 (s): observed 6.004, expected 6.00 ± 0.4
+PASS  S2    server completed the pipeline anyway: observed true, expected true
+PASS  S2    server completed after the client got its 504: observed true, expected true
+PASS  S2    server completion time (s): observed 8.005, expected 7.85 ± 0.4
+PASS  S2    first attempt: calls: observed 27, expected 27
+PASS  S2    retry: status: observed 504, expected 504
+PASS  S2    calls after the retry: observed 54, expected 54
+PASS  S2    results the client received: observed 0, expected 0
+PASS  S3    status: observed 504, expected 504
+PASS  S3    the 504 came from the app: observed "app", expected app
+PASS  S3    error: observed "deadline_exceeded", expected deadline_exceeded
+PASS  S3    response time (s): observed 4.506, expected 4.50 ± 0.4
+PASS  S3    response came before the proxy's limit (s): observed 4.506, expected < 6.0
+PASS  S3    calls that started after the deadline: observed 0, expected 0
+PASS  S3    fewer calls than a full run (27): observed true, expected true
+PASS  S4d   sync large, direct: status: observed 200, expected 200
+PASS  S4a   no disconnect check: server outcome: observed "completed", expected completed
+PASS  S4a   no disconnect check: calls: observed 27, expected 27
+PASS  S4b   disconnect check: server outcome: observed "stopped", expected stopped
+PASS  S4b   disconnect check: reason: observed "client_gone", expected client_gone
+PASS  S4b   disconnect check: stopped before: observed "classify", expected classify
+PASS  S4b   disconnect check: calls: observed 13, expected 13
+PASS  S4c   async: status: observed 202, expected 202
+PASS  S4c   async: final status for a new client: observed "succeeded", expected succeeded
+PASS  S4c   async: calls: observed 27, expected 27
+PASS  S4c   async: result identical to S4d (hash): observed "d843a156877ecf16bf344acb64c929f33d0b72dffa72088a5bfea4510ef4a693", expected d843a156877ecf16bf344acb64c929f33d0b72dffa72088a5bfea4510ef4a693
+PASS  S5a   no key: statuses: observed [202, 202], expected [202, 202]
+PASS  S5a   no key: distinct jobs: observed 2, expected 2
+PASS  S5a   no key: calls: observed 16, expected 16
+PASS  S5b   same key: statuses: observed [202, 202, 202], expected [202, 202, 202]
+PASS  S5b   same key: one Location for all three: observed true, expected true
+PASS  S5b   same key: job rows with the key: observed 1, expected 1
+PASS  S5b   same key: calls: observed 8, expected 8
+PASS  S5c   same key, different body: status: observed 422, expected 422
+PASS  S5c   same key, different body: new job rows: observed 0, expected 0
+PASS  S5d   concurrent same key: statuses: observed [202, 202], expected [202, 202]
+PASS  S5d   concurrent same key: same job: observed true, expected true
+PASS  S5d   concurrent same key: job rows: observed 1, expected 1
+PASS  S5d   concurrent same key: calls: observed 8, expected 8
+PASS  S6a   sync: statuses: observed [502, 502], expected [502, 502]
+PASS  S6a   sync: failed step: observed "entities", expected entities
+PASS  S6a   sync: no step outputs in the response: observed true, expected true
+PASS  S6a   sync: calls, first request: observed 8, expected 8
+PASS  S6a   sync: calls after the retry: observed 16, expected 16
+PASS  S6a   sync: calls per step after the retry: observed {"classify": 2, "entities": 6, "extract": 2, "summarize": 6}, expected {"classify": 2, "entities": 6, "extract": 2, "summarize": 6}
+PASS  S6b   async: status: observed 202, expected 202
+PASS  S6b   async: final status: observed "failed", expected failed
+PASS  S6b   async: failed step: observed "entities", expected entities
+PASS  S6b   async: partial results kept: observed ["extract", "summarize", "classify"], expected ["extract", "summarize", "classify"]
+PASS  S6b   async: progress: observed [3, 4], expected [3, 4]
+PASS  S6b   async: calls: observed 8, expected 8
+PASS  S7a   in-process: status: observed 202, expected 202
+PASS  S7a   in-process: job status after the restart: observed ["running"], expected ["running"]
+PASS  S7a   in-process: final row status: observed "running", expected running
+PASS  S7a   in-process: progress changed after the restart: observed false, expected false
+PASS  S7a   in-process: calls that arrived after the kill: observed 0, expected 0
+PASS  S7a   in-process: all 27 calls made: observed false, expected false
+PASS  S7b   worker: status: observed 202, expected 202
+PASS  S7b   worker: final status: observed "succeeded", expected succeeded
+PASS  S7b   worker: all 27 calls made: observed true, expected true
+PASS  S7b   worker: result identical to S4d (hash): observed "d843a156877ecf16bf344acb64c929f33d0b72dffa72088a5bfea4510ef4a693", expected d843a156877ecf16bf344acb64c929f33d0b72dffa72088a5bfea4510ef4a693
+PASS  S8a   sync: at least 13 of 24 got the proxy's 504: observed true, expected true
+PASS  S8a   sync: every answer was 200 or 504: observed true, expected true
+PASS  S8a   sync: every request's work completed on the server: observed true, expected true
+PASS  S8a   sync: including every request that got a 504: observed true, expected true
+PASS  S8a   sync: calls: observed 192, expected 192
+PASS  S8a   sync: calls waited for a slot in the stand-in: observed true, expected true
+PASS  S8b   async: 202 (A) and 429 (R) in order: observed "AAAAAAAAAAAARRRRRRRRRRRR", expected AAAAAAAAAAAARRRRRRRRRRRR
+PASS  S8b   async: Retry-After on every 429: observed ["1"], expected ["1"]
+PASS  S8b   async: job rows: observed 12, expected 12
+PASS  S8b   async: final statuses: observed ["succeeded"], expected ["succeeded"]
+PASS  S8b   async: calls: observed 96, expected 96
+PASS  S8b   async: at most 4 calls at once: observed true, expected true
+PASS  S8b   async: calls that waited for a slot: observed 0, expected 0
+PASS  S9    status: observed 202, expected 202
+PASS  S9    DELETE: status: observed 202, expected 202
+PASS  S9    DELETE: job status: observed "cancel_requested", expected cancel_requested
+PASS  S9    final status: observed "cancelled", expected cancelled
+PASS  S9    calls: observed 13, expected 13
+PASS  S9    calls per step: observed {"extract": 1, "summarize": 12}, expected {"extract": 1, "summarize": 12}
+PASS  S9    progress: observed [2, 5], expected [2, 5]
+PASS  S10a  small: status: observed 200, expected 200
+PASS  S10a  small: job status in the body: observed "succeeded", expected succeeded
+PASS  S10a  small: result identical to S1a (hash): observed "ceffbfa18edc8245988b07ac080da9177073a9d98b2bc9e07817dcf859873681", expected ceffbfa18edc8245988b07ac080da9177073a9d98b2bc9e07817dcf859873681
+PASS  S10a  small: response time (s): observed 0.878, expected 0.79 ± 0.45
+PASS  S10b  large: status: observed 202, expected 202
+PASS  S10b  large: Location header: observed true, expected true
+PASS  S10b  large: response time (s): observed 2.051, expected 2.00 ± 0.4
+PASS  S10b  large: final status: observed "succeeded", expected succeeded
+PASS  S10b  large: calls: observed 27, expected 27
+
+108/108 checks passed
+
+Measured, not predicted:
+  S1: s1a_response_s=0.828, s1b_accept_s=0.008, s1b_job_s=0.832, s1b_polls=1, s1c_accept_s=0.004, s1c_job_s=8.009, s1c_polls=8
+  S2: s2_first_504_s=6.004, s2_first_server_done_s=8.005, s2_retry_504_s=6.003, s2_retry_server_done_s=7.988
+  S3: s3_response_s=4.506, s3_calls=12, s3_last_call_arrived_s=4.36, s3_last_call_ended_s=4.662
+  S4: s4d_response_s=8.002, s4a_server_done_s=7.993, s4b_server_stopped_s=4.973, s4c_accept_s=0.009
+  S6: s6b_job_s=2.168
+  S7: s7a_calls=7, s7a_restart_s=0.113, s7a_connection_errors=0, s7b_calls=27, s7b_restart_s=0.059, s7b_connection_errors=0
+  S8: s8a_200=0, s8a_504=24, s8a_fastest_s=6.005, s8a_slowest_s=6.011, s8a_max_waiting_calls=20, s8b_burst_s=0.024, s8b_all_done_s=6.302, s8b_longest_queue_wait_s=4.2
+  S9: s9_calls_arrived_after_delete=9, s9_cancelled_at_s=5.002
+  S10: s10a_response_s=0.878, s10b_response_s=2.051

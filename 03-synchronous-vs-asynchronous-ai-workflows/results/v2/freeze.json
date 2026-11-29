@@ -1,0 +1,21 @@
+{
+ "frozen_at_utc": "2026-11-29T05:51:09+00:00",
+ "note": "Second code freeze, after PROTOCOL-ADDENDUM-2 (fixes F1-F7 from the delegated review), before the second set of reported runs. The first code freeze is results/v1/freeze.json.",
+ "files": {
+  "common.py": "8d8d57c2a1dd4b95718e531f94e0ac896f06b281c24867d2faa8a3cdf3ff09ac",
+  "pipeline.py": "16748d0476600d9d07a2908ac136d0a463edab82bdb20071c55fa8e35d9c7d0c",
+  "standin.py": "93d22ba89805ae9486335d7389fc6a472550dfd36523f92ba62e16b40c369691",
+  "store.py": "b861c252e775b117a74fe84109f6ae6a2ed79c57a081953c6d623c8ae8a0f049",
+  "sync_api.py": "888033acfdb1de26546f168d2eb8a7b33cb9d3bfb977401060998f1d6b9f5bd4",
+  "jobs_api.py": "5db7394c9769e6b49201451d20a86363da9e920fecdeeef63e11f7b12667ca24",
+  "worker.py": "a1552c9865cf462c9d20ac3f6aafb0b83ffb6ec44d5e792a7af162c3b880c0e6",
+  "proxy.py": "b4cce56433365248db15f05c4a7d0f379ad673fd187c4f0b10e669fb78187493",
+  "scenarios.py": "3af1b046b3ab6503e530b182389bf3f04a71e4f36d7e9077f10e77ae60449df9",
+  "run.py": "b7e150eae07e2a54c4de57fc1b51c7227ff01290224571426c7d4124a770b4e2",
+  "report.py": "f3ecb275f3f420c3b92d5f235eb9ed5e28caa05a3b5bc06a53740bd9a62410e3",
+  "compare.py": "aec13a0af33eaf28a92db431403099364ac4fde720951e68271ec401c183c943",
+  "test_demo.py": "ce371343a6618a6ebf6da6e37fb44f3ab61f6e67c0e1ae1f3c8cba45608c81ca",
+  "hybrid_snippet.py": "7b70ddc078c9d30f2bcdc71ca3e7921c03ed3bca1337f0a3082dbb30e6093c14",
+  "after_freeze.py": "0160c0538f5848b46a120a13d9fa47c6c526f86f117851f802d1d6436e140b56"
+ }
+}

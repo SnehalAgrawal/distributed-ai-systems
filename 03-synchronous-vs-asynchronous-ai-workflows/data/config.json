@@ -1,0 +1,43 @@
+{
+  "time_scale_article_s_per_demo_s": 10,
+  "host": "127.0.0.1",
+  "ports": {"standin": 8650, "proxy": 8651, "sync_api": 8652, "jobs_api": 8653},
+  "model": {
+    "concurrency_cap": 4,
+    "chunk_pages": 10,
+    "durations_s": {
+      "extract_base": 0.10,
+      "extract_per_page": 0.01,
+      "summarize_per_chunk": 0.30,
+      "classify": 0.15,
+      "entities_per_chunk": 0.20,
+      "validate": 0.40
+    }
+  },
+  "pipeline": {"max_attempts": 2, "retry_backoff_s": 0.05, "call_timeout_s": 30},
+  "proxy": {"idle_timeout_s": 6.0},
+  "sync": {"s3_deadline_s": 4.5},
+  "jobs": {
+    "retry_after_s": 1,
+    "queue_cap": 12,
+    "worker_threads": 4,
+    "worker_poll_s": 0.05,
+    "hybrid_wait_s": 2,
+    "result_retention_s": 600,
+    "max_runtime_s": 120
+  },
+  "scenarios": {
+    "s4_disconnect_at_s": 2.0,
+    "s7_kill_at_s": 3.0,
+    "s7_poll_until_s": 12.0,
+    "s8_requests": 24,
+    "s9_cancel_at_s": 2.0,
+    "poll_give_up_s": 20.0
+  },
+  "tolerances": {
+    "time_s": 0.4,
+    "accept_s": 0.3,
+    "clock_s": 0.05,
+    "sleep_overshoot_s": 0.010
+  }
+}
