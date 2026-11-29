@@ -1,0 +1,57 @@
+{
+ "note": "Every configured value in the demo. Services read their section at startup and print it in their first log line; experiments pass faults and settings explicitly through each service's /admin endpoints. Seconds unless the name says otherwise.",
+ "ports": {
+  "live": {"app": 8440, "retrieval": 8441, "model": 8442, "payments": 8443},
+  "experiments": {"app": 8450, "retrieval": 8451, "model": 8452, "payments": 8453},
+  "tests": {"app": 8460, "retrieval": 8461, "model": 8462, "payments": 8463}
+ },
+ "service": {"drain_timeout_s": 5.0, "startup_timeout_s": 5.0},
+ "app": {
+  "ask_deadline_s": 2.5,
+  "refund_deadline_s": 4.0,
+  "min_attempt_s": 0.05,
+  "search_k": 2,
+  "idempotency_retry_after_s": 1,
+  "dependencies": {
+   "retrieval": {"timeout_s": 0.5, "attempts": 2, "backoff_s": [0.05]},
+   "model": {"timeout_s": 1.0, "attempts": 3, "backoff_s": [0.1, 0.2]},
+   "payments": {"timeout_s": 1.0, "attempts": 3, "backoff_s": [0.1, 0.2]}
+  }
+ },
+ "retrieval": {"min_score": 2},
+ "model": {"capacity": 2, "generate_s": 0.2, "decide_s": 0.2, "default_decision": "PAY-5006"},
+ "payments": {"process_s": 0.02, "enforce_refundable": true},
+ "questions": {
+  "refund_time": "How long does a refund for a duplicate charge take?",
+  "price": "How much does the Pro plan cost per month?",
+  "discount": "Is there a holiday discount on the Pro plan?"
+ },
+ "experiments": {
+  "E4": {"model_fault": {"op": "generate", "mode": "slow", "seconds": 3.0, "times": 3}, "wait_for_model_s": 8.0},
+  "E5": {"model_fault": {"op": "generate", "mode": "error", "status": 503, "times": 2}},
+  "E6": {"model_fault": {"op": "generate", "mode": "error", "status": 503, "times": null}},
+  "E7": {"client_timeout_s": 0.5, "model_fault": {"op": "generate", "mode": "slow", "seconds": 0.8, "times": 1},
+         "wait_on_409_s": 0.6, "max_sends": 6},
+  "E8": {
+   "reconcile_after_s": 1.0,
+   "rows": [
+    {"id": "E8a", "policy": "naive", "enforce_refundable": false, "fault": {"op": "refund", "mode": "commit_then_reset", "times": 1}},
+    {"id": "E8b", "policy": "naive", "enforce_refundable": true, "fault": {"op": "refund", "mode": "commit_then_reset", "times": 1}},
+    {"id": "E8c", "policy": "key_per_attempt", "enforce_refundable": false, "fault": {"op": "refund", "mode": "commit_then_reset", "times": 1}},
+    {"id": "E8d", "policy": "safe", "enforce_refundable": true, "fault": {"op": "refund", "mode": "commit_then_reset", "times": 1}},
+    {"id": "E8e", "policy": "safe", "enforce_refundable": true, "fault": {"op": "refund", "mode": "commit_then_delay", "seconds": 2.0, "times": 1}},
+    {"id": "E8f", "policy": "lookup_only", "enforce_refundable": true, "fault": {"op": "refund", "mode": "commit_then_reset", "times": 1}},
+    {"id": "E8g", "policy": "redecide", "enforce_refundable": true, "decision_script": ["PAY-5006", "PAY-5007"], "fault": {"op": "refund", "mode": "commit_then_reset", "times": 1}},
+    {"id": "E8h", "policy": "safe", "enforce_refundable": true, "decision_script": ["PAY-5006", "PAY-5007"], "fault": {"op": "refund", "mode": "commit_then_reset", "times": 1}},
+    {"id": "E8i", "policy": "safe", "enforce_refundable": true, "payments_stopped": true},
+    {"id": "E8j", "policy": "lookup_only", "enforce_refundable": true, "fault": {"op": "refund", "mode": "delay", "seconds": 1.5, "times": 1}, "reconcile": true},
+    {"id": "E8k", "policy": "safe", "enforce_refundable": true, "fault": {"op": "refund", "mode": "delay", "seconds": 1.5, "times": 1}},
+    {"id": "N1", "policy": "naive", "enforce_refundable": false}
+   ]
+  },
+  "E9": {"concurrency": [2, 16], "settle_s": 4.0},
+  "E10": {}
+ },
+ "calibration": {"max_median_health_rtt_ms": 20.0, "max_median_sleep_overshoot_ms": 5.0},
+ "tolerances": {"timing_s": 0.3}
+}

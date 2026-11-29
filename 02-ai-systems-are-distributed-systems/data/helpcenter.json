@@ -1,0 +1,39 @@
+{
+ "note": "Fixture help-center articles for the demo's support assistant. Written for the demo; not any company's policy.",
+ "articles": [
+  {
+   "id": "hc-duplicate-charges",
+   "title": "Duplicate charges",
+   "body": "Sometimes a payment is submitted twice for the same invoice. If you see two charges for one invoice, contact support and we will refund the duplicate. A refund for a duplicate charge takes 5 to 10 business days to reach your card. You don't need to cancel your subscription."
+  },
+  {
+   "id": "hc-pro-plan",
+   "title": "Pro plan pricing",
+   "body": "The Pro plan costs $25 per month, billed monthly. Annual billing is available from the account page. Prices exclude sales tax where it applies."
+  },
+  {
+   "id": "hc-holiday-discount",
+   "title": "Holiday discount",
+   "body": "The holiday discount takes 20% off the Pro plan until January 5. Enter the code HOLIDAY20 at checkout. The discount applies to the first three months."
+  },
+  {
+   "id": "hc-cancel",
+   "title": "Cancelling your subscription",
+   "body": "You can cancel from the account page at any time. Your workspace stays active until the end of the period you paid for. Cancelling doesn't delete your data."
+  },
+  {
+   "id": "hc-invoices",
+   "title": "Finding your invoices",
+   "body": "Every invoice is listed on the billing page with its payment status. You can download an invoice as a PDF. Invoices are emailed to the billing contact."
+  },
+  {
+   "id": "hc-payment-methods",
+   "title": "Payment methods",
+   "body": "We accept credit cards and debit cards. Bank transfer is available on annual plans. You can change the card on the billing page."
+  }
+ ],
+ "edits": {
+  "E10a": {"id": "hc-pro-plan", "body": "The Pro plan costs $30 per month, billed monthly. Annual billing is available from the account page. Prices exclude sales tax where it applies."},
+  "E10b": {"id": "hc-holiday-discount", "body": "The holiday discount takes 20% off the Pro plan until January 12. Enter the code HOLIDAY20 at checkout. The discount applies to the first three months."}
+ }
+}

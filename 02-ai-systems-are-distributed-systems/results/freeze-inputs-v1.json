@@ -1,0 +1,10 @@
+{
+ "frozen_at_utc": "2026-11-29T04:42:08+00:00",
+ "note": "Inputs frozen before any code existed (python/ was empty). run.py compares these hashes on every run.",
+ "files": {
+  "PROTOCOL.md": "cc0e440d17d31fdf1f6812f700e272e2e14bcb3007e5167092b9153d4f8d77a2",
+  "data/config.json": "752b88b1368fe4629649fa20f743e7f7c6e4cbdfbd5c64486a9e69f295820fe9",
+  "data/helpcenter.json": "ee6fa89606972b3667f7ce6539caf47958e0dd3b586e557d16e50a6f9c527277",
+  "data/billing.json": "a8d485cf50cc00bf7bd26e051fb95aee9cb81bdb4667337ff6658c6c00e24a57"
+ }
+}

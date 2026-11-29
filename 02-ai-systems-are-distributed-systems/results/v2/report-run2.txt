@@ -1,0 +1,124 @@
+== Validity ==
+Run started 2026-11-29T06:01:55+00:00, finished 2026-11-29T06:02:40+00:00
+Python 3.12.13 on macOS-26.7.3-arm64-arm-64bit (Apple M4 Pro); load average [2.22, 2.14, 2.12] -> [1.71, 2.01, 2.07]
+Repository HEAD bf9e737, demo files uncommitted: True
+Inputs frozen 2026-11-29T06:00:16+00:00: match
+Code frozen 2026-11-29T06:00:16+00:00: match
+Calibration: sleep overshoot median 4.944 ms, health round trip median 0.339 ms -> valid
+Tracebacks in the services' stderr: 0
+Valid reported run: True
+== Stable ==
+PASS P1.1 E1 ask answered with '5 to 10 business days'; its request id in app, model, retrieval logs only | state answered, services ['app', 'model', 'retrieval']
+PASS P1.2 E1 refund refunded on PAY-5006; its request id in app, model, payments logs; payments holds 1 | state refunded, charge PAY-5006, services ['app', 'model', 'payments'], holds 1
+PASS P1.3 E1 no model reply client_gone; one attempt per dependency call | client_gone 0, max attempt 1, calls 4
+PASS P0 E1: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P2 E2 model stopped: degraded, lists 'Duplicate charges', model 3 x refused, retrieval 1 ok | state degraded, model connection_refused,connection_refused,connection_refused, retrieval ok
+PASS P2t E2 reply in under 1.0 s (a refused connection fails fast)
+PASS P0 E2: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P3.1 E3 retrieval stopped: handed_over, retrieval 2 x refused, model served 0 generations | state handed_over, retrieval connection_refused,connection_refused, generations 0
+PASS P3.2 E3 refund refunded while retrieval is down; payments holds 1 | state refunded, holds 1
+PASS P0 E3: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P4.1 E4 model slow 3.0 s: degraded, 3 model attempts, none ok, the last timeout or deadline | state degraded, model timeout,timeout,timeout, skipped []
+PASS P4.1t E4 reply within 2.5 s +/- 0.3 s (the deadline)
+PASS P4.2 E4 model served 3 generations, all client_gone, all finished after the app replied | generations 3, client_gone 3
+PASS P4.3 E4 the third attempt waited at least 0.4 s for a slot held by abandoned generations
+PASS P0 E4: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P5 E5 two 503s then ok: answered, model 5xx,5xx,ok, backoffs 100 and 200 ms | state answered, model http_5xx,http_5xx,ok, backoffs [100.0, 200.0]
+PASS P5t E5 reply in under 1.0 s
+PASS P0 E5: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P6 E6 503 every time: degraded, model 3 x 5xx, the model served exactly 3 | state degraded, model http_5xx,http_5xx,http_5xx, served 3
+PASS P6t E6 reply in under 1.0 s
+PASS P0 E6: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P7a E7a no key: 2 requests held, both answered, 2 generations, wordings differ, the first answered although its client timed out | held 2, states ['answered', 'answered'], generations 2, first send timeout
+PASS P7b E7b key: >=1 409, final 200 replayed with the first request id, 1 request held, 1 generation(s) | 409s 1, final 200 replayed true id e7b-send-1, held 1, generations 1
+PASS P7c E7c same key, other question: 422 idempotency_key_reused, no new generation | 422 idempotency_key_reused, new generations 0
+PASS P0 E7a: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P0 E7b/c: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8a naive, no check, reset: attempts reset,ok; refunded; payments holds 2 on PAY-5006 | attempts connection_reset,ok, state refunded, decisions 1, holds 2 ['PAY-5006', 'PAY-5006'], lookups []
+PASS P0 E8a: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8b naive, check on, reset: attempts reset,409 exceeds_refundable; app rejected; payments holds 1 | attempts connection_reset,http_4xx, state rejected, decisions 1, holds 1 ['PAY-5006'], lookups []
+PASS P0 E8b: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8c key per attempt, no check, reset: 2 attempts, 2 different keys; refunded; payments holds 2 | attempts connection_reset,ok, state refunded, decisions 1, holds 2 ['PAY-5006', 'PAY-5006'], lookups []
+PASS P0 E8c: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8d safe, reset: attempts reset,ok replayed; refunded; payments holds 1 | attempts connection_reset,ok, state refunded, decisions 1, holds 1 ['PAY-5006'], lookups []
+PASS P0 E8d: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8e safe, commit then delay: attempts timeout,ok replayed; refunded; payments holds 1 | attempts timeout,ok, state refunded, decisions 1, holds 1 ['PAY-5006'], lookups []
+PASS P0 E8e: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8f lookup only, reset: 1 attempt; the lookup finds it; refunded; payments holds 1 | attempts connection_reset, state refunded, decisions 1, holds 1 ['PAY-5006'], lookups [1]
+PASS P0 E8f: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8g redecide, reset: 2 attempts, 2 decisions; payments holds 2, on PAY-5006 and PAY-5007 | attempts connection_reset,ok, state refunded, decisions 2, holds 2 ['PAY-5006', 'PAY-5007'], lookups []
+PASS P0 E8g: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8h safe, same script: 1 decision; payments holds 1, on PAY-5006 | attempts connection_reset,ok, state refunded, decisions 1, holds 1 ['PAY-5006'], lookups []
+PASS P0 E8h: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8i safe, payments stopped: 3 x refused; not_sent; payments holds 0 | attempts connection_refused,connection_refused,connection_refused, state not_sent, decisions 1, holds 0 [], lookups []
+PASS P0 E8i: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0, 0], leaks 0
+PASS P8 E8j lookup only, delay before commit: timeout; lookup finds 0; outcome_unknown; reconcile -> refunded; payments holds 1 | attempts timeout, state outcome_unknown, decisions 1, holds 1 ['PAY-5006'], lookups [0, 1]
+PASS P0 E8j: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8 E8k safe, delay before commit: timeout, ok (not replayed); the first request replays later; refunded; payments holds 1 | attempts timeout,ok, state refunded, decisions 1, holds 1 ['PAY-5006'], lookups []
+PASS P0 E8k: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS N1 N1 naive, no check, NO fault: 1 attempt, ok; payments holds 1 | attempts ok, state refunded, decisions 1, holds 1 ['PAY-5006'], lookups []
+PASS P0 N1: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P8.x a stable key or a lookup left 1 refund (E8d,e,f,j,k); no key, a key per attempt or a new decision left 2 (E8a,c,g)
+PASS P9.1 E9 n=2: all answered, longest model queue wait under 0.1 s
+PASS P9.2 E9 n=16: queue wait >= 1.0 s, >=1 degraded, more generations than questions, >=1 client_gone, longest retrieval call under 0.1 s
+PASS P0 E9 n2: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P0 E9 n16: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P10a E10a before the rebuild: '$25' from hc-pro-plan v1, status lists it (1 vs 2); after: '$30' from v2, nothing stale | before cited {'article_id': 'hc-pro-plan', 'version': 1}, stale [('hc-pro-plan', 1, 2)]; after cited {'article_id': 'hc-pro-plan', 'version': 2}
+PASS P10b E10b arrival order brings the deleted article back (v2, quoted); versioned ignores the older edit (logged), keeps a tombstone at v3, and cites no hc-holiday-discount | arrival holds {'article_id': 'hc-holiday-discount', 'version': 2, 'tombstone': 0}, cited {'article_id': 'hc-holiday-discount', 'version': 2}; versioned holds {'article_id': 'hc-holiday-discount', 'version': 3, 'tombstone': 1}, state answered, sources ['hc-pro-plan']
+PASS P0 E10a: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P0 E10b-arrival: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P0 E10b-versioned: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+
+Stable digest: c14556eca9c62853a9a0b5efffdf4bbabe1063e99b860936f516dd4ef9e09799
+Predictions: 60, passed 60, failed 0
+
+== Stable, PROTOCOL-ADDENDUM-1 ==
+PASS P11 E11 reply dripped one byte per 0.04 s: degraded, 3 model attempts all timeout | state degraded, model timeout,timeout,timeout
+PASS P11t E11 reply within 2.5 s +/- 0.3 s; no attempt longer than its timeout + 0.1 s
+PASS P0 E11: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P12 E12 trial 1: 2 concurrent safe refunds: 2 decide calls, 1 recorded decision, both refunded on it, payments holds 1 on it, >=1 decision.discarded | decide calls 2, recorded 1, states ['refunded', 'refunded'], holds 1, same charge True
+PASS P0 E12 trial 1: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P12 E12 trial 2: 2 concurrent safe refunds: 2 decide calls, 1 recorded decision, both refunded on it, payments holds 1 on it, >=1 decision.discarded | decide calls 2, recorded 1, states ['refunded', 'refunded'], holds 1, same charge True
+PASS P0 E12 trial 2: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P12 E12 trial 3: 2 concurrent safe refunds: 2 decide calls, 1 recorded decision, both refunded on it, payments holds 1 on it, >=1 decision.discarded | decide calls 2, recorded 1, states ['refunded', 'refunded'], holds 1, same charge True
+PASS P0 E12 trial 3: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P13 E13 request id reused: 200, 409, 409 (nothing claimed), 200 with the key, 200 replayed as r2; no app error | [(200, 'answered'), (409, 'request_id_in_use'), (409, 'request_id_in_use'), (200, 'answered'), (200, 'answered')], last replayed true, app errors 0
+PASS P0 E13: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+PASS P14 E14 tombstone at v3 survives a rebuild; the late v2 edit is not applied; no hc-holiday-discount source | after rebuild {'article_id': 'hc-holiday-discount', 'version': 3, 'tombstone': 1}, late applied False, sources ['hc-pro-plan']
+PASS P0 E14: every service exited 0 after SIGTERM, no question text in any log | exits [0, 0, 0, 0], leaks 0
+
+Addendum stable digest: 0d73ba2c65088e7d6acb99ce065861017bff43081b80a83409c079d291fe81a7
+Addendum predictions: 13, passed 13, failed 0
+
+== Measurements (vary between runs) ==
+E1 reply s: ask 0.2106, refund 0.2358
+E2 reply s: 0.3124
+E3 reply s: 0.0590
+E4 reply s: 2.5059; attempt timeouts s: [1.0, 1.0, 0.19]
+E4 generations finished after the reply, s: 0.503, 1.607, 3.506
+E4 third attempt's queue wait ms: 695.3
+E5 reply s: 0.5252
+E6 reply s: 0.3094
+E7a send s: 0.5015, 0.2132
+E7b sends: 3
+E8a reply s: 0.3675
+E8b reply s: 0.3696
+E8c reply s: 0.3696
+E8d reply s: 0.3657
+E8e reply s: 1.3372
+E8f reply s: 0.2360
+E8g reply s: 0.5720
+E8h reply s: 0.3601
+E8i reply s: 0.5192
+E8j reply s: 1.2166
+E8k reply s: 1.3393
+N1 reply s: 0.2363
+E9 n2: answered 2, degraded 0, generations 2, client_gone 0, max queue wait ms 0.0, max search ms 0.4
+E9 n2 reply s: min 0.211, median 0.214, max 0.214
+E9 n16: answered 13, degraded 3, generations 26, client_gone 13, max queue wait ms 1371.2, max search ms 0.6
+E9 n16 reply s: min 0.215, median 1.030, max 2.598
+E9 longest app-side retrieval call ms: n2 1.0, n16 1.2
+E11 reply s: 2.5072; attempts (timeout s, ms): 1.0 1001.8, 1.0 1005.4, 0.184 185.7
+E12 trial 1 recorded charge: 5006
+E12 trial 2 recorded charge: 5007
+E12 trial 3 recorded charge: 5006

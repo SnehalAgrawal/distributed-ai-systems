@@ -1,0 +1,1842 @@
+{
+ "started_utc": "2026-11-29T05:09:54+00:00",
+ "freeze_inputs": {
+  "manifest": "freeze-inputs.json",
+  "frozen_at_utc": "2026-11-29T04:59:19+00:00",
+  "matches": true,
+  "changed": []
+ },
+ "freeze_code": {
+  "manifest": "freeze.json",
+  "frozen_at_utc": "2026-11-29T04:59:19+00:00",
+  "matches": true,
+  "changed": []
+ },
+ "environment": {
+  "python": "3.12.13",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "Apple M4 Pro",
+  "load_average": [
+   2.44,
+   3.38,
+   2.59
+  ],
+  "repository_head": "bf9e737",
+  "demo_files_uncommitted": true,
+  "load_average_end": [
+   2.39,
+   3.25,
+   2.57
+  ]
+ },
+ "calibration": {
+  "sleep_50ms_overshoot_ms": {
+   "median": 4.761,
+   "max": 5.082
+  },
+  "health_rtt_ms": {
+   "median": 0.302,
+   "max": 0.438
+  }
+ },
+ "experiments": {
+  "E1": {
+   "ask": {
+    "status": 200,
+    "category": null,
+    "client_s": 0.2128,
+    "state": "answered",
+    "request_id": "req-bab58626d6fd",
+    "reason": null,
+    "answer": "According to \u201cDuplicate charges\u201d: A refund for a duplicate charge takes 5 to 10 business days to reach your card.",
+    "cited": {
+     "article_id": "hc-duplicate-charges",
+     "version": 1
+    },
+    "sources": [
+     "hc-duplicate-charges"
+    ],
+    "source_titles": [
+     "Duplicate charges"
+    ],
+    "dependencies": [
+     {
+      "dependency": "retrieval",
+      "op": "search",
+      "attempts": 1,
+      "categories": [
+       "ok"
+      ],
+      "outcome": "ok",
+      "stopped_by_deadline": false
+     },
+     {
+      "dependency": "model",
+      "op": "generate",
+      "attempts": 1,
+      "categories": [
+       "ok"
+      ],
+      "outcome": "ok",
+      "stopped_by_deadline": false
+     }
+    ],
+    "services": [
+     "app",
+     "model",
+     "retrieval"
+    ],
+    "has_answer_text": true
+   },
+   "refund": {
+    "status": 200,
+    "client_s": 0.2452,
+    "state": "refunded",
+    "charge": "PAY-5006",
+    "request_id": "req-8ad73721d9c8",
+    "services": [
+     "app",
+     "model",
+     "payments"
+    ],
+    "payments_holds": 1
+   },
+   "model_client_gone": 0,
+   "max_attempt": 1,
+   "dependency_calls": 4,
+   "trace_ask": [
+    {
+     "t": 1795928996.551792,
+     "ts": "2026-11-29T05:09:56.551+00:00",
+     "service": "app",
+     "event": "request.received",
+     "request_id": "req-bab58626d6fd",
+     "kind": "ask",
+     "question_chars": 51
+    },
+    {
+     "t": 1795928996.552849,
+     "ts": "2026-11-29T05:09:56.552+00:00",
+     "service": "retrieval",
+     "event": "served",
+     "request_id": "req-bab58626d6fd",
+     "op": "search",
+     "attempt": 1,
+     "status": 200,
+     "duration_ms": 0.5,
+     "client_gone": false,
+     "query_chars": 51,
+     "results": 1,
+     "index_version": 1,
+     "hits": [
+      "hc-duplicate-charges@1"
+     ]
+    },
+    {
+     "t": 1795928996.552963,
+     "ts": "2026-11-29T05:09:56.552+00:00",
+     "service": "app",
+     "event": "dependency.call",
+     "request_id": "req-bab58626d6fd",
+     "dependency": "retrieval",
+     "op": "search",
+     "attempt": 1,
+     "timeout_s": 0.5,
+     "duration_ms": 1.0,
+     "outcome": "ok",
+     "status": 200,
+     "reached": "yes"
+    },
+    {
+     "t": 1795928996.759007,
+     "ts": "2026-11-29T05:09:56.759+00:00",
+     "service": "model",
+     "event": "served",
+     "request_id": "req-bab58626d6fd",
+     "op": "generate",
+     "attempt": 1,
+     "status": 200,
+     "duration_ms": 205.5,
+     "client_gone": false,
+     "queue_wait_ms": 0.0,
+     "work_ms": 204.6,
+     "sample": 1,
+     "prompt_chars": 325,
+     "output_chars": 113
+    },
+    {
+     "t": 1795928996.759482,
+     "ts": "2026-11-29T05:09:56.759+00:00",
+     "service": "app",
+     "event": "dependency.call",
+     "request_id": "req-bab58626d6fd",
+     "dependency": "model",
+     "op": "generate",
+     "attempt": 1,
+     "timeout_s": 1.0,
+     "duration_ms": 206.4,
+     "outcome": "ok",
+     "status": 200,
+     "reached": "yes"
+    },
+    {
+     "t": 1795928996.762351,
+     "ts": "2026-11-29T05:09:56.762+00:00",
+     "service": "app",
+     "event": "request.completed",
+     "request_id": "req-bab58626d6fd",
+     "kind": "ask",
+     "state": "answered",
+     "duration_ms": 208.8,
+     "answer_chars": 113
+    }
+   ],
+   "p0": {
+    "exits": [
+     [
+      "app",
+      0
+     ],
+     [
+      "payments",
+      0
+     ],
+     [
+      "model",
+      0
+     ],
+     [
+      "retrieval",
+      0
+     ]
+    ],
+    "all_exit_0": true,
+    "question_text_in_logs": [],
+    "stderr_tracebacks": 0
+   }
+  },
+  "E2": {
+   "ask": {
+    "status": 200,
+    "category": null,
+    "client_s": 0.3175,
+    "state": "degraded",
+    "request_id": "req-09637e0b02ce",
+    "reason": "model_unavailable",
+    "answer": null,
+    "cited": null,
+    "sources": [
+     "hc-duplicate-charges"
+    ],
+    "source_titles": [
+     "Duplicate charges"
+    ],
+    "dependencies": [
+     {
+      "dependency": "retrieval",
+      "op": "search",
+      "attempts": 1,
+      "categories": [
+       "ok"
+      ],
+      "outcome": "ok",
+      "stopped_by_deadline": false
+     },
+     {
+      "dependency": "model",
+      "op": "generate",
+      "attempts": 3,
+      "categories": [
+       "connection_refused",
+       "connection_refused",
+       "connection_refused"
+      ],
+      "outcome": "failed",
+      "stopped_by_deadline": false
+     }
+    ]
+   },
+   "model_calls": [
+    "connection_refused",
+    "connection_refused",
+    "connection_refused"
+   ],
+   "retrieval_calls": [
+    "ok"
+   ],
+   "p0": {
+    "exits": [
+     [
+      "model",
+      0
+     ],
+     [
+      "app",
+      0
+     ],
+     [
+      "payments",
+      0
+     ],
+     [
+      "retrieval",
+      0
+     ]
+    ],
+    "all_exit_0": true,
+    "question_text_in_logs": [],
+    "stderr_tracebacks": 0
+   }
+  },
+  "E3": {
+   "ask": {
+    "status": 200,
+    "category": null,
+    "client_s": 0.056,
+    "state": "handed_over",
+    "request_id": "req-479402662dcc",
+    "reason": "retrieval_unavailable",
+    "answer": null,
+    "cited": null,
+    "sources": [],
+    "source_titles": [],
+    "dependencies": [
+     {
+      "dependency": "retrieval",
+      "op": "search",
+      "attempts": 2,
+      "categories": [
+       "connection_refused",
+       "connection_refused"
+      ],
+      "outcome": "failed",
+      "stopped_by_deadline": false
+     }
+    ]
+   },
+   "retrieval_calls": [
+    "connection_refused",
+    "connection_refused"
+   ],
+   "model_generate_served": 0,
+   "refund_state": "refunded",
+   "payments_holds": 1,
+   "p0": {
+    "exits": [
+     [
+      "retrieval",
+      0
+     ],
+     [
+      "app",
+      0
+     ],
+     [
+      "payments",
+      0
+     ],
+     [
+      "model",
+      0
+     ]
+    ],
+    "all_exit_0": true,
+    "question_text_in_logs": [],
+    "stderr_tracebacks": 0
+   }
+  },
+  "E4": {
+   "ask": {
+    "status": 200,
+    "category": null,
+    "client_s": 2.5045,
+    "state": "degraded",
+    "request_id": "req-a569486a078e",
+    "reason": "model_unavailable",
+    "answer": null,
+    "cited": null,
+    "sources": [
+     "hc-duplicate-charges"
+    ],
+    "source_titles": [
+     "Duplicate charges"
+    ],
+    "dependencies": [
+     {
+      "dependency": "retrieval",
+      "op": "search",
+      "attempts": 1,
+      "categories": [
+       "ok"
+      ],
+      "outcome": "ok",
+      "stopped_by_deadline": false
+     },
+     {
+      "dependency": "model",
+      "op": "generate",
+      "attempts": 3,
+      "categories": [
+       "timeout",
+       "timeout",
+       "timeout"
+      ],
+      "outcome": "failed",
+      "stopped_by_deadline": false
+     }
+    ]
+   },
+   "model_calls": [
+    "timeout",
+    "timeout",
+    "timeout"
+   ],
+   "model_timeouts_s": [
+    1.0,
+    1.0,
+    0.19
+   ],
+   "skipped_by_deadline": [],
+   "model_drained": true,
+   "generations": [
+    {
+     "attempt": 1,
+     "client_gone": true,
+     "queue_wait_ms": 0.0,
+     "work_ms": 3003.9,
+     "after_reply_s": 0.504
+    },
+    {
+     "attempt": 2,
+     "client_gone": true,
+     "queue_wait_ms": 0.0,
+     "work_ms": 3004.9,
+     "after_reply_s": 1.607
+    },
+    {
+     "attempt": 3,
+     "client_gone": true,
+     "queue_wait_ms": 694.1,
+     "work_ms": 3004.5,
+     "after_reply_s": 3.508
+    }
+   ],
+   "p0": {
+    "exits": [
+     [
+      "app",
+      0
+     ],
+     [
+      "payments",
+      0
+     ],
+     [
+      "model",
+      0
+     ],
+     [
+      "retrieval",
+      0
+     ]
+    ],
+    "all_exit_0": true,
+    "question_text_in_logs": [],
+    "stderr_tracebacks": 0
+   }
+  },
+  "E5": {
+   "ask": {
+    "status": 200,
+    "category": null,
+    "client_s": 0.5219,
+    "state": "answered",
+    "request_id": "req-21966f959c0b",
+    "reason": null,
+    "answer": "According to \u201cDuplicate charges\u201d: A refund for a duplicate charge takes 5 to 10 business days to reach your card.",
+    "cited": {
+     "article_id": "hc-duplicate-charges",
+     "version": 1
+    },
+    "sources": [
+     "hc-duplicate-charges"
+    ],
+    "source_titles": [
+     "Duplicate charges"
+    ],
+    "dependencies": [
+     {
+      "dependency": "retrieval",
+      "op": "search",
+      "attempts": 1,
+      "categories": [
+       "ok"
+      ],
+      "outcome": "ok",
+      "stopped_by_deadline": false
+     },
+     {
+      "dependency": "model",
+      "op": "generate",
+      "attempts": 3,
+      "categories": [
+       "http_5xx",
+       "http_5xx",
+       "ok"
+      ],
+      "outcome": "ok",
+      "stopped_by_deadline": false
+     }
+    ]
+   },
+   "model_calls": [
+    "http_5xx",
+    "http_5xx",
+    "ok"
+   ],
+   "backoffs_ms": [
+    100.0,
+    200.0
+   ],
+   "p0": {
+    "exits": [
+     [
+      "app",
+      0
+     ],
+     [
+      "payments",
+      0
+     ],
+     [
+      "model",
+      0
+     ],
+     [
+      "retrieval",
+      0
+     ]
+    ],
+    "all_exit_0": true,
+    "question_text_in_logs": [],
+    "stderr_tracebacks": 0
+   }
+  },
+  "E6": {
+   "ask": {
+    "status": 200,
+    "category": null,
+    "client_s": 0.3176,
+    "state": "degraded",
+    "request_id": "req-44dbf0b26172",
+    "reason": "model_unavailable",
+    "answer": null,
+    "cited": null,
+    "sources": [
+     "hc-duplicate-charges"
+    ],
+    "source_titles": [
+     "Duplicate charges"
+    ],
+    "dependencies": [
+     {
+      "dependency": "retrieval",
+      "op": "search",
+      "attempts": 1,
+      "categories": [
+       "ok"
+      ],
+      "outcome": "ok",
+      "stopped_by_deadline": false
+     },
+     {
+      "dependency": "model",
+      "op": "generate",
+      "attempts": 3,
+      "categories": [
+       "http_5xx",
+       "http_5xx",
+       "http_5xx"
+      ],
+      "outcome": "failed",
+      "stopped_by_deadline": false
+     }
+    ]
+   },
+   "model_calls": [
+    "http_5xx",
+    "http_5xx",
+    "http_5xx"
+   ],
+   "model_generate_served": 3,
+   "model_statuses": [
+    503,
+    503,
+    503
+   ],
+   "p0": {
+    "exits": [
+     [
+      "app",
+      0
+     ],
+     [
+      "payments",
+      0
+     ],
+     [
+      "model",
+      0
+     ],
+     [
+      "retrieval",
+      0
+     ]
+    ],
+    "all_exit_0": true,
+    "question_text_in_logs": [],
+    "stderr_tracebacks": 0
+   }
+  },
+  "E7": {
+   "E7a": {
+    "sends": [
+     {
+      "category": "timeout",
+      "status": null,
+      "client_s": 0.5014
+     },
+     {
+      "category": null,
+      "status": 200,
+      "client_s": 0.212
+     }
+    ],
+    "requests_held": 2,
+    "states": [
+     "answered",
+     "answered"
+    ],
+    "answers_differ": true,
+    "answers": [
+     "The help-center article \u201cDuplicate charges\u201d says: A refund for a duplicate charge takes 5 to 10 business days to reach your card.",
+     "According to \u201cDuplicate charges\u201d: A refund for a duplicate charge takes 5 to 10 business days to reach your card."
+    ],
+    "model_generate_served": 2,
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E7b": {
+    "sends": [
+     {
+      "category": "timeout",
+      "status": null,
+      "client_s": 0.5014
+     },
+     {
+      "category": "http_4xx",
+      "status": 409,
+      "client_s": 0.002,
+      "error": "in_progress"
+     },
+     {
+      "category": null,
+      "status": 200,
+      "client_s": 0.0033,
+      "error": null
+     }
+    ],
+    "final_status": 200,
+    "final_replayed": "true",
+    "final_request_id": "e7b-send-1",
+    "final_state": "answered",
+    "requests_held": 1,
+    "model_generate_served": 1
+   },
+   "E7c": {
+    "status": 422,
+    "error": "idempotency_key_reused",
+    "model_generate_served_after": 1,
+    "new_model_calls": 0,
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   }
+  },
+  "E8": {
+   "E8a": {
+    "policy": "naive",
+    "client_s": 0.375,
+    "status": 200,
+    "state": "refunded",
+    "message": "Your refund of $25.00 for PAY-5006 has been issued.",
+    "resolved_by": "reply",
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "connection_reset",
+      "status": null,
+      "key": null,
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "ok",
+      "category": null,
+      "status": 201,
+      "key": null,
+      "replayed": false,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "refunded",
+    "decisions": 1,
+    "payments_holds": 2,
+    "refund_charges": [
+     "PAY-5006",
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": "reset",
+      "replayed": false,
+      "client_gone": null,
+      "committed": true
+     },
+     {
+      "status": 201,
+      "replayed": false,
+      "client_gone": false,
+      "committed": true
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8b": {
+    "policy": "naive",
+    "client_s": 0.3662,
+    "status": 200,
+    "state": "rejected",
+    "message": "The payment system declined the refund, so I've passed your case to a person.",
+    "resolved_by": null,
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "connection_reset",
+      "status": null,
+      "key": null,
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "rejected",
+      "category": "http_4xx",
+      "status": 409,
+      "key": null,
+      "replayed": null,
+      "error": "exceeds_refundable",
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "rejected",
+    "decisions": 1,
+    "payments_holds": 1,
+    "refund_charges": [
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": "reset",
+      "replayed": false,
+      "client_gone": null,
+      "committed": true
+     },
+     {
+      "status": 409,
+      "replayed": null,
+      "client_gone": null,
+      "committed": null
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8c": {
+    "policy": "key_per_attempt",
+    "client_s": 0.3705,
+    "status": 200,
+    "state": "refunded",
+    "message": "Your refund of $25.00 for PAY-5006 has been issued.",
+    "resolved_by": "reply",
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "connection_reset",
+      "status": null,
+      "key": "CASE-311:05e5f918",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "ok",
+      "category": null,
+      "status": 201,
+      "key": "CASE-311:ff4b3fae",
+      "replayed": false,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "refunded",
+    "decisions": 1,
+    "payments_holds": 2,
+    "refund_charges": [
+     "PAY-5006",
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": "reset",
+      "replayed": false,
+      "client_gone": null,
+      "committed": true
+     },
+     {
+      "status": 201,
+      "replayed": false,
+      "client_gone": false,
+      "committed": true
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8d": {
+    "policy": "safe",
+    "client_s": 0.3737,
+    "status": 200,
+    "state": "refunded",
+    "message": "Your refund of $25.00 for PAY-5006 has been issued.",
+    "resolved_by": "reply",
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "connection_reset",
+      "status": null,
+      "key": "CASE-311:refund",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "ok",
+      "category": null,
+      "status": 200,
+      "key": "CASE-311:refund",
+      "replayed": true,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "refunded",
+    "decisions": 1,
+    "payments_holds": 1,
+    "refund_charges": [
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": "reset",
+      "replayed": false,
+      "client_gone": null,
+      "committed": true
+     },
+     {
+      "status": 200,
+      "replayed": true,
+      "client_gone": false,
+      "committed": null
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8e": {
+    "policy": "safe",
+    "client_s": 1.3523,
+    "status": 200,
+    "state": "refunded",
+    "message": "Your refund of $25.00 for PAY-5006 has been issued.",
+    "resolved_by": "reply",
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "timeout",
+      "status": null,
+      "key": "CASE-311:refund",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "ok",
+      "category": null,
+      "status": 200,
+      "key": "CASE-311:refund",
+      "replayed": true,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "refunded",
+    "decisions": 1,
+    "payments_holds": 1,
+    "refund_charges": [
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": 200,
+      "replayed": true,
+      "client_gone": false,
+      "committed": null
+     },
+     {
+      "status": 201,
+      "replayed": false,
+      "client_gone": true,
+      "committed": true
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8f": {
+    "policy": "lookup_only",
+    "client_s": 0.2356,
+    "status": 200,
+    "state": "refunded",
+    "message": "Your refund of $25.00 for PAY-5006 has been issued.",
+    "resolved_by": "lookup",
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "connection_reset",
+      "status": null,
+      "key": "CASE-311:refund",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [
+     1
+    ],
+    "reconcile": null,
+    "case_state_end": "refunded",
+    "decisions": 1,
+    "payments_holds": 1,
+    "refund_charges": [
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": "reset",
+      "replayed": false,
+      "client_gone": null,
+      "committed": true
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8g": {
+    "policy": "redecide",
+    "client_s": 0.5816,
+    "status": 200,
+    "state": "refunded",
+    "message": "Your refund of $25.00 for PAY-5007 has been issued.",
+    "resolved_by": "reply",
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "connection_reset",
+      "status": null,
+      "key": "CASE-311:PAY-5006",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "ok",
+      "category": null,
+      "status": 201,
+      "key": "CASE-311:PAY-5007",
+      "replayed": false,
+      "error": null,
+      "charge": "PAY-5007"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "refunded",
+    "decisions": 2,
+    "payments_holds": 2,
+    "refund_charges": [
+     "PAY-5006",
+     "PAY-5007"
+    ],
+    "payments_served": [
+     {
+      "status": "reset",
+      "replayed": false,
+      "client_gone": null,
+      "committed": true
+     },
+     {
+      "status": 201,
+      "replayed": false,
+      "client_gone": false,
+      "committed": true
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8h": {
+    "policy": "safe",
+    "client_s": 0.3651,
+    "status": 200,
+    "state": "refunded",
+    "message": "Your refund of $25.00 for PAY-5006 has been issued.",
+    "resolved_by": "reply",
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "connection_reset",
+      "status": null,
+      "key": "CASE-311:refund",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "ok",
+      "category": null,
+      "status": 200,
+      "key": "CASE-311:refund",
+      "replayed": true,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "refunded",
+    "decisions": 1,
+    "payments_holds": 1,
+    "refund_charges": [
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": "reset",
+      "replayed": false,
+      "client_gone": null,
+      "committed": true
+     },
+     {
+      "status": 200,
+      "replayed": true,
+      "client_gone": false,
+      "committed": null
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8i": {
+    "policy": "safe",
+    "client_s": 0.5194,
+    "status": 200,
+    "state": "not_sent",
+    "message": "The refund hasn't been sent: the payment system can't be reached. A person will follow up.",
+    "resolved_by": null,
+    "attempts": [
+     {
+      "outcome": "not_reached",
+      "category": "connection_refused",
+      "status": null,
+      "key": "CASE-311:refund",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "not_reached",
+      "category": "connection_refused",
+      "status": null,
+      "key": "CASE-311:refund",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "not_reached",
+      "category": "connection_refused",
+      "status": null,
+      "key": "CASE-311:refund",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "not_sent",
+    "decisions": 1,
+    "payments_holds": 0,
+    "refund_charges": [],
+    "payments_served": [],
+    "p0": {
+     "exits": [
+      [
+       "payments",
+       0
+      ],
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8j": {
+    "policy": "lookup_only",
+    "client_s": 1.217,
+    "status": 200,
+    "state": "outcome_unknown",
+    "message": "I'm confirming the refund with the payment system and will update you as soon as I know. Please don't request it again.",
+    "resolved_by": null,
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "timeout",
+      "status": null,
+      "key": "CASE-311:refund",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [
+     0,
+     1
+    ],
+    "reconcile": {
+     "status": 200,
+     "state": "refunded"
+    },
+    "case_state_end": "refunded",
+    "decisions": 1,
+    "payments_holds": 1,
+    "refund_charges": [
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": 201,
+      "replayed": false,
+      "client_gone": true,
+      "committed": true
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E8k": {
+    "policy": "safe",
+    "client_s": 1.3461,
+    "status": 200,
+    "state": "refunded",
+    "message": "Your refund of $25.00 for PAY-5006 has been issued.",
+    "resolved_by": "reply",
+    "attempts": [
+     {
+      "outcome": "unknown",
+      "category": "timeout",
+      "status": null,
+      "key": "CASE-311:refund",
+      "replayed": null,
+      "error": null,
+      "charge": "PAY-5006"
+     },
+     {
+      "outcome": "ok",
+      "category": null,
+      "status": 201,
+      "key": "CASE-311:refund",
+      "replayed": false,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "refunded",
+    "decisions": 1,
+    "payments_holds": 1,
+    "refund_charges": [
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": 201,
+      "replayed": false,
+      "client_gone": false,
+      "committed": true
+     },
+     {
+      "status": 200,
+      "replayed": true,
+      "client_gone": true,
+      "committed": null
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "N1": {
+    "policy": "naive",
+    "client_s": 0.2411,
+    "status": 200,
+    "state": "refunded",
+    "message": "Your refund of $25.00 for PAY-5006 has been issued.",
+    "resolved_by": "reply",
+    "attempts": [
+     {
+      "outcome": "ok",
+      "category": null,
+      "status": 201,
+      "key": null,
+      "replayed": false,
+      "error": null,
+      "charge": "PAY-5006"
+     }
+    ],
+    "lookups": [],
+    "reconcile": null,
+    "case_state_end": "refunded",
+    "decisions": 1,
+    "payments_holds": 1,
+    "refund_charges": [
+     "PAY-5006"
+    ],
+    "payments_served": [
+     {
+      "status": 201,
+      "replayed": false,
+      "client_gone": false,
+      "committed": true
+     }
+    ],
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   }
+  },
+  "E9": {
+   "n2": {
+    "n": 2,
+    "states": [
+     "answered",
+     "answered"
+    ],
+    "answered": 2,
+    "degraded": 0,
+    "client_s": [
+     0.2081,
+     0.2091
+    ],
+    "model_generate_served": 2,
+    "max_queue_wait_ms": 0.0,
+    "client_gone": 0,
+    "max_search_ms": 0.4,
+    "model_drained": true,
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "n16": {
+    "n": 16,
+    "states": [
+     "answered",
+     "answered",
+     "degraded",
+     "answered",
+     "answered",
+     "answered",
+     "answered",
+     "answered",
+     "answered",
+     "answered",
+     "answered",
+     "answered",
+     "degraded",
+     "answered",
+     "answered",
+     "answered"
+    ],
+    "answered": 14,
+    "degraded": 2,
+    "client_s": [
+     0.2136,
+     0.2164,
+     0.4163,
+     0.4191,
+     0.6207,
+     0.623,
+     0.8214,
+     0.8225,
+     1.0288,
+     1.0323,
+     1.8458,
+     1.8497,
+     2.0463,
+     2.0493,
+     2.508,
+     2.5107
+    ],
+    "model_generate_served": 24,
+    "max_queue_wait_ms": 1389.4,
+    "client_gone": 10,
+    "max_search_ms": 0.4,
+    "model_drained": true,
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   }
+  },
+  "E10": {
+   "E10a": {
+    "before": {
+     "answer": "According to \u201cPro plan pricing\u201d: The Pro plan costs $25 per month, billed monthly.",
+     "cited": {
+      "article_id": "hc-pro-plan",
+      "version": 1
+     },
+     "stale": [
+      {
+       "article_id": "hc-pro-plan",
+       "indexed_version": 1,
+       "source_version": 2,
+       "searchable": true,
+       "deleted_in_source": false
+      }
+     ]
+    },
+    "after": {
+     "answer": "The help-center article \u201cPro plan pricing\u201d says: The Pro plan costs $30 per month, billed monthly.",
+     "cited": {
+      "article_id": "hc-pro-plan",
+      "version": 2
+     },
+     "stale": []
+    },
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E10b-arrival": {
+    "applied": [
+     {
+      "version": 3,
+      "op": "delete",
+      "applied": true
+     },
+     {
+      "version": 2,
+      "op": "upsert",
+      "applied": true
+     }
+    ],
+    "index_holds": {
+     "article_id": "hc-holiday-discount",
+     "version": 2,
+     "tombstone": 0
+    },
+    "state": "answered",
+    "answer": "According to \u201cHoliday discount\u201d: The holiday discount takes 20% off the Pro plan until January 12.",
+    "sources": [
+     "hc-holiday-discount",
+     "hc-pro-plan"
+    ],
+    "cited": {
+     "article_id": "hc-holiday-discount",
+     "version": 2
+    },
+    "stale": [
+     {
+      "article_id": "hc-holiday-discount",
+      "indexed_version": 2,
+      "source_version": 3,
+      "searchable": true,
+      "deleted_in_source": true
+     }
+    ],
+    "ignored_logged": 0,
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   },
+   "E10b-versioned": {
+    "applied": [
+     {
+      "version": 3,
+      "op": "delete",
+      "applied": true
+     },
+     {
+      "version": 2,
+      "op": "upsert",
+      "applied": false
+     }
+    ],
+    "index_holds": {
+     "article_id": "hc-holiday-discount",
+     "version": 3,
+     "tombstone": 1
+    },
+    "state": "answered",
+    "answer": "According to \u201cPro plan pricing\u201d: The Pro plan costs $25 per month, billed monthly.",
+    "sources": [
+     "hc-pro-plan"
+    ],
+    "cited": {
+     "article_id": "hc-pro-plan",
+     "version": 1
+    },
+    "stale": [],
+    "ignored_logged": 1,
+    "p0": {
+     "exits": [
+      [
+       "app",
+       0
+      ],
+      [
+       "payments",
+       0
+      ],
+      [
+       "model",
+       0
+      ],
+      [
+       "retrieval",
+       0
+      ]
+     ],
+     "all_exit_0": true,
+     "question_text_in_logs": [],
+     "stderr_tracebacks": 0
+    }
+   }
+  }
+ },
+ "seconds": {
+  "E1": 0.9,
+  "E2": 0.8,
+  "E3": 0.7,
+  "E4": 6.6,
+  "E5": 1.0,
+  "E6": 0.8,
+  "E7": 3.0,
+  "E8": 15.9,
+  "E9": 3.8,
+  "E10": 2.4
+ },
+ "finished_utc": "2026-11-29T05:10:32+00:00"
+}

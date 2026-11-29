@@ -1,0 +1,28 @@
+Post-freeze runs that are NOT reported (invalid by PROTOCOL.md's calibration rule: median overshoot of a 50 ms sleep at most 5 ms).
+Every one passed all 60 predictions with the same stable digest as the reported runs.
+
+== 20261129T045923Z
+Run started 2026-11-29T04:59:23+00:00, finished 2026-11-29T05:00:01+00:00
+Calibration: sleep overshoot median 10.016 ms, health round trip median 0.334 ms -> INVALID
+Stable digest: c14556eca9c62853a9a0b5efffdf4bbabe1063e99b860936f516dd4ef9e09799
+Predictions: 60, passed 60, failed 0
+
+== 20261129T050002Z
+Run started 2026-11-29T05:00:02+00:00, finished 2026-11-29T05:00:40+00:00
+Calibration: sleep overshoot median 9.727 ms, health round trip median 0.257 ms -> INVALID
+Stable digest: c14556eca9c62853a9a0b5efffdf4bbabe1063e99b860936f516dd4ef9e09799
+Predictions: 60, passed 60, failed 0
+
+== 20261129T050040Z
+Run started 2026-11-29T05:00:40+00:00, finished 2026-11-29T05:01:19+00:00
+Calibration: sleep overshoot median 5.64 ms, health round trip median 0.275 ms -> INVALID
+Stable digest: c14556eca9c62853a9a0b5efffdf4bbabe1063e99b860936f516dd4ef9e09799
+Predictions: 60, passed 60, failed 0
+
+== 20261129T051111Z
+Run started 2026-11-29T05:11:11+00:00, finished 2026-11-29T05:11:49+00:00
+Calibration: sleep overshoot median 5.022 ms, health round trip median 0.307 ms -> INVALID
+Stable digest: c14556eca9c62853a9a0b5efffdf4bbabe1063e99b860936f516dd4ef9e09799
+Predictions: 60, passed 60, failed 0
+
+The first three ran on battery power (macOS stretched short sleeps by up to 10 ms); the fourth ran on AC power while the median was at the limit.

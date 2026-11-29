@@ -1,0 +1,11 @@
+{
+ "frozen_at_utc": "2026-11-29T06:00:16+00:00",
+ "note": "Third input freeze (v2), before the v2 code freeze: the v1 inputs unchanged plus PROTOCOL-ADDENDUM-1.md (hashed at 05:56:01 UTC before any code change, results/freeze-addendum-1.json). Earlier input manifests: results/freeze-inputs-v1.json and results/v1/freeze-inputs.json.",
+ "files": {
+  "PROTOCOL.md": "cc0e440d17d31fdf1f6812f700e272e2e14bcb3007e5167092b9153d4f8d77a2",
+  "PROTOCOL-ADDENDUM-1.md": "10bfbd5fa321f151513fda4a694c8bba4471a0f92377a5254bad021d2b93ceaa",
+  "data/config.json": "0c5033481a4f04dd45f33fcd419b34571d563d7664cbfc0df205ff1d1202a74c",
+  "data/helpcenter.json": "ee6fa89606972b3667f7ce6539caf47958e0dd3b586e557d16e50a6f9c527277",
+  "data/billing.json": "a8d485cf50cc00bf7bd26e051fb95aee9cb81bdb4667337ff6658c6c00e24a57"
+ }
+}

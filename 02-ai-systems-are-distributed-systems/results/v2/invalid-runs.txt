@@ -1,0 +1,12 @@
+v2 post-freeze runs that are NOT reported (invalid by PROTOCOL.md's calibration rule: median overshoot of a 50 ms sleep at most 5 ms).
+It passed every prediction with the same stable digests as the reported runs.
+
+== 20261129T060027Z
+Run started 2026-11-29T06:00:27+00:00, finished 2026-11-29T06:01:11+00:00
+Calibration: sleep overshoot median 5.028 ms, health round trip median 0.359 ms -> INVALID
+Stable digest: c14556eca9c62853a9a0b5efffdf4bbabe1063e99b860936f516dd4ef9e09799
+Predictions: 60, passed 60, failed 0
+Addendum stable digest: 0d73ba2c65088e7d6acb99ce065861017bff43081b80a83409c079d291fe81a7
+Addendum predictions: 13, passed 13, failed 0
+
+The v1 invalid runs are listed in results/v1/invalid-runs.txt.

@@ -1,0 +1,10 @@
+{
+ "frozen_at_utc": "2026-11-29T04:59:19+00:00",
+ "note": "Second input freeze, before the code freeze. Only data/config.json changed from freeze-inputs-v1.json: E7's slowed first generation 1.0 s -> 0.8 s (README, deviation D1). PROTOCOL.md is unchanged.",
+ "files": {
+  "PROTOCOL.md": "cc0e440d17d31fdf1f6812f700e272e2e14bcb3007e5167092b9153d4f8d77a2",
+  "data/config.json": "0c5033481a4f04dd45f33fcd419b34571d563d7664cbfc0df205ff1d1202a74c",
+  "data/helpcenter.json": "ee6fa89606972b3667f7ce6539caf47958e0dd3b586e557d16e50a6f9c527277",
+  "data/billing.json": "a8d485cf50cc00bf7bd26e051fb95aee9cb81bdb4667337ff6658c6c00e24a57"
+ }
+}

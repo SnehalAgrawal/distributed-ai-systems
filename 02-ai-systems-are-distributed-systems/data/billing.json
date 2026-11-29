@@ -1,0 +1,19 @@
+{
+ "note": "Fixtures. charges seed the payments service (the system of record for money); cases seed the application service (an approved support case). Amounts in cents.",
+ "charges": [
+  {"payment_id": "PAY-4990", "customer": "C-1042", "invoice": "INV-2026-09", "amount_cents": 2500},
+  {"payment_id": "PAY-5006", "customer": "C-1042", "invoice": "INV-2026-10", "amount_cents": 2500},
+  {"payment_id": "PAY-5007", "customer": "C-1042", "invoice": "INV-2026-10", "amount_cents": 2500}
+ ],
+ "cases": [
+  {
+   "case_id": "CASE-311",
+   "customer": "C-1042",
+   "invoice": "INV-2026-10",
+   "approved_action": "refund the duplicate charge on INV-2026-10",
+   "approved_by": "support-agent-7",
+   "amount_cents": 2500,
+   "charges": ["PAY-5006", "PAY-5007"]
+  }
+ ]
+}

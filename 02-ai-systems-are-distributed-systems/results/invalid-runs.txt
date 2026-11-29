@@ -1,0 +1,2 @@
+No v3 post-freeze run was invalid: the three runs after the v3 freeze are the three reported.
+The v1 and v2 invalid runs are listed in results/v1/invalid-runs.txt and results/v2/invalid-runs.txt.

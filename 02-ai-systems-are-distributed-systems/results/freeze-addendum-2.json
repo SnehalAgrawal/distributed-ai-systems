@@ -1,0 +1,7 @@
+{
+ "frozen_at_utc": "2026-11-29T06:09:11+00:00",
+ "note": "PROTOCOL-ADDENDUM-2.md hashed before any code change for the round-2 review fixes (B1-B4).",
+ "files": {
+  "PROTOCOL-ADDENDUM-2.md": "beacf64bbb83bd32c808715221555c37fd00652a8cc9424b9d70d153ed03bfc1"
+ }
+}
