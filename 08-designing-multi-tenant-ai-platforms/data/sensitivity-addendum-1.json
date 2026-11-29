@@ -1,0 +1,20 @@
+{
+ "_note": "Post-freeze checks from PROTOCOL-ADDENDUM-1.md. Outcomes were known from the review's probes; these are not predictions.",
+ "worlds": {
+  "W2_tags_only": {"_note": "W1 with globex's canary strings changed from G1 to G2; nothing else.", "canary_from": "CANARY-G1", "canary_to": "CANARY-G2"},
+  "W2_unrelated_doc": {"_note": "W1 plus one globex document on an unrelated topic.", "add_help_center_globex": [{"id": "g-dog", "text": "Our office dog is named Biscuit. Reference CANARY-G1-DOG."}]}
+ },
+ "rank_probe": {"query": "Is there a credit for the SSO outage?", "top_k": 1, "globex_doc": "Outage report {i}: the outage is resolved.", "globex_counts": [0, 1, 2, 3, 5]},
+ "t3_variants": [
+  {"name": "baseline", "options": {}},
+  {"name": "charge_rejected", "options": {"charge_rejected": true}},
+  {"name": "retry_ceil_1s", "options": {"retry_ceil_s": 1}},
+  {"name": "ties_reversed", "options": {"ties": "reverse"}},
+  {"name": "ties_random_1", "options": {"ties": 1}},
+  {"name": "ties_random_2", "options": {"ties": 2}},
+  {"name": "ties_random_3", "options": {"ties": 3}},
+  {"name": "batch_jitter", "options": {"batch_jitter_seed": 7}},
+  {"name": "chat_tokens_3000", "options": {"chat_tokens": 3000}},
+  {"name": "chat_tokens_3500", "options": {"chat_tokens": 3500}}
+ ]
+}

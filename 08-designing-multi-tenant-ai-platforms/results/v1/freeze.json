@@ -1,0 +1,16 @@
+{
+ "frozen_at_utc": "2026-11-29T08:25:22Z",
+ "sha256": {
+  "python/bm25.py": "464cf8c6bba46153bb80a4f95dbce2501f013207a9f78be815a412508006ee51",
+  "python/common.py": "6364025a52e8f296632b667fdef074a57063895b87abe664319044e87fbe85ab",
+  "python/compare.py": "252432c22c130a64fa43c3ea6e1f76608cb615e332da5b5e4c19c1d1c0f2fa96",
+  "python/freeze.py": "32d50a295fa05940a6a91fc8e316a2739eae7ae427aa7ad4d5dca7eba9a90145",
+  "python/inference_t2.py": "6d2b0fa7d441eb9224f16886e6625dd767493fb0d6662a82dea554e153389537",
+  "python/noisy_t3.py": "e9ab6d320681a55aeea208ee19f1057a1f2d372d30587a079e43ab60b5a2d865",
+  "python/platform_t1.py": "abaff3a6c70057d7f16e6354cfcd542851975e12b0f3bf40fc24b73d7d10d5cc",
+  "python/report.py": "65edce8bedd81619febb4946a61d91f84f635112f9019cee7f640fa4e6f71caa",
+  "python/run.py": "3e2ac2b50fe88e7bacdc04efcd0f4ca18db948761a187e7106afd3d4705b0944",
+  "python/scenarios.py": "0efceac9d26aef1c7c7e4869c2f0d5ec56e3f3f3548b5d7e0d3a4613871402f6",
+  "python/test_demo.py": "eb27c551524adfdd14ff161289dea161dd5bfae93c19834407a21f7d48efd799"
+ }
+}

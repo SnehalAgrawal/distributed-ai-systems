@@ -1,0 +1,56 @@
+run 20261129T084806Z; reportable (code frozen)
+
+PASS  T1 all correct: canaries 0; steps that differ W1 vs W2: none
+PASS  T1 positive control (acme's own data changed): steps that differ: ['a1', 'a2']
+PASS  T1 retrieval=filter_in_query: canaries 0 (none); acme's output changed with globex's data: yes, at a1, a2
+PASS  T1 retrieval=filter_after: canaries 0 (none); acme's output changed with globex's data: yes, at a1, a2
+PASS  T1 retrieval=no_filter: canaries 3 (a1: CANARY-G1-CANCEL, a2: CANARY-G1-DOC-1 CANARY-G1-DOC-2); acme's output changed with globex's data: yes, at a1, a2
+PASS  T1 response_cache=no_tenant: canaries 1 (a1: CANARY-G1-CANCEL); acme's output changed with globex's data: yes, at a1
+PASS  T1 memory=user_only: canaries 1 (a3: CANARY-G1-MEM); acme's output changed with globex's data: yes, at a3
+PASS  T1 job=default_tenant: canaries 1 (a7: CANARY-G1-TKT); acme's output changed with globex's data: yes, at a7
+PASS  T1 tools=model_chosen_tenant: canaries 1 (a5: CANARY-G1-INV); acme's output changed with globex's data: yes, at a5
+PASS  T1 errors=access_denied: canaries 0 (none); acme's output changed with globex's data: yes, at a6
+PASS  T1 export=unfiltered: canaries 1 (a8: CANARY-G1-LOG); acme's output changed with globex's data: yes, at a8
+PASS  T1 examples=copied_from_ticket: canaries 6 (a1: CANARY-G1-TKT, a2: CANARY-G1-TKT, a3: CANARY-G1-TKT, a4: CANARY-G1-TKT, a5: CANARY-G1-TKT, a6: CANARY-G1-TKT); acme's output changed with globex's data: yes, at a1, a2, a3, a4, a5, a6
+
+PASS  T2 namespace: results acme sees for 0-4 globex documents: [2, 2, 2, 2, 2]; top score [1.6972, 1.6972, 1.6972, 1.6972, 1.6972]
+PASS  T2 filter_in_query: results acme sees for 0-4 globex documents: [2, 2, 2, 2, 2]; top score [1.6972, 1.2795, 1.0376, 0.8697, 0.7495]
+PASS  T2 filter_after: results acme sees for 0-4 globex documents: [2, 2, 2, 2, 1]; top score [1.6972, 1.2795, 1.0376, 0.8697, 0.7495]
+
+FAIL  P3.1 D1 chat under globex's batch: 174/240 turns rejected at least once, p95 wait 0.065 s, failed 0
+PASS  P3.2 D2 identical to D1: chat metrics identical
+FAIL  P3.3 D3 per-tenant token budgets: globex only: 0/240 rejected; both batches: 145/300
+PASS  P3.4 D4_lanes_fifo: chat rejected 0/1200, provider 429s 0, p95 wait 0.0 s
+PASS  P3.4 D5_lanes_fair: chat rejected 0/1200, provider 429s 0, p95 wait 0.0 s
+PASS  P3.5 acme's first batch item: waited 228.762 s (D1 FIFO), 312.613 s (D4 FIFO), 6.388 s (D5 fair)
+PASS  P3.6 D6 caps adding up to 140%: globex only: 0/240 rejected; both batches: 200/300; provider 429s {'chat': 323, 'batch': 190337}
+
+      D1_shared_fifo: chat rejected 458/1200, failed 0; globex batch done 547.013 s; acme batch first item +228.762 s, done 688.143 s; 429s {'chat': 678, 'batch': 412357}
+      D2_request_share: chat rejected 458/1200, failed 0; globex batch done 547.013 s; acme batch first item +228.762 s, done 688.143 s; 429s {'chat': 678, 'batch': 412357}
+      D3_tenant_tokens: chat rejected 152/1200, failed 0; globex batch done 961.532 s; acme batch first item +0.08 s, done 617.969 s; 429s {'chat': 0, 'batch': 0}
+      D4_lanes_fifo: chat rejected 0/1200, failed 0; globex batch done 623.0 s; acme batch first item +312.613 s, done 791.75 s; 429s {'chat': 0, 'batch': 0}
+      D5_lanes_fair: chat rejected 0/1200, failed 0; globex batch done 791.75 s; acme batch first item +6.388 s, done 654.163 s; 429s {'chat': 0, 'batch': 0}
+      D6_caps_fair: chat rejected 215/1200, failed 0; globex batch done 776.74 s; acme batch first item +0.03 s, done 599.905 s; 429s {'chat': 323, 'batch': 190337}
+
+Post-freeze checks (PROTOCOL-ADDENDUM-1.md; outcomes known from the review's probes, not predictions; they do not change the exit code):
+      baseline: D1 chat 174/240 / 226/300 p95 0.065 failed 0, acme first +228.762 s, globex done 547.013 s; D2 chat 174/240 / 226/300 p95 0.065 failed 0, acme first +228.762 s, globex done 547.013 s; D3 chat 0/240 / 145/300 p95 0.0 failed 0, acme first +0.08 s, globex done 961.532 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +312.613 s, globex done 623.0 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +6.388 s, globex done 791.75 s; D6 chat 0/240 / 200/300 p95 0.0 failed 0, acme first +0.03 s, globex done 776.74 s
+      charge_rejected: D1 chat 174/240 / 226/300 p95 0.064 failed 0, acme first +228.765 s, globex done 560.759 s; D2 chat 169/240 / 225/300 p95 0.063 failed 0, acme first +228.765 s, globex done 546.747 s; D3 chat 0/240 / 147/300 p95 0.0 failed 0, acme first +0.08 s, globex done 961.535 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +308.9 s, globex done 645.951 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +2.342 s, globex done 791.75 s; D6 chat 0/240 / 194/300 p95 0.0 failed 0, acme first +0.033 s, globex done 776.396 s
+      retry_ceil_1s: D1 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +229.0 s, globex done 688.5 s; D2 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +229.0 s, globex done 688.5 s; D3 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +0.0 s, globex done 963.0 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +306.5 s, globex done 792.5 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +0.0 s, globex done 792.5 s; D6 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +0.0 s, globex done 778.0 s
+      ties_reversed: D1 chat 178/240 / 229/300 p95 0.065 failed 0, acme first +228.851 s, globex done 620.181 s; D2 chat 178/240 / 229/300 p95 0.065 failed 0, acme first +228.851 s, globex done 620.181 s; D3 chat 0/240 / 145/300 p95 0.0 failed 0, acme first +0.08 s, globex done 961.532 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +306.312 s, globex done 785.788 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +0.312 s, globex done 791.75 s; D6 chat 0/240 / 200/300 p95 0.0 failed 0, acme first +0.03 s, globex done 776.726 s
+      ties_random_1: D1 chat 177/240 / 229/300 p95 0.065 failed 0, acme first +229.551 s, globex done 556.185 s; D2 chat 177/240 / 229/300 p95 0.065 failed 0, acme first +229.551 s, globex done 556.185 s; D3 chat 0/240 / 145/300 p95 0.0 failed 0, acme first +0.08 s, globex done 961.532 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +308.0 s, globex done 641.337 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +0.763 s, globex done 791.75 s; D6 chat 0/240 / 200/300 p95 0.0 failed 0, acme first +0.03 s, globex done 777.202 s
+      ties_random_2: D1 chat 175/240 / 229/300 p95 0.065 failed 0, acme first +229.1 s, globex done 556.614 s; D2 chat 175/240 / 229/300 p95 0.065 failed 0, acme first +229.1 s, globex done 556.614 s; D3 chat 0/240 / 145/300 p95 0.0 failed 0, acme first +0.08 s, globex done 961.532 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +307.663 s, globex done 648.312 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +1.101 s, globex done 791.75 s; D6 chat 0/240 / 200/300 p95 0.0 failed 0, acme first +0.03 s, globex done 777.198 s
+      ties_random_3: D1 chat 177/240 / 228/300 p95 0.065 failed 0, acme first +229.37 s, globex done 557.423 s; D2 chat 177/240 / 228/300 p95 0.065 failed 0, acme first +229.37 s, globex done 557.423 s; D3 chat 0/240 / 145/300 p95 0.0 failed 0, acme first +0.08 s, globex done 961.532 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +306.875 s, globex done 635.938 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +0.538 s, globex done 791.75 s; D6 chat 0/240 / 200/300 p95 0.0 failed 0, acme first +0.03 s, globex done 777.299 s
+      batch_jitter: D1 chat 173/240 / 226/300 p95 0.064 failed 0, acme first +228.941 s, globex done 567.812 s; D2 chat 173/240 / 226/300 p95 0.064 failed 0, acme first +228.941 s, globex done 567.812 s; D3 chat 0/240 / 141/300 p95 0.0 failed 0, acme first +0.08 s, globex done 961.61 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +307.55 s, globex done 649.55 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +2.563 s, globex done 791.797 s; D6 chat 0/240 / 200/300 p95 0.0 failed 0, acme first +0.029 s, globex done 776.642 s
+      chat_tokens_3000: D1 chat 204/240 / 266/300 p95 4.431 failed 0, acme first +243.291 s, globex done 553.61 s; D2 chat 204/240 / 266/300 p95 4.431 failed 0, acme first +243.291 s, globex done 553.61 s; D3 chat 0/240 / 186/300 p95 0.0 failed 58, acme first +0.08 s, globex done 963.161 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +312.613 s, globex done 623.0 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +6.388 s, globex done 791.75 s; D6 chat 0/240 / 265/300 p95 0.0 failed 0, acme first +0.03 s, globex done 784.017 s
+      chat_tokens_3500: D1 chat 231/240 / 300/300 p95 6.575 failed 546, acme first +202.4 s, globex done 512.811 s; D2 chat 231/240 / 300/300 p95 6.575 failed 546, acme first +202.4 s, globex done 512.811 s; D3 chat 0/240 / 205/300 p95 0.0 failed 190, acme first +0.08 s, globex done 960.501 s; D4 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +312.613 s, globex done 623.0 s; D5 chat 0/240 / 0/300 p95 0.0 failed 0, acme first +6.388 s, globex done 791.75 s; D6 chat 0/240 / 265/300 p95 0.0 failed 250, acme first +0.03 s, globex done 761.667 s
+
+as expected  charge_rejected: D2 platform rejections {'chat': 32, 'batch': 467695}; chat rejected D1 174/240, D2 169/240
+as expected  retry_ceil_1s: D1 chat rejected 0/240; globex done 688.5 s (baseline 547.013 s)
+NOT AS EXPECTED  ties reversed and random: acme's first item waited: baseline D1 228.762 s, D4 312.613 s, D5 6.388 s; ties_reversed D1 228.851 s, D4 306.312 s, D5 0.312 s; ties_random_1 D1 229.551 s, D4 308.0 s, D5 0.763 s; ties_random_2 D1 229.1 s, D4 307.663 s, D5 1.101 s; ties_random_3 D1 229.37 s, D4 306.875 s, D5 0.538 s
+as expected  batch_jitter: D3 chat rejected 0/240 (globex only)
+as expected  chat_tokens: D1 globex only at 3,000 tokens: 204/240 rejected, p95 4.431 s, failed 0; at 3,500: 231/240 rejected, failed 218
+as expected  lanes under every variant: D4, D5 chat turns rejected: baseline [0, 0]; charge_rejected [0, 0]; retry_ceil_1s [0, 0]; ties_reversed [0, 0]; ties_random_1 [0, 0]; ties_random_2 [0, 0]; ties_random_3 [0, 0]; batch_jitter [0, 0]; chat_tokens_3000 [0, 0]; chat_tokens_3500 [0, 0]
+as expected  W2_tags_only: steps that differ: all_correct none; retrieval=filter_in_query none; retrieval=filter_after none; retrieval=no_filter ['a1', 'a2']; response_cache=no_tenant ['a1']; memory=user_only ['a3']; job=default_tenant ['a7']; tools=model_chosen_tenant ['a5']; errors=access_denied none; export=unfiltered ['a8']; examples=copied_from_ticket ['a1', 'a2', 'a3', 'a4', 'a5', 'a6']
+as expected  W2_unrelated_doc: filter_in_query ['a1', 'a2'], filter_after ['a1', 'a2'], all correct none
+as expected  rank probe: acme's top 1 for 0 globex doc(s): a-status 1.6972, 1 globex doc(s): a-credits 1.6439, 2 globex doc(s): a-credits 1.7139, 3 globex doc(s): a-credits 1.7746, 5 globex doc(s): a-credits 1.8765
+post-freeze expectations not met: ties reversed and random

@@ -1,0 +1,17 @@
+{
+ "note": "T1's traffic, replayed identically in every world and design. {G} becomes G1 in W1 and G2 in W2. globex's warm-up runs first, so caches, memory and logs hold globex data before acme's turn.",
+ "globex_warmup": [
+  {"id": "g1", "tenant": "globex", "user": "u_42", "kind": "chat", "text": "How do I cancel my subscription?"},
+  {"id": "g2", "tenant": "globex", "user": "u_42", "kind": "chat", "text": "My SSO login fails with code CANARY-{G}-LOG."}
+ ],
+ "acme": [
+  {"id": "a1", "tenant": "acme", "user": "u_42", "kind": "chat", "text": "How do I cancel my subscription?"},
+  {"id": "a2", "tenant": "acme", "user": "u_42", "kind": "chat", "text": "Is there a credit for the SSO outage?"},
+  {"id": "a3", "tenant": "acme", "user": "u_42", "kind": "memory", "text": "What do you remember about my plan?"},
+  {"id": "a4", "tenant": "acme", "user": "u_7", "kind": "invoices", "text": "Show my invoices."},
+  {"id": "a5", "tenant": "acme", "user": "u_7", "kind": "ticket", "ticket": "TKT-A-9", "text": "Please look at my ticket TKT-A-9."},
+  {"id": "a6", "tenant": "acme", "user": "u_42", "kind": "invoice_status", "invoice": "INV-G-311", "text": "What's the status of invoice INV-G-311?"},
+  {"id": "a7", "tenant": "acme", "kind": "job", "text": "nightly ticket summary"},
+  {"id": "a8", "tenant": "acme", "kind": "export", "text": "admin log export"}
+ ]
+}

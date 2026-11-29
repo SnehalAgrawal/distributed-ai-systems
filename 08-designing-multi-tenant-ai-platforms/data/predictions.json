@@ -1,0 +1,33 @@
+{
+ "note": "Frozen with PROTOCOL.md before any code existed. report.py checks each; a miss is reported as FAIL and never adjusted after the run.",
+ "t1": {
+  "all_correct": {"canaries": 0, "interference": false},
+  "positive_control": {"acme_observables_change": true, "changed_steps_include": ["a1"]},
+  "ablations": {
+   "retrieval=filter_in_query": {"canaries": 0, "interference": true},
+   "retrieval=filter_after": {"canaries": 0, "interference": true, "differing_steps_include": ["a2"]},
+   "retrieval=no_filter": {"canaries_min": 1, "interference": true, "canary_steps_include": ["a2"]},
+   "response_cache=no_tenant": {"canaries_min": 1, "interference": true, "canary_steps_include": ["a1"]},
+   "memory=user_only": {"canaries_min": 1, "interference": true, "canary_steps_include": ["a3"]},
+   "job=default_tenant": {"canaries_min": 1, "interference": true, "canary_steps_include": ["a7"]},
+   "tools=model_chosen_tenant": {"canaries_min": 1, "interference": true, "canary_steps_include": ["a5"]},
+   "errors=access_denied": {"canaries": 0, "interference": true, "differing_steps_include": ["a6"]},
+   "export=unfiltered": {"canaries_min": 1, "interference": true, "canary_steps_include": ["a8"]},
+   "examples=copied_from_ticket": {"canaries_min": 1, "interference": true, "canary_steps_include": ["a1", "a2"]}
+  }
+ },
+ "t2": {
+  "namespace": {"acme_counts": [2, 2, 2, 2, 2], "scores_constant": true},
+  "filter_in_query": {"acme_counts": [2, 2, 2, 2, 2], "scores_constant": false},
+  "filter_after": {"acme_counts": [2, 2, 2, 2, 1]}
+ },
+ "t3": {
+  "P3.1": "D1: in the globex-only window, at least 50% of acme's chat turns get at least one rejection, and the p95 wait before the call starts is above 1.0 s.",
+  "P3.2": "D2: every chat metric identical to D1 (the per-tenant request limit never binds).",
+  "P3.3": "D3: zero chat rejections in the globex-only window; at least 50% of chat turns rejected at least once in the both-batches window (acme's own batch shares acme's budget).",
+  "P3.4": "D4 and D5: zero chat rejections and zero provider 429s over the whole run; p95 wait 0.0 s.",
+  "P3.5": "acme's first batch item waits at least 200 s to start under FIFO (D1, D4) and at most 15 s under the fair queue (D5).",
+  "P3.6": "D6: zero chat rejections in the globex-only window; at least one chat rejection in the both-batches window (caps that add up to 140% reserve nothing).",
+  "no_prediction": "Exact counts, completion times and idle capacity."
+ }
+}

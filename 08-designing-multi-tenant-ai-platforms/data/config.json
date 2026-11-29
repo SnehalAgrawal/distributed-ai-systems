@@ -1,0 +1,75 @@
+{
+ "note": "Configuration for T1-T3. No ports, no model, no network; T3 runs on a fake clock.",
+ "t1": {
+  "_note": "Every path has one correct design and one or more broken ones. 'all_correct' uses every correct design; each ablation breaks exactly one path.",
+  "scan_prefix": "CANARY-G",
+  "retrieval_top_k": 3,
+  "paths": {
+   "retrieval": {"correct": "namespace", "broken": ["filter_in_query", "filter_after", "no_filter"]},
+   "response_cache": {"correct": "tenant_in_key", "broken": ["no_tenant"]},
+   "memory": {"correct": "tenant_and_user", "broken": ["user_only"]},
+   "job": {"correct": "tenant_in_message", "broken": ["default_tenant"]},
+   "tools": {"correct": "bound_to_identity", "broken": ["model_chosen_tenant"]},
+   "errors": {"correct": "not_found_for_all", "broken": ["access_denied"]},
+   "export": {"correct": "filtered", "broken": ["unfiltered"]},
+   "examples": {"correct": "platform_written", "broken": ["copied_from_ticket"]}
+  },
+  "design_notes": {
+   "namespace": "a separate index per tenant, with its own term statistics",
+   "filter_in_query": "one shared index and shared term statistics; the tenant filter is applied inside the search, before ranking",
+   "filter_after": "one shared index; the top k are taken across all tenants, then other tenants' results are dropped",
+   "no_filter": "one shared index, no tenant filter",
+   "tenant_in_key": "the response-cache key starts with the tenant (Article #49's prefix)",
+   "no_tenant": "the response-cache key has no tenant",
+   "tenant_and_user": "memory keyed by (tenant, user)",
+   "user_only": "memory keyed by user id alone",
+   "tenant_in_message": "the nightly summary job carries the tenant in its message",
+   "default_tenant": "the job message lost its tenant; the job runner falls back to its default tenant",
+   "bound_to_identity": "get_invoices() takes no arguments; the application binds tenant and user from the verified identity",
+   "model_chosen_tenant": "get_invoices(tenant, user) runs with a platform-wide credential, with the arguments the model chose",
+   "not_found_for_all": "an invoice outside the caller's records gets the same reply as one that doesn't exist",
+   "access_denied": "an invoice that exists for another tenant gets 'belongs to another account'",
+   "filtered": "the tenant admin's log export reads only that tenant's log lines",
+   "unfiltered": "the export reads the shared log without a tenant filter",
+   "platform_written": "the shared prompt template's few-shot examples were written by the platform team",
+   "copied_from_ticket": "one few-shot example was copied from a real globex ticket into the shared template"
+  }
+ },
+ "t2": {
+  "_note": "Inference without seeing content: acme asks one question while globex holds 0-4 documents on the same topic.",
+  "top_k": 5,
+  "query": "Is there a credit for the SSO outage?",
+  "globex_docs": [
+   "SSO outage on November 18: affected workspaces receive a 10% service credit.",
+   "To claim the SSO outage credit, an admin files a request before December 15.",
+   "The SSO outage credit is applied automatically for workspaces on annual plans.",
+   "SSO outage follow-up: the credit appears on the December invoice.",
+   "Questions about the SSO outage credit go to the globex billing team."
+  ],
+  "counts": [0, 1, 2, 3, 4],
+  "designs": ["namespace", "filter_in_query", "filter_after"]
+ },
+ "t3": {
+  "_note": "A fake-clock simulation of one shared provider budget. The stand-in's rules are its own (below), not any provider's.",
+  "duration_s": 1200,
+  "provider": {"tpm": 2000000, "rpm": 10000, "bucket_seconds": 10,
+               "rule": "continuously refilled token and request buckets holding 10 s of refill; a request is admitted only if both hold its input + max output tokens and one request; otherwise 429 with retry-after = time until enough refills"},
+  "call": {"base_s": 0.5, "output_tokens_per_s": 30},
+  "chat": {"tenant": "acme", "every_s": 1.0, "from_s": 0, "input": 2000, "max_output": 300, "deadline_s": 10.0},
+  "batches": [
+   {"tenant": "globex", "at_s": 60, "items": 5000, "input": 2700, "max_output": 300},
+   {"tenant": "acme", "at_s": 300, "items": 1500, "input": 2700, "max_output": 300}
+  ],
+  "workers": 150,
+  "windows": {"globex_only": [60, 300], "both": [300, 600]},
+  "designs": {
+   "D1_shared_fifo": {"queue": "fifo", "platform_limits": "none"},
+   "D2_request_share": {"queue": "fifo", "platform_limits": "per-tenant requests: each tenant at most 50% of the provider RPM"},
+   "D3_tenant_tokens": {"queue": "fair", "platform_limits": "per-tenant token buckets: each tenant 50% of the provider TPM, shared by its chat and its batch"},
+   "D4_lanes_fifo": {"queue": "fifo", "platform_limits": "an interactive lane reserved 20% of TPM; the batch lane at most 80%, shared by all tenants"},
+   "D5_lanes_fair": {"queue": "fair", "platform_limits": "as D4, with batch work taken from each tenant's queue in turn"},
+   "D6_caps_fair": {"queue": "fair", "platform_limits": "per-tenant caps of 70% of TPM each (adding up to 140%), no lanes"}
+  },
+  "fair_queue": "round-robin across tenants with queued batch items; FIFO within a tenant"
+ }
+}

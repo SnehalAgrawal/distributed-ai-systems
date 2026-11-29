@@ -1,0 +1,33 @@
+run 20261129T082527Z; reportable (code frozen)
+
+PASS  T1 all correct: canaries 0; steps that differ W1 vs W2: none
+PASS  T1 positive control (acme's own data changed): steps that differ: ['a1', 'a2']
+PASS  T1 retrieval=filter_in_query: canaries 0 (none); acme's output changed with globex's data: yes, at a1, a2
+PASS  T1 retrieval=filter_after: canaries 0 (none); acme's output changed with globex's data: yes, at a1, a2
+PASS  T1 retrieval=no_filter: canaries 3 (a1: CANARY-G1-CANCEL, a2: CANARY-G1-DOC-1 CANARY-G1-DOC-2); acme's output changed with globex's data: yes, at a1, a2
+PASS  T1 response_cache=no_tenant: canaries 1 (a1: CANARY-G1-CANCEL); acme's output changed with globex's data: yes, at a1
+PASS  T1 memory=user_only: canaries 1 (a3: CANARY-G1-MEM); acme's output changed with globex's data: yes, at a3
+PASS  T1 job=default_tenant: canaries 1 (a7: CANARY-G1-TKT); acme's output changed with globex's data: yes, at a7
+PASS  T1 tools=model_chosen_tenant: canaries 1 (a5: CANARY-G1-INV); acme's output changed with globex's data: yes, at a5
+PASS  T1 errors=access_denied: canaries 0 (none); acme's output changed with globex's data: yes, at a6
+PASS  T1 export=unfiltered: canaries 1 (a8: CANARY-G1-LOG); acme's output changed with globex's data: yes, at a8
+PASS  T1 examples=copied_from_ticket: canaries 6 (a1: CANARY-G1-TKT, a2: CANARY-G1-TKT, a3: CANARY-G1-TKT, a4: CANARY-G1-TKT, a5: CANARY-G1-TKT, a6: CANARY-G1-TKT); acme's output changed with globex's data: yes, at a1, a2, a3, a4, a5, a6
+
+PASS  T2 namespace: results acme sees for 0-4 globex documents: [2, 2, 2, 2, 2]; top score [1.6972, 1.6972, 1.6972, 1.6972, 1.6972]
+PASS  T2 filter_in_query: results acme sees for 0-4 globex documents: [2, 2, 2, 2, 2]; top score [1.6972, 1.2795, 1.0376, 0.8697, 0.7495]
+PASS  T2 filter_after: results acme sees for 0-4 globex documents: [2, 2, 2, 2, 1]; top score [1.6972, 1.2795, 1.0376, 0.8697, 0.7495]
+
+FAIL  P3.1 D1 chat under globex's batch: 174/240 turns rejected at least once, p95 wait 0.065 s, failed 0
+PASS  P3.2 D2 identical to D1: chat metrics identical
+FAIL  P3.3 D3 per-tenant token budgets: globex only: 0/240 rejected; both batches: 145/300
+PASS  P3.4 D4_lanes_fifo: chat rejected 0/1200, provider 429s 0, p95 wait 0.0 s
+PASS  P3.4 D5_lanes_fair: chat rejected 0/1200, provider 429s 0, p95 wait 0.0 s
+PASS  P3.5 acme's first batch item: waited 228.762 s (D1 FIFO), 312.613 s (D4 FIFO), 6.388 s (D5 fair)
+PASS  P3.6 D6 caps adding up to 140%: globex only: 0/240 rejected; both batches: 200/300; provider 429s {'chat': 323, 'batch': 190337}
+
+      D1_shared_fifo: chat rejected 458/1200, failed 0; globex batch done 547.013 s; acme batch first item +228.762 s, done 688.143 s; 429s {'chat': 678, 'batch': 412357}
+      D2_request_share: chat rejected 458/1200, failed 0; globex batch done 547.013 s; acme batch first item +228.762 s, done 688.143 s; 429s {'chat': 678, 'batch': 412357}
+      D3_tenant_tokens: chat rejected 152/1200, failed 0; globex batch done 961.532 s; acme batch first item +0.08 s, done 617.969 s; 429s {'chat': 0, 'batch': 0}
+      D4_lanes_fifo: chat rejected 0/1200, failed 0; globex batch done 623.0 s; acme batch first item +312.613 s, done 791.75 s; 429s {'chat': 0, 'batch': 0}
+      D5_lanes_fair: chat rejected 0/1200, failed 0; globex batch done 791.75 s; acme batch first item +6.388 s, done 654.163 s; 429s {'chat': 0, 'batch': 0}
+      D6_caps_fair: chat rejected 215/1200, failed 0; globex batch done 776.74 s; acme batch first item +0.03 s, done 599.905 s; 429s {'chat': 323, 'batch': 190337}

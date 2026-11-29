@@ -1,0 +1,11 @@
+{
+ "_note": "Post-freeze checks from PROTOCOL-ADDENDUM-3.md: rejected attempts charged at the provider only or at the platform only, and two diagnostics.",
+ "t3_variants": [
+  {"name": "charge_rejected_provider_only", "options": {"charge_rejected": "provider"}},
+  {"name": "charge_rejected_platform_only", "options": {"charge_rejected": "platform"}}
+ ],
+ "diagnostics": {
+  "ceil_mechanism": {"design": "D1_shared_fifo", "variants": {"retry_ceil_1s": {"retry_ceil_s": 1}, "retry_ceil_1s_ties_reversed": {"retry_ceil_s": 1, "ties": "reverse"}}},
+  "d5_first_item": {"design": "D5_lanes_fair", "variants": {"as_frozen": {}, "ties_reversed": {"ties": "reverse"}}}
+ }
+}

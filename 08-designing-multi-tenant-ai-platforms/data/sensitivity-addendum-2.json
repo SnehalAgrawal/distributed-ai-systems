@@ -1,0 +1,9 @@
+{
+ "_note": "Post-freeze checks from PROTOCOL-ADDENDUM-2.md: whole-second retry-after combined with other tie orders.",
+ "t3_variants": [
+  {"name": "retry_ceil_1s_ties_reversed", "options": {"retry_ceil_s": 1, "ties": "reverse"}},
+  {"name": "retry_ceil_1s_ties_random_1", "options": {"retry_ceil_s": 1, "ties": 1}},
+  {"name": "retry_ceil_1s_ties_random_2", "options": {"retry_ceil_s": 1, "ties": 2}},
+  {"name": "retry_ceil_1s_ties_random_3", "options": {"retry_ceil_s": 1, "ties": 3}}
+ ]
+}
