@@ -1,0 +1,20 @@
+{
+ "frozen_at_utc": "2026-11-29T06:24:53+00:00",
+ "note": "Code frozen before the first reported run, after the re-diff against 03 code freeze v3 (results/source-rediff.json). run.py compares these hashes on every run.",
+ "files": {
+  "common.py": "b20fce3704697a34f0e6efe66550d856c088ebfcdc7dabc9eaa99701978fc653",
+  "pipeline.py": "806b76b0bf89bcb231e44d3e8e9d4eccaf10b2ae43721b7aa5c9f19a9a7c683a",
+  "standin.py": "c62b1fcd6e63b270df8f20128fe1ac847c4afff041fb75907f3201f65a1e29e7",
+  "broker.py": "78ec4b99dd2969983f5c2db9a65c0de2277c22b70b39b0427513ae1bf269a2ed",
+  "store.py": "632f93c330da4ca082fbc9429fe0be35e8fc4db1c4586cfe67072d066e2963d8",
+  "jobs_api.py": "124120e0d8fbabd07729da41f9c7b9e8d82b176b97d4dc0ea56780196ab66a47",
+  "worker.py": "04da46993692b6f1a890ae85af73a1c0eb65286d4172a6eddcef4a0ef1037d40",
+  "reconciler.py": "9837fa00cbf73bebf68adae1183fcdc2e379934d30eb2582aadd9cce2e00784a",
+  "scenarios.py": "332d734bdfbcf3fbbd0d7f695776fa92dc637c516f80769bc388d973580d787f",
+  "run.py": "8744f3f628b156ff93c4e8fe1cb57c78b786dc1e739bb00a1b575abf9d547114",
+  "report.py": "114231a5fb68eea782165353da44d02f94d4edbfdba342e3dfd090a2c036d78f",
+  "compare.py": "2b83faa5a82b9ae734d8bc53f52f20a57d9a9e2b0a60bf679245899b64b2451e",
+  "freeze.py": "5b81dc29a747ca4220b7cd00a48994a14d06c41514cf5ef3fd604918b5ff473a",
+  "test_demo.py": "a8eda62d89b320f6c38dafd4a52fa75bb6bf2791c4476eb847b7ea98ff044053"
+ }
+}

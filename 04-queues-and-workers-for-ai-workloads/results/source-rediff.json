@@ -1,0 +1,46 @@
+{
+ "rediffed_at_utc": "2026-11-29T06:19:47+00:00",
+ "against": "03-synchronous-vs-asynchronous-ai-workflows code freeze v3 (results/freeze.json, 2026-11-29T06:10:38+00:00), final after its follow-up review",
+ "why_this_file": "results/source-snapshot.json is a frozen input (results/freeze-inputs.json), so the re-diff before 04's code freeze is recorded here instead of in that file's note.",
+ "changes_in_03_since_the_snapshot": {
+  "python/pipeline.py": "a connection lost while reading the model's reply (OSError, http.client.HTTPException) now fails the call instead of escaping",
+  "python/jobs_api.py": "?wait= must be between 0 and jobs.max_runtime_s",
+  "unchanged": [
+   "python/common.py",
+   "python/standin.py",
+   "python/store.py",
+   "python/worker.py",
+   "data/config.json",
+   "data/documents.json"
+  ]
+ },
+ "ported_to_04": {
+  "python/pipeline.py": "yes: the same except clause, raised as TransientFailure (in 04 a lost connection is retried through the queue, not a step failure)",
+  "python/jobs_api.py": "not applicable: 04's API has no ?wait= (the hybrid wait was #45's subject)"
+ },
+ "files": {
+  "python/after_freeze.py": "0160c0538f5848b46a120a13d9fa47c6c526f86f117851f802d1d6436e140b56",
+  "python/common.py": "8d8d57c2a1dd4b95718e531f94e0ac896f06b281c24867d2faa8a3cdf3ff09ac",
+  "python/compare.py": "aec13a0af33eaf28a92db431403099364ac4fde720951e68271ec401c183c943",
+  "python/freeze.py": "cd0e18d42054255d57d9f82de1bffd2ba6d5fc10a38ca8c94b10b155dfcc97dd",
+  "python/hybrid_snippet.py": "7b70ddc078c9d30f2bcdc71ca3e7921c03ed3bca1337f0a3082dbb30e6093c14",
+  "python/jobs_api.py": "f31d9e2bdfaa88b5d1b26e996406f89ae2c9108c53ff5ea163b506ee84d7b5b0",
+  "python/pipeline.py": "3f30ae7861e728a2e8c8a62887b1bd5c08ecaf3902fc44067e1798cb751799d5",
+  "python/proxy.py": "b4cce56433365248db15f05c4a7d0f379ad673fd187c4f0b10e669fb78187493",
+  "python/report.py": "f3ecb275f3f420c3b92d5f235eb9ed5e28caa05a3b5bc06a53740bd9a62410e3",
+  "python/run.py": "b7e150eae07e2a54c4de57fc1b51c7227ff01290224571426c7d4124a770b4e2",
+  "python/scenarios.py": "3af1b046b3ab6503e530b182389bf3f04a71e4f36d7e9077f10e77ae60449df9",
+  "python/standin.py": "93d22ba89805ae9486335d7389fc6a472550dfd36523f92ba62e16b40c369691",
+  "python/store.py": "b861c252e775b117a74fe84109f6ae6a2ed79c57a081953c6d623c8ae8a0f049",
+  "python/sync_api.py": "888033acfdb1de26546f168d2eb8a7b33cb9d3bfb977401060998f1d6b9f5bd4",
+  "python/test_demo.py": "505f73bfb97bfadb690448c1609b9a832e8b0f2f3169dc39cef16fe97b392974",
+  "python/worker.py": "a1552c9865cf462c9d20ac3f6aafb0b83ffb6ec44d5e792a7af162c3b880c0e6",
+  "data/config.json": "9fb2b4e8b74f5a2e16e142414200dafe2ee9f912eae97a942cbb4ba7b431be57",
+  "data/documents.json": "30d14950025fedbd9d687301f51fb760975a5d45f2db1ab2a429f8d730ac641c",
+  "PROTOCOL-ADDENDUM-1.md": "e92c95bb71eaabf5180728d991f1cef415e3a083a3186e85605797efa02797f8",
+  "PROTOCOL-ADDENDUM-2.md": "ee66817858d60c5e26f344ec8ec1f1e8122a74e1b9e34a9a2ccf431fbe223f0c",
+  "PROTOCOL-ADDENDUM-3.md": "d059e70e9fa8bebca667a20abb8e098ba6eed076e1555519bbbffcb4c7ef0a17",
+  "PROTOCOL.md": "a774c2e1025bbb062067d471583bc77328d3f4f01644217d7b8ef849d69ff59c",
+  "README.md": "4d0628c457f5a6f0e5e6de55f8dea6cc8d2152278ccf90c612f2e2ae8cbfdb77"
+ }
+}

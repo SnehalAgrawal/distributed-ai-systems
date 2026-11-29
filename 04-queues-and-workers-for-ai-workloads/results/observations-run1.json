@@ -1,0 +1,891 @@
+{
+ "environment": {
+  "started_utc": "2026-11-29T07:58:56+00:00",
+  "finished_utc": "2026-11-29T08:02:20+00:00",
+  "python": "3.12.13",
+  "sqlite": "3.51.0",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "load_average_1m_at_start": 2.03,
+  "sleep_overshoot_median_ms": 8.5,
+  "scenarios": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10",
+   "Q11",
+   "Q12"
+  ],
+  "dev_run": false,
+  "process_tracebacks": [],
+  "inputs_frozen_at": "2026-11-29T07:36:56+00:00",
+  "code_frozen": true
+ },
+ "observations": {
+  "Q1": {
+   "stable": {
+    "statuses": [
+     202
+    ],
+    "accepted_under_limit": true,
+    "locations_ok": true,
+    "retry_after": [
+     "1"
+    ],
+    "per_job": {
+     "receives": [
+      1
+     ],
+     "deliveries": [
+      1
+     ],
+     "executions": [
+      1
+     ],
+     "calls": [
+      8
+     ],
+     "final": [
+      "succeeded"
+     ],
+     "paths": [
+      "queued > running > succeeded"
+     ]
+    },
+    "total_calls": 64,
+    "max_running_at_once": 2,
+    "polled_statuses": [
+     "queued",
+     "running",
+     "succeeded"
+    ],
+    "end_queue": [
+     0,
+     0
+    ],
+    "end_dlq_total": 0,
+    "all_done": true
+   },
+   "timing": {
+    "last_succeeded_s": 8.569,
+    "max_visible_depth": 8,
+    "slowest_accept_s": 0.016
+   },
+   "detail": {
+    "derived_last_succeeded_s": 8.2
+   }
+  },
+  "Q2": {
+   "stable": {
+    "q2a": {
+     "per_job": {
+      "receives": [
+       1
+      ],
+      "deliveries": [
+       1
+      ],
+      "executions": [
+       1
+      ],
+      "calls": [
+       8
+      ],
+      "final": [
+       "succeeded"
+      ],
+      "paths": [
+       "queued > running > succeeded"
+      ]
+     },
+     "total_calls": 72,
+     "workers_that_executed": [
+      "W1",
+      "W2",
+      "W3"
+     ],
+     "standin_max_in_flight_le_3": true,
+     "standin_calls_waited": false
+    },
+    "q2b": {
+     "per_job": {
+      "receives": [
+       1
+      ],
+      "deliveries": [
+       1
+      ],
+      "executions": [
+       1
+      ],
+      "calls": [
+       8
+      ],
+      "final": [
+       "succeeded"
+      ],
+      "paths": [
+       "queued > running > succeeded"
+      ]
+     },
+     "total_calls": 72,
+     "workers_that_executed": [
+      "W1"
+     ],
+     "standin_max_in_flight_le_3": true,
+     "standin_calls_waited": false
+    },
+    "q2a_under_half_of_q2b": true
+   },
+   "timing": {
+    "q2a_all_done_s": 6.481,
+    "q2a_jobs_per_worker": {
+     "W1": 3,
+     "W2": 3,
+     "W3": 3
+    },
+    "q2b_all_done_s": 19.276,
+    "q2b_jobs_per_worker": {
+     "W1": 9
+    }
+   },
+   "detail": {
+    "derived_s": {
+     "q2a": 6.15,
+     "q2b": 18.45
+    }
+   }
+  },
+  "Q3": {
+   "stable": {
+    "q3a": {
+     "broker_receives": 3,
+     "deliveries": 3,
+     "executions": 3,
+     "dead_letter_moves": 1,
+     "final": "succeeded",
+     "failure_kind": null,
+     "accepted_result_writes": 3,
+     "result_execution": 3,
+     "acks": {
+      "accepted": 0,
+      "refused": [
+       "message_not_found",
+       "message_not_found",
+       "receipt_not_current"
+      ]
+     },
+     "outcomes": [
+      "executed",
+      "executed",
+      "executed"
+     ],
+     "reconciler_saw_status": "succeeded",
+     "calls": 81,
+     "first_write_before_move": true,
+     "distinct_results_seen_by_client_ge_2": true,
+     "result_tag_matches": true
+    },
+    "q3b": {
+     "broker_receives": 3,
+     "deliveries": 3,
+     "executions": 3,
+     "dead_letter_moves": 1,
+     "final": "failed",
+     "failure_kind": "dead_lettered",
+     "accepted_result_writes": 0,
+     "result_execution": null,
+     "acks": {
+      "accepted": 0,
+      "refused": []
+     },
+     "outcomes": [
+      "superseded",
+      "superseded",
+      "superseded"
+     ],
+     "reconciler_saw_status": "running",
+     "each_execution_under_27": true,
+     "total_calls_under_27": true,
+     "calls_after_superseded": 0
+    },
+    "q3c": {
+     "broker_receives": 1,
+     "deliveries": 1,
+     "executions": 1,
+     "dead_letter_moves": 0,
+     "final": "succeeded",
+     "failure_kind": null,
+     "accepted_result_writes": 1,
+     "result_execution": 1,
+     "acks": {
+      "accepted": 1,
+      "refused": []
+     },
+     "outcomes": [
+      "executed"
+     ],
+     "reconciler_saw_status": null,
+     "calls": 27,
+     "dlq_total": 0
+    }
+   },
+   "timing": {
+    "q3a_first_write_s": 8.171,
+    "q3a_dead_letter_move_s": 9.18,
+    "q3a_receives_s": [
+     0.055,
+     3.087,
+     6.134
+    ],
+    "q3b_calls_per_execution": [
+     7,
+     7,
+     7
+    ],
+    "q3b_dead_letter_move_s": 9.158,
+    "q3b_receives_s": [
+     0.043,
+     3.075,
+     6.103
+    ],
+    "q3c_job_s": 8.155,
+    "q3c_extensions": 8,
+    "q3c_receives_s": [
+     0.043
+    ]
+   },
+   "detail": {
+    "q3a_results_seen": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "Q4": {
+   "stable": {
+    "q4a": {
+     "broker_receives": 2,
+     "deliveries": 2,
+     "executions": 2,
+     "w1_calls_under_27": true,
+     "w1_calls_after_kill": 0,
+     "polls_between_kill_and_w2_claim": [
+      "running"
+     ],
+     "progress_frozen_between": true,
+     "final": "succeeded",
+     "result_execution": 2,
+     "acks": {
+      "accepted": 1,
+      "refused": []
+     },
+     "dlq_total": 0,
+     "w2_execution_calls": 27,
+     "total_is_w1_plus_27": true
+    },
+    "q4b": {
+     "broker_receives": 1,
+     "deliveries": 1,
+     "executions": 1,
+     "w1_calls_under_27": true,
+     "w1_calls_after_kill": 0,
+     "polls_between_kill_and_w2_claim": [
+      "running"
+     ],
+     "progress_frozen_between": true,
+     "final": "running",
+     "result_execution": null,
+     "acks": {
+      "accepted": 1,
+      "refused": []
+     },
+     "dlq_total": 0,
+     "queue_after": [
+      0,
+      0,
+      0
+     ],
+     "w2_deliveries": 0,
+     "polls_after_kill": [
+      "running"
+     ],
+     "steps_done_changed_after_kill": false
+    }
+   },
+   "timing": {
+    "q4a_w1_calls": 5,
+    "q4a_w1_lease_expiry_s": 5.067,
+    "q4a_w2_receive_minus_expiry_s": 0.02,
+    "q4a_done_minus_w2_claim_s": 8.137,
+    "q4b_w1_calls": 5
+   },
+   "detail": {
+    "q4a_steps_at_kill": 1,
+    "q4b_steps_at_kill": 1
+   }
+  },
+  "Q5": {
+   "stable": {
+    "q5a": {
+     "w1_exit_code": 3,
+     "broker_receives": 2,
+     "deliveries": 2,
+     "executions": 1,
+     "calls": 8,
+     "w2_outcome": "already_done",
+     "w2_calls": 0,
+     "path": [
+      "queued",
+      "running",
+      "succeeded"
+     ],
+     "final": "succeeded",
+     "result_execution": 1,
+     "result_tag_matches": true,
+     "acks": {
+      "accepted": 1,
+      "refused": []
+     },
+     "distinct_results_seen": 1,
+     "polled_statuses": [
+      "running",
+      "succeeded"
+     ]
+    },
+    "q5b": {
+     "w1_exit_code": 3,
+     "broker_receives": 2,
+     "deliveries": 2,
+     "executions": 2,
+     "calls": 16,
+     "w2_outcome": "executed",
+     "w2_calls": 8,
+     "path": [
+      "queued",
+      "running",
+      "succeeded",
+      "running",
+      "succeeded"
+     ],
+     "final": "succeeded",
+     "result_execution": 2,
+     "result_tag_matches": true,
+     "acks": {
+      "accepted": 1,
+      "refused": []
+     },
+     "distinct_results_seen": 2,
+     "polled_statuses": [
+      "running",
+      "succeeded",
+      "running",
+      "succeeded"
+     ]
+    }
+   },
+   "timing": {
+    "q5a_w2_receive_minus_w1_expiry_s": 0.016,
+    "q5a_w1_expiry_minus_w1_write_s": 2.892,
+    "q5b_w2_receive_minus_w1_expiry_s": 0.003,
+    "q5b_w1_expiry_minus_w1_write_s": 2.886
+   },
+   "detail": {}
+  },
+  "Q6": {
+   "stable": {
+    "q6a": {
+     "w2_claimed_before_resume": true,
+     "w1_heartbeat_refused": [
+      "receipt_not_current"
+     ],
+     "w1_calls_started_after_resume": 0,
+     "result_writes": [
+      [
+       "W2",
+       true
+      ]
+     ],
+     "w1_job_writes_after_resume": 0,
+     "acks": {
+      "accepted": 1,
+      "refused": []
+     },
+     "final": "succeeded",
+     "result_execution": 2,
+     "result_tag_matches": true,
+     "deliveries": 2,
+     "executions": 2,
+     "execution_2_calls": 27,
+     "execution_1_under_27": true,
+     "w1_deletes": 0,
+     "w1_outcome_is_stop": true
+    },
+    "q6b": {
+     "w2_claimed_before_resume": true,
+     "w1_heartbeat_refused": [
+      "receipt_not_current"
+     ],
+     "w1_calls_started_after_resume": 0,
+     "w1_outcome": "write_refused",
+     "result_writes": [
+      [
+       "W1",
+       false
+      ],
+      [
+       "W2",
+       true
+      ]
+     ],
+     "w1_job_writes_after_resume": 1,
+     "acks": {
+      "accepted": 1,
+      "refused": []
+     },
+     "final": "succeeded",
+     "result_execution": 2,
+     "result_tag_matches": true,
+     "deliveries": 2,
+     "executions": 2,
+     "execution_2_calls": 8,
+     "execution_1_calls": 8
+    },
+    "q6c": {
+     "w2_claimed_before_resume": true,
+     "w1_heartbeat_refused": [
+      "receipt_not_current"
+     ],
+     "w1_calls_started_after_resume": 0,
+     "w1_outcome": "executed",
+     "result_writes": [
+      [
+       "W1",
+       true
+      ],
+      [
+       "W2",
+       true
+      ]
+     ],
+     "w1_job_writes_after_resume": 1,
+     "acks": {
+      "accepted": 1,
+      "refused": [
+       "receipt_not_current"
+      ]
+     },
+     "final": "succeeded",
+     "result_execution": 2,
+     "result_tag_matches": true,
+     "deliveries": 2,
+     "executions": 2,
+     "execution_2_calls": 8,
+     "execution_1_calls": 8,
+     "results_seen_in_order": [
+      1,
+      2
+     ],
+     "w1_delete_refused": [
+      "receipt_not_current"
+     ]
+    }
+   },
+   "timing": {
+    "q6a_w1_stop_reason": "superseded",
+    "q6a_paused_at_s": 2.402,
+    "q6a_w2_receive_minus_w1_expiry_s": 0.06,
+    "q6a_execution_1_calls": 5,
+    "q6b_paused_at_s": 1.966,
+    "q6b_w2_receive_minus_w1_expiry_s": 0.051,
+    "q6b_execution_1_calls": 8,
+    "q6c_second_write_minus_first_s": 1.114,
+    "q6c_paused_at_s": 1.972,
+    "q6c_w2_receive_minus_w1_expiry_s": 0.026,
+    "q6c_execution_1_calls": 8
+   },
+   "detail": {}
+  },
+  "Q7": {
+   "stable": {
+    "broker_receives": 2,
+    "deliveries": 2,
+    "executions": 2,
+    "calls": 9,
+    "call_statuses": {
+     "200": 8,
+     "429": 1
+    },
+    "path": [
+     "queued",
+     "running",
+     "queued",
+     "running",
+     "succeeded"
+    ],
+    "outcomes": [
+     "retry_delayed",
+     "executed"
+    ],
+    "final": "succeeded",
+    "view_attempts": 2,
+    "last_error_names_429": true,
+    "last_error_kind": "transient",
+    "dlq_total": 0
+   },
+   "timing": {
+    "q7_second_receive_minus_failure_s": 1.011,
+    "q7_job_s": 3.227
+   },
+   "detail": {}
+  },
+  "Q8": {
+   "stable": {
+    "broker_receives": 1,
+    "deliveries": 1,
+    "executions": 1,
+    "calls": 1,
+    "call_statuses": [
+     400
+    ],
+    "final": "failed",
+    "failure_kind": "permanent",
+    "outcomes": [
+     "failed_permanent"
+    ],
+    "acks": {
+     "accepted": 1,
+     "refused": []
+    },
+    "path": [
+     "queued",
+     "running",
+     "failed"
+    ],
+    "dlq_total": 0,
+    "failed_within_1s": true
+   },
+   "timing": {
+    "q8_failed_after_s": 0.071
+   },
+   "detail": {
+    "last_error": "extract: 400 context_length_exceeded (chunk 1)"
+   }
+  },
+  "Q9": {
+   "stable": {
+    "q9a": {
+     "broker_receives": 3,
+     "deliveries": 3,
+     "executions": 3,
+     "calls": 9,
+     "outcomes": [
+      "failed_unexpected",
+      "failed_unexpected",
+      "failed_unexpected"
+     ],
+     "dead_letter_moves": 1,
+     "final": "failed",
+     "failure_kind": "dead_lettered",
+     "last_error_is_validation": true,
+     "dead_letter_record": {
+      "source_receive_count": 3,
+      "deliveries": 3,
+      "executions": 3,
+      "status_at_reconcile": "queued"
+     },
+     "queues_empty_at_end": [
+      0,
+      0
+     ]
+    },
+    "q9b": {
+     "broker_receives": 5,
+     "executions": 5,
+     "calls": 15,
+     "status_at_end": "queued",
+     "dead_letter_moves": 0
+    }
+   },
+   "timing": {
+    "q9a_receives_s": [
+     0.042,
+     3.096,
+     6.116
+    ],
+    "q9a_dead_letter_move_s": 9.153,
+    "q9b_receives_s": [
+     0.044,
+     3.057,
+     6.106,
+     9.163,
+     12.185
+    ]
+   },
+   "detail": {}
+  },
+  "Q10": {
+   "stable": {
+    "submit_statuses": "AAAAAAAAAAAARR",
+    "retry_after_on_429": [
+     "1"
+    ],
+    "job_rows": 12,
+    "messages_sent": 12,
+    "at_5s": {
+     "visible": 12,
+     "in_flight": 0,
+     "job_statuses": [
+      "queued"
+     ],
+     "calls": 0,
+     "oldest_age_ok": true
+    },
+    "status_poll_while_absent": [
+     200,
+     "queued",
+     "1"
+    ],
+    "per_job": {
+     "receives": [
+      1
+     ],
+     "deliveries": [
+      1
+     ],
+     "executions": [
+      1
+     ],
+     "calls": [
+      4
+     ],
+     "final": [
+      "succeeded"
+     ],
+     "paths": [
+      "queued > running > succeeded"
+     ]
+    },
+    "total_calls": 48
+   },
+   "timing": {
+    "q10_oldest_age_at_5s": 4.998,
+    "q10_longest_queue_wait_s": 9.294,
+    "q10_drain_s": 5.127
+   },
+   "detail": {
+    "derived_drain_s": 4.74
+   }
+  },
+  "Q11": {
+   "stable": {
+    "first_submit": "connection_error",
+    "api_exit_code": 3,
+    "marker_names_orphan": true,
+    "retry": [
+     202,
+     true
+    ],
+    "rows_with_key": 1,
+    "orphan_polls": [
+     "queued"
+    ],
+    "orphan_broker_events": 0,
+    "orphan_calls": 0,
+    "orphan_deliveries": 0,
+    "fresh": [
+     202,
+     "succeeded",
+     4
+    ],
+    "active_jobs_after": 1,
+    "orphan_final": "queued"
+   },
+   "timing": {},
+   "detail": {
+    "first_submit_error": "RemoteDisconnected"
+   }
+  },
+  "Q12": {
+   "stable": {
+    "q12a": {
+     "delete": [
+      202,
+      "cancel_requested"
+     ],
+     "final": "cancelled",
+     "path": [
+      "queued",
+      "running",
+      "cancel_requested",
+      "cancelled"
+     ],
+     "cancelled_by": "W1",
+     "executions": 1,
+     "calls_under_27": true,
+     "deliveries": 1,
+     "outcomes": [
+      [
+       "W1",
+       "cancelled"
+      ]
+     ],
+     "queue_total": 0,
+     "dlq_total": 0,
+     "active_jobs_after": 0
+    },
+    "q12b": {
+     "delete": [
+      202,
+      "cancel_requested"
+     ],
+     "final": "cancelled",
+     "path": [
+      "queued",
+      "running",
+      "cancel_requested",
+      "cancelled"
+     ],
+     "cancelled_by": "W2",
+     "executions": 1,
+     "calls_under_27": true,
+     "deliveries": 2,
+     "outcomes": [
+      [
+       "W1",
+       null
+      ],
+      [
+       "W2",
+       "cancelled"
+      ]
+     ],
+     "queue_total": 0,
+     "dlq_total": 0,
+     "active_jobs_after": 0,
+     "w2_calls": 0
+    },
+    "q12c": {
+     "delete": [
+      202,
+      "cancel_requested"
+     ],
+     "final": "cancelled",
+     "path": [
+      "queued",
+      "running",
+      "cancel_requested",
+      "cancelled"
+     ],
+     "cancelled_by": "W2",
+     "executions": 1,
+     "calls_under_27": true,
+     "deliveries": 2,
+     "outcomes": [
+      [
+       "W2",
+       "cancelled"
+      ]
+     ],
+     "queue_total": 0,
+     "dlq_total": 0,
+     "active_jobs_after": 0,
+     "w2_calls": 0,
+     "w1_outcome_is_stop": true,
+     "w1_calls_started_after_resume": 0,
+     "w1_job_writes_after_resume": 0,
+     "w1_step_writes_after_resume": 0
+    }
+   },
+   "timing": {
+    "q12a_calls": 1,
+    "q12b_w2_receive_minus_w1_expiry_s": 0.045,
+    "q12b_calls": 1,
+    "q12c_w2_receive_minus_w1_expiry_s": 0.026,
+    "q12c_w1_stop_reason": "superseded",
+    "q12c_calls": 1
+   },
+   "detail": {
+    "q12a": {
+     "transitions": [
+      [
+       null,
+       "queued",
+       "api"
+      ],
+      [
+       "queued",
+       "running",
+       "W1"
+      ],
+      [
+       "running",
+       "cancel_requested",
+       "api"
+      ],
+      [
+       "cancel_requested",
+       "cancelled",
+       "W1"
+      ]
+     ]
+    },
+    "q12b": {
+     "transitions": [
+      [
+       null,
+       "queued",
+       "api"
+      ],
+      [
+       "queued",
+       "running",
+       "W1"
+      ],
+      [
+       "running",
+       "cancel_requested",
+       "api"
+      ],
+      [
+       "cancel_requested",
+       "cancelled",
+       "W2"
+      ]
+     ]
+    },
+    "q12c": {
+     "transitions": [
+      [
+       null,
+       "queued",
+       "api"
+      ],
+      [
+       "queued",
+       "running",
+       "W1"
+      ],
+      [
+       "running",
+       "cancel_requested",
+       "api"
+      ],
+      [
+       "cancel_requested",
+       "cancelled",
+       "W2"
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

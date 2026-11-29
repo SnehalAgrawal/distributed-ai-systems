@@ -1,0 +1,237 @@
+Run 2026-11-29T07:58:56+00:00 .. 2026-11-29T08:02:20+00:00
+Python 3.12.13, SQLite 3.51.0, macOS-26.7.3-arm64-arm-64bit (arm64)
+Load average (1 min) at start 2.03; median sleep overshoot 8.5 ms; inputs frozen 2026-11-29T07:36:56+00:00; code frozen True; development run False
+Process tracebacks: none
+NEGATIVE CONTROL: Q5a expects 16 calls and Q4b expects succeeded, on purpose
+
+PASS  Q1    every submit: status: [202]
+PASS  Q1    every submit answered within 0.3 s: true
+PASS  Q1    every Location is /jobs/<id>: true
+PASS  Q1    Retry-After: ["1"]
+PASS  Q1    each job: broker receives: [1]
+PASS  Q1    each job: deliveries: [1]
+PASS  Q1    each job: executions: [1]
+PASS  Q1    each job: model calls: [8]
+PASS  Q1    each job: final status: ["succeeded"]
+PASS  Q1    each job: transitions: ["queued > running > succeeded"]
+PASS  Q1    total model calls: 64
+PASS  Q1    never more than 2 jobs running at once: true
+PASS  Q1    polled job: statuses seen, in order: ["queued", "running", "succeeded"]
+PASS  Q1    source queue at the end [visible, in flight]: [0, 0]
+PASS  Q1    dead-letter queue at the end: 0
+PASS  Q2A   each job: broker receives: [1]
+PASS  Q2A   each job: deliveries: [1]
+PASS  Q2A   each job: executions: [1]
+PASS  Q2A   each job: model calls: [8]
+PASS  Q2A   each job: final status: ["succeeded"]
+PASS  Q2A   each job: transitions: ["queued > running > succeeded"]
+PASS  Q2A   total model calls: 72
+PASS  Q2B   each job: broker receives: [1]
+PASS  Q2B   each job: deliveries: [1]
+PASS  Q2B   each job: executions: [1]
+PASS  Q2B   each job: model calls: [8]
+PASS  Q2B   each job: final status: ["succeeded"]
+PASS  Q2B   each job: transitions: ["queued > running > succeeded"]
+PASS  Q2B   total model calls: 72
+PASS  Q2a   workers that executed at least one job: ["W1", "W2", "W3"]
+PASS  Q2a   stand-in never held more than 3 calls: true
+PASS  Q2a   a call waited for a stand-in slot: false
+PASS  Q2    Q2a's completion time under half of Q2b's: true
+PASS  Q3a   broker receives: 3
+PASS  Q3a   deliveries: 3
+PASS  Q3a   executions: 3
+PASS  Q3a   model calls: 81
+PASS  Q3a   dead-letter moves: 1
+PASS  Q3a   first execution's write (s after submit): 8.171
+PASS  Q3a   first write before the dead-letter move: true
+PASS  Q3a   reconciler found the job: "succeeded"
+PASS  Q3a   accepted result writes: 3
+PASS  Q3a   final status: "succeeded"
+PASS  Q3a   stored result from execution: 3
+PASS  Q3a   stored result's sample tag matches execution 3: true
+PASS  Q3a   client saw succeeded with at least 2 different results: true
+PASS  Q3a   acknowledgements accepted: 0
+PASS  Q3a   acknowledgements refused: ["message_not_found", "message_not_found", "receipt_not_current"]
+PASS  Q3b   broker receives: 3
+PASS  Q3b   deliveries: 3
+PASS  Q3b   executions: 3
+PASS  Q3b   dead-letter moves: 1
+PASS  Q3b   calls started after their execution was superseded: 0
+PASS  Q3b   each execution made fewer than 27 calls: true
+PASS  Q3b   all executions together made fewer than 27 calls: true
+PASS  Q3b   accepted result writes: 0
+PASS  Q3b   final status / failure kind: ["failed", "dead_lettered"]
+PASS  Q3b   stored result: null
+PASS  Q3c   broker receives: 1
+PASS  Q3c   deliveries: 1
+PASS  Q3c   executions: 1
+PASS  Q3c   model calls: 27
+PASS  Q3c   job succeeded (s after submit): 8.155
+PASS  Q3c   final status: "succeeded"
+PASS  Q3c   acknowledgements accepted: 1
+PASS  Q3c   dead-letter queue: [0, 0]
+PASS  Q4a   W1 calls after the kill: 0
+PASS  Q4a   W1 made fewer than 27 calls: true
+PASS  Q4a   polls between the kill and W2's claim: ["running"]
+PASS  Q4a   progress unchanged between the kill and W2's claim: true
+PASS  Q4a   W2's receive minus W1's lease expiry (s): 0.02
+PASS  Q4a   execution 2's calls: 27
+PASS  Q4a   total calls = W1's calls + 27: true
+PASS  Q4a   final status / result from execution: ["succeeded", 2]
+PASS  Q4a   succeeded after W2's claim (s): 8.137
+PASS  Q4a   [receives, deliveries, executions]: [2, 2, 2]
+PASS  Q4a   acknowledgements accepted: 1
+PASS  Q4a   dead-letter queue: 0
+PASS  Q4b   acknowledged on receipt: 1
+PASS  Q4b   queue after the kill [visible, in flight, total]: [0, 0, 0]
+PASS  Q4b   W2 deliveries: 0
+PASS  Q4b   [receives, executions]: [1, 1]
+PASS  Q4b   W1 made fewer than 27 calls: true
+PASS  Q4b   polls after the kill, until 15 s: ["running"]
+PASS  Q4b   progress changed after the kill: false
+FAIL  Q4b   status at 15 s: "running"   (expected succeeded)
+PASS  Q5a   W1 exited after storing (injected crash): 3
+PASS  Q5a   W2's receive minus W1's lease expiry (s): 0.016
+PASS  Q5a   [receives, deliveries]: [2, 2]
+PASS  Q5b   W1 exited after storing (injected crash): 3
+PASS  Q5b   W2's receive minus W1's lease expiry (s): 0.003
+PASS  Q5b   [receives, deliveries]: [2, 2]
+PASS  Q5a   W2's outcome: "already_done"
+PASS  Q5a   W2's model calls: 0
+PASS  Q5a   acknowledgements accepted (W2's): 1
+PASS  Q5a   executions: 1
+FAIL  Q5a   model calls: 8   (expected 16)
+PASS  Q5a   transitions: ["queued", "running", "succeeded"]
+PASS  Q5a   stored result from execution: 1
+PASS  Q5a   stored result's sample tag matches execution 1: true
+PASS  Q5a   different results seen while succeeded: 1
+PASS  Q5b   executions: 2
+PASS  Q5b   model calls: 16
+PASS  Q5b   transitions: ["queued", "running", "succeeded", "running", "succeeded"]
+PASS  Q5b   stored result from execution: 2
+PASS  Q5b   client saw succeeded, running, succeeded: true
+PASS  Q6a   W2 claimed before W1 resumed: true
+PASS  Q6a   W2's receive minus W1's lease expiry (s): 0.06
+PASS  Q6a   W1's heartbeat after resuming: ["receipt_not_current"]
+PASS  Q6a   W1's calls started after resuming: 0
+PASS  Q6a   final status / result from execution: ["succeeded", 2]
+PASS  Q6a   stored result's sample tag matches execution 2: true
+PASS  Q6a   [deliveries, executions]: [2, 2]
+PASS  Q6b   W2 claimed before W1 resumed: true
+PASS  Q6b   W2's receive minus W1's lease expiry (s): 0.051
+PASS  Q6b   W1's calls started after resuming: 0
+PASS  Q6b   final status / result from execution: ["succeeded", 2]
+PASS  Q6b   stored result's sample tag matches execution 2: true
+PASS  Q6b   [deliveries, executions]: [2, 2]
+PASS  Q6c   W2 claimed before W1 resumed: true
+PASS  Q6c   W2's receive minus W1's lease expiry (s): 0.026
+PASS  Q6c   W1's calls started after resuming: 0
+PASS  Q6c   final status / result from execution: ["succeeded", 2]
+PASS  Q6c   stored result's sample tag matches execution 2: true
+PASS  Q6c   [deliveries, executions]: [2, 2]
+PASS  Q6a   W1 stopped (superseded or lease_lost): true
+PASS  Q6a   W1's writes to the job record after resuming: 0
+PASS  Q6a   W1's deletes: 0
+PASS  Q6a   execution 2's calls: 27
+PASS  Q6a   execution 1 made fewer than 27 calls: true
+PASS  Q6b   W1's outcome: "write_refused"
+PASS  Q6b   result writes (actor, accepted): [["W1", false], ["W2", true]]
+PASS  Q6b   acknowledgements (W1 deletes nothing): {"accepted": 1, "refused": []}
+PASS  Q6b   [execution 1 calls, execution 2 calls]: [8, 8]
+PASS  Q6c   result writes (actor, accepted): [["W1", true], ["W2", true]]
+PASS  Q6c   acknowledgements: {"accepted": 1, "refused": ["receipt_not_current"]}
+PASS  Q6c   results seen while succeeded, in order (execution): [1, 2]
+PASS  Q6c   [execution 1 calls, execution 2 calls]: [8, 8]
+PASS  Q7    [receives, deliveries, executions]: [2, 2, 2]
+PASS  Q7    model calls: 9
+PASS  Q7    call statuses: {"200": 8, "429": 1}
+PASS  Q7    transitions: ["queued", "running", "queued", "running", "succeeded"]
+PASS  Q7    delivery outcomes: ["retry_delayed", "executed"]
+PASS  Q7    second receive after the failure (s): 1.011
+PASS  Q7    final status: "succeeded"
+PASS  Q7    view: attempts: 2
+PASS  Q7    view: last error names the 429: true
+PASS  Q7    dead-letter queue: 0
+PASS  Q8    [receives, deliveries, executions, calls] after a 5 s watch: [1, 1, 1, 1]
+PASS  Q8    call status: [400]
+PASS  Q8    final status / failure kind: ["failed", "permanent"]
+PASS  Q8    failed within 1 s of the submit: true
+PASS  Q8    delivery outcome: ["failed_permanent"]
+PASS  Q8    acknowledgements accepted: 1
+PASS  Q8    transitions: ["queued", "running", "failed"]
+PASS  Q8    dead-letter queue: 0
+PASS  Q9a   [receives, deliveries, executions]: [3, 3, 3]
+PASS  Q9a   model calls: 9
+PASS  Q9a   delivery outcomes: ["failed_unexpected", "failed_unexpected", "failed_unexpected"]
+PASS  Q9a   dead-letter moves: 1
+PASS  Q9a   dead-letter move (s after submit): 9.153
+PASS  Q9a   final status / failure kind: ["failed", "dead_lettered"]
+PASS  Q9a   last error kept (the validation error): true
+PASS  Q9a   dead-letter record: {"source_receive_count": 3, "deliveries": 3, "executions": 3, "status_at_reconcile": "queued"}
+PASS  Q9a   queues at the end [source, dead-letter]: [0, 0]
+PASS  Q9b   [receives, executions, calls] in 13.5 s: [5, 5, 15]
+PASS  Q9b   status at 13.5 s: "queued"
+PASS  Q9b   dead-letter moves: 0
+PASS  Q10   submits (A = 202, R = 429): "AAAAAAAAAAAARR"
+PASS  Q10   Retry-After on 429: ["1"]
+PASS  Q10   [job rows, messages sent]: [12, 12]
+PASS  Q10   at 5 s: [visible, in flight]: [12, 0]
+PASS  Q10   at 5 s: job statuses: ["queued"]
+PASS  Q10   at 5 s: model calls: 0
+PASS  Q10   at 5 s: oldest message at least 5 - tol s old: true
+PASS  Q10   status poll while no worker runs [HTTP, status, Retry-After]: [200, "queued", "1"]
+PASS  Q10   each job: broker receives: [1]
+PASS  Q10   each job: deliveries: [1]
+PASS  Q10   each job: executions: [1]
+PASS  Q10   each job: model calls: [4]
+PASS  Q10   each job: final status: ["succeeded"]
+PASS  Q10   each job: transitions: ["queued > running > succeeded"]
+PASS  Q10   total model calls: 48
+PASS  Q11   first submit (the API exits between insert and send): "connection_error"
+PASS  Q11   API exit code (injected): 3
+PASS  Q11   retry with the same key [status, duplicate]: [202, true]
+PASS  Q11   job rows with the key: 1
+PASS  Q11   orphan: statuses polled for 6 s: ["queued"]
+PASS  Q11   orphan: [broker events, calls, deliveries]: [0, 0, 0]
+PASS  Q11   new job without a key [submit, final, calls]: [202, "succeeded", 4]
+PASS  Q11   active jobs after the new job finished (the orphan): 1
+PASS  Q12a  DELETE answers [status, job status]: [202, "cancel_requested"]
+PASS  Q12a  final status: "cancelled"
+PASS  Q12a  transitions: ["queued", "running", "cancel_requested", "cancelled"]
+PASS  Q12a  cancelled written by: "W1"
+PASS  Q12a  executions: 1
+PASS  Q12a  model calls fewer than 27: true
+PASS  Q12a  deliveries: 1
+PASS  Q12a  delivery outcomes [worker, outcome]: [["W1", "cancelled"]]
+PASS  Q12a  [queue, dead-letter queue] messages left: [0, 0]
+PASS  Q12a  active jobs afterwards: 0
+PASS  Q12b  DELETE answers [status, job status]: [202, "cancel_requested"]
+PASS  Q12b  final status: "cancelled"
+PASS  Q12b  transitions: ["queued", "running", "cancel_requested", "cancelled"]
+PASS  Q12b  cancelled written by: "W2"
+PASS  Q12b  executions: 1
+PASS  Q12b  model calls fewer than 27: true
+PASS  Q12b  deliveries: 2
+PASS  Q12b  delivery outcomes [worker, outcome]: [["W1", null], ["W2", "cancelled"]]
+PASS  Q12b  [queue, dead-letter queue] messages left: [0, 0]
+PASS  Q12b  active jobs afterwards: 0
+PASS  Q12b  W2's model calls: 0
+PASS  Q12b  W2's receive minus W1's lease expiry (s): 0.045
+PASS  Q12c  DELETE answers [status, job status]: [202, "cancel_requested"]
+PASS  Q12c  final status: "cancelled"
+PASS  Q12c  transitions: ["queued", "running", "cancel_requested", "cancelled"]
+PASS  Q12c  cancelled written by: "W2"
+PASS  Q12c  executions: 1
+PASS  Q12c  model calls fewer than 27: true
+PASS  Q12c  deliveries: 2
+PASS  Q12c  delivery outcomes [worker, outcome]: [["W2", "cancelled"]]
+PASS  Q12c  [queue, dead-letter queue] messages left: [0, 0]
+PASS  Q12c  active jobs afterwards: 0
+PASS  Q12c  W2's model calls: 0
+PASS  Q12c  W2's receive minus W1's lease expiry (s): 0.026
+PASS  Q12c  W1 stopped (superseded or lease_lost): true
+PASS  Q12c  calls W1 started after resuming: 0
+PASS  Q12c  W1's job writes after resuming: 0
+PASS  Q12c  W1's step writes after resuming: 0
+
+227/229 checks passed

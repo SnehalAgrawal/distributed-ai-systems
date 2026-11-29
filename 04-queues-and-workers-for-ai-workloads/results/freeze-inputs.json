@@ -1,0 +1,12 @@
+{
+ "frozen_at_utc": "2026-11-29T07:36:56+00:00",
+ "note": "Third input freeze: PROTOCOL-ADDENDUM-2.md added, written after the delegated review and before any code was changed. The other inputs are unchanged since results/freeze-inputs-v2.json (06:48:12 UTC). Results from code freezes v1 and v2 are in results/v1/.",
+ "files": {
+  "PROTOCOL.md": "b79e6e3d791e8145ab6a4e3ff1ced7a79fb24c4f4f8c4969db3037dcac841828",
+  "data/config.json": "90c455ee6be9d4a944534411648ffa493363bf8d105da556f23fab3d2d523e3c",
+  "data/documents.json": "ae66b28677e270f8787956431d2d7a11ae9d001470cdb2c59efd55721e1282d9",
+  "results/source-snapshot.json": "32de6b37e0af1436fa55c741c9c125db3b7820f6cb029e48348c9fefcf771071",
+  "PROTOCOL-ADDENDUM-1.md": "6de87d68fc06b695a1dfea29e65990910da79a2afcb90760d10f9e01d3f32ca2",
+  "PROTOCOL-ADDENDUM-2.md": "6dc2e12510fdfe133eef1277ae0458fb3822e8b1a4a45ddd6fbf586f7027d66b"
+ }
+}

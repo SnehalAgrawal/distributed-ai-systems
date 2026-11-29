@@ -1,0 +1,62 @@
+{
+  "time_scale_article_s_per_demo_s": 10,
+  "host": "127.0.0.1",
+  "ports": {"standin": 8660, "broker": 8661, "jobs_api": 8662},
+  "model": {
+    "concurrency_cap": 4,
+    "chunk_pages": 10,
+    "context_limit_pages": 400,
+    "durations_s": {
+      "extract_base": 0.10,
+      "extract_per_page": 0.01,
+      "summarize_per_chunk": 0.30,
+      "classify": 0.15,
+      "entities_per_chunk": 0.20,
+      "validate": 0.40,
+      "rejected_call": 0.02
+    },
+    "allowed_labels": ["billing_question", "plan_change", "billing_dispute", "contract_review"]
+  },
+  "pipeline": {"max_attempts": 2, "retry_backoff_s": 0.05, "call_timeout_s": 30},
+  "broker": {
+    "queue": "analyze",
+    "dead_letter_queue": "analyze-dlq",
+    "visibility_timeout_s": 3.0,
+    "max_receives": 3
+  },
+  "worker": {
+    "threads": 1,
+    "poll_s": 0.05,
+    "heartbeat_every_s": 1.0,
+    "heartbeat_extend_to_s": 3.0,
+    "transient_default_delay_s": 1.0
+  },
+  "jobs": {
+    "retry_after_s": 1,
+    "queue_cap": 12,
+    "result_retention_s": 600,
+    "max_runtime_s": 120
+  },
+  "scenarios": {
+    "q1_jobs": 8,
+    "q2_jobs": 9,
+    "q4_kill_at_s": 2.4,
+    "q4_watch_until_s": 15.0,
+    "q6a_stop_at_s": 2.4,
+    "q6a_resume_at_s": 6.0,
+    "q6b_stop_at_s": 1.95,
+    "q6b_resume_at_s": 5.0,
+    "q8_watch_s": 5.0,
+    "q9b_window_s": 13.5,
+    "q10_workers_absent_s": 5.0,
+    "q10_submissions": 14,
+    "q11_watch_s": 6.0,
+    "poll_give_up_s": 25.0
+  },
+  "tolerances": {
+    "time_s": 0.4,
+    "accept_s": 0.3,
+    "clock_s": 0.05,
+    "sleep_overshoot_s": 0.010
+  }
+}

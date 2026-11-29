@@ -1,0 +1,10 @@
+{
+ "frozen_at_utc": "2026-11-29T06:03:35+00:00",
+ "note": "Inputs frozen after the user approved PROTOCOL.md (2026-11-29), before any code for this demo existed. run.py checks these hashes on every run.",
+ "files": {
+  "PROTOCOL.md": "b79e6e3d791e8145ab6a4e3ff1ced7a79fb24c4f4f8c4969db3037dcac841828",
+  "data/config.json": "90c455ee6be9d4a944534411648ffa493363bf8d105da556f23fab3d2d523e3c",
+  "data/documents.json": "ae66b28677e270f8787956431d2d7a11ae9d001470cdb2c59efd55721e1282d9",
+  "results/source-snapshot.json": "32de6b37e0af1436fa55c741c9c125db3b7820f6cb029e48348c9fefcf771071"
+ }
+}

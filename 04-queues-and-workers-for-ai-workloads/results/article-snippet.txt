@@ -1,0 +1,6 @@
+Python 3.12.13, SQLite 3.51.0
+
+1. first delivery: executed; calls 3; acks ['A']; job ('succeeded', 1, 'result-A')
+2. redelivery after success: already_done; calls 0; acks ['B']; job ('succeeded', 1, 'result-A')
+3. claimed by another during call 2 of 3: superseded; calls 2; acks []; job ('running', 2, None)
+4. claimed by another during the last call: write_refused; calls 3; acks []; job ('running', 2, None)

@@ -1,0 +1,22 @@
+{
+ "frozen_at_utc": "2026-11-29T07:49:49+00:00",
+ "note": "Code freeze v3 (PROTOCOL-ADDENDUM-2.md): the cancellation and submission fixes D1-D5, twelve new unit tests, Q12, two added timings, and the article's snippet with its harness. Taken before the first v3 reported run. Freezes v1 and v2 are in results/v1/.",
+ "files": {
+  "common.py": "b20fce3704697a34f0e6efe66550d856c088ebfcdc7dabc9eaa99701978fc653",
+  "pipeline.py": "806b76b0bf89bcb231e44d3e8e9d4eccaf10b2ae43721b7aa5c9f19a9a7c683a",
+  "standin.py": "c62b1fcd6e63b270df8f20128fe1ac847c4afff041fb75907f3201f65a1e29e7",
+  "broker.py": "78ec4b99dd2969983f5c2db9a65c0de2277c22b70b39b0427513ae1bf269a2ed",
+  "store.py": "2dbff33fc4c348f221f8c757e7146eda5d74cf9fb33d7bbf346765715df66d45",
+  "jobs_api.py": "6c3526639e92f558f49d0a73394b436bd7f13ac3beea067241d9a4e7b22c62ec",
+  "worker.py": "1d726b3d06a7bdde03e20b61247492cf7b0470e4fac031205f927aeeb1a31ceb",
+  "reconciler.py": "9837fa00cbf73bebf68adae1183fcdc2e379934d30eb2582aadd9cce2e00784a",
+  "scenarios.py": "8e328f1ef8619d203ffdf01e3cd967f1c80127267b5cf75ed4ec7377cccacb39",
+  "run.py": "0c157d1783a1d40b4024722783ed731d46077b7c2283772e2763b80c5b877dbf",
+  "report.py": "e56444b0e8d9bd9e8f54001ce8794c388df10e85d55499348ccf1a84682d5270",
+  "compare.py": "f6a23150fb509d4e07a98f23b45b92547264acf41f29e44c99f2437b64cefabc",
+  "freeze.py": "5b81dc29a747ca4220b7cd00a48994a14d06c41514cf5ef3fd604918b5ff473a",
+  "test_demo.py": "1abc06e199d583f00d09bd3d87cd0f8d80cb4faea049dc449697807a5d87244e",
+  "article_snippet.py": "6cce54602e5b10bca4e2c85f0762931b4a3899281c4216a4d673a96bab3b35ab",
+  "run_article_snippet.py": "e10d839dbb549b5b9b8c65e47d7941e719cd84efcebbd75b32246cf08ef0d265"
+ }
+}

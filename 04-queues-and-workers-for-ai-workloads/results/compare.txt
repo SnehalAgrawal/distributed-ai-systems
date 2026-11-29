@@ -1,0 +1,70 @@
+Runs: 2026-11-29T07:58:56+00:00, 2026-11-29T08:02:21+00:00, 2026-11-29T08:05:46+00:00
+
+Q1: stable section identical across 3 runs
+Q2: stable section identical across 3 runs
+Q3: stable section identical across 3 runs
+Q4: stable section identical across 3 runs
+Q5: stable section identical across 3 runs
+Q6: stable section identical across 3 runs
+Q7: stable section identical across 3 runs
+Q8: stable section identical across 3 runs
+Q9: stable section identical across 3 runs
+Q10: stable section identical across 3 runs
+Q11: stable section identical across 3 runs
+Q12: stable section identical across 3 runs
+
+Timings (min .. max across runs):
+  Q1 last_succeeded_s: 8.511 .. 8.593  [8.569, 8.593, 8.511]
+  Q1 max_visible_depth: 8 .. 8  [8, 8, 8]
+  Q1 slowest_accept_s: 0.016 .. 0.017  [0.016, 0.017, 0.016]
+  Q2 q2a_all_done_s: 6.37 .. 6.481  [6.481, 6.457, 6.37]
+  Q2 q2a_jobs_per_worker: identical  [{"W1": 3, "W2": 3, "W3": 3}, {"W1": 3, "W2": 3, "W3": 3}, {"W1": 3, "W2": 3, "W3": 3}]
+  Q2 q2b_all_done_s: 18.987 .. 19.276  [19.276, 19.238, 18.987]
+  Q2 q2b_jobs_per_worker: identical  [{"W1": 9}, {"W1": 9}, {"W1": 9}]
+  Q3 q3a_first_write_s: 8.062 .. 8.171  [8.171, 8.143, 8.062]
+  Q3 q3a_dead_letter_move_s: 9.108 .. 9.18  [9.18, 9.108, 9.11]
+  Q3 q3a_receives_s: differs  [[0.055, 3.087, 6.134], [0.042, 3.069, 6.076], [0.048, 3.064, 6.075]]
+  Q3 q3b_calls_per_execution: identical  [[7, 7, 7], [7, 7, 7], [7, 7, 7]]
+  Q3 q3b_dead_letter_move_s: 9.11 .. 9.158  [9.158, 9.11, 9.118]
+  Q3 q3b_receives_s: differs  [[0.043, 3.075, 6.103], [0.038, 3.051, 6.08], [0.052, 3.054, 6.103]]
+  Q3 q3c_job_s: 8.053 .. 8.155  [8.155, 8.149, 8.053]
+  Q3 q3c_extensions: 7 .. 8  [8, 8, 7]
+  Q3 q3c_receives_s: differs  [[0.043], [0.04], [0.044]]
+  Q4 q4a_w1_calls: 5 .. 5  [5, 5, 5]
+  Q4 q4a_w1_lease_expiry_s: 5.064 .. 5.068  [5.067, 5.064, 5.068]
+  Q4 q4a_w2_receive_minus_expiry_s: 0.02 .. 0.04  [0.02, 0.04, 0.036]
+  Q4 q4a_done_minus_w2_claim_s: 8.001 .. 8.159  [8.137, 8.159, 8.001]
+  Q4 q4b_w1_calls: 5 .. 5  [5, 5, 5]
+  Q5 q5a_w2_receive_minus_w1_expiry_s: 0.006 .. 0.016  [0.016, 0.006, 0.008]
+  Q5 q5a_w1_expiry_minus_w1_write_s: 2.892 .. 2.911  [2.892, 2.897, 2.911]
+  Q5 q5b_w2_receive_minus_w1_expiry_s: 0.003 .. 0.041  [0.003, 0.038, 0.041]
+  Q5 q5b_w1_expiry_minus_w1_write_s: 2.886 .. 2.907  [2.886, 2.902, 2.907]
+  Q6 q6a_w1_stop_reason: identical  ["superseded", "superseded", "superseded"]
+  Q6 q6a_paused_at_s: 2.402 .. 2.408  [2.402, 2.408, 2.405]
+  Q6 q6a_w2_receive_minus_w1_expiry_s: 0.034 .. 0.06  [0.06, 0.036, 0.034]
+  Q6 q6a_execution_1_calls: 5 .. 5  [5, 5, 5]
+  Q6 q6b_paused_at_s: 1.952 .. 1.966  [1.966, 1.953, 1.952]
+  Q6 q6b_w2_receive_minus_w1_expiry_s: 0.022 .. 0.051  [0.051, 0.024, 0.022]
+  Q6 q6b_execution_1_calls: 8 .. 8  [8, 8, 8]
+  Q6 q6c_second_write_minus_first_s: 1.082 .. 1.117  [1.114, 1.117, 1.082]
+  Q6 q6c_paused_at_s: 1.937 .. 1.972  [1.972, 1.967, 1.937]
+  Q6 q6c_w2_receive_minus_w1_expiry_s: 0.026 .. 0.056  [0.026, 0.056, 0.036]
+  Q6 q6c_execution_1_calls: 8 .. 8  [8, 8, 8]
+  Q7 q7_second_receive_minus_failure_s: 1.011 .. 1.036  [1.011, 1.033, 1.036]
+  Q7 q7_job_s: 3.214 .. 3.23  [3.227, 3.23, 3.214]
+  Q8 q8_failed_after_s: 0.071 .. 0.075  [0.071, 0.074, 0.075]
+  Q9 q9a_receives_s: differs  [[0.042, 3.096, 6.116], [0.049, 3.076, 6.113], [0.054, 3.061, 6.084]]
+  Q9 q9a_dead_letter_move_s: 9.095 .. 9.153  [9.153, 9.121, 9.095]
+  Q9 q9b_receives_s: differs  [[0.044, 3.057, 6.106, 9.163, 12.185], [0.044, 3.074, 6.074, 9.107, 12.159], [0.052, 3.061, 6.115, 9.17, 12.183]]
+  Q10 q10_oldest_age_at_5s: 4.994 .. 4.998  [4.998, 4.994, 4.995]
+  Q10 q10_longest_queue_wait_s: 9.203 .. 9.294  [9.294, 9.23, 9.203]
+  Q10 q10_drain_s: 5.025 .. 5.127  [5.127, 5.047, 5.025]
+  Q12 q12a_calls: 1 .. 1  [1, 1, 1]
+  Q12 q12b_w2_receive_minus_w1_expiry_s: 0.045 .. 0.051  [0.045, 0.046, 0.051]
+  Q12 q12b_calls: 1 .. 1  [1, 1, 1]
+  Q12 q12c_w2_receive_minus_w1_expiry_s: 0.02 .. 0.035  [0.026, 0.035, 0.02]
+  Q12 q12c_w1_stop_reason: identical  ["superseded", "superseded", "superseded"]
+  Q12 q12c_calls: 1 .. 1  [1, 1, 1]
+
+RESULT: stable sections identical
+

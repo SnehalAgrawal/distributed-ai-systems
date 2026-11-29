@@ -1,0 +1,50 @@
+{
+  "note": "Fictional documents for the support product's Analyze document button. small, medium and large are copied unchanged from 03-synchronous-vs-asynchronous-ai-workflows/data/documents.json. Every output the stand-in returns is derived from these fields; nothing here is real customer data.",
+  "documents": {
+    "small": {
+      "title": "Invoice INV-20431 and covering email",
+      "pages": 4,
+      "validate": false,
+      "label": "billing_question",
+      "entities": {"invoice_ids": ["INV-20431"], "amounts": ["$1,240.00"], "dates": ["2026-10-01"]}
+    },
+    "medium": {
+      "title": "Plan change request with three invoices",
+      "pages": 30,
+      "validate": false,
+      "label": "plan_change",
+      "entities": {"invoice_ids": ["INV-19870", "INV-20112", "INV-20431"], "amounts": ["$980.00", "$1,240.00", "$1,240.00"], "dates": ["2026-08-01", "2026-09-01", "2026-10-01"]}
+    },
+    "large": {
+      "title": "Master services agreement, amendments and twelve months of invoices",
+      "pages": 120,
+      "validate": true,
+      "label": "billing_dispute",
+      "entities": {"invoice_ids": ["INV-18802", "INV-20431"], "amounts": ["$14,880.00", "$1,240.00"], "dates": ["2025-11-01", "2026-10-01"], "contract_ids": ["MSA-2025-114"]}
+    },
+    "rate-limited": {
+      "title": "Plan change request with three invoices (sent during a provider rate limit)",
+      "pages": 30,
+      "validate": false,
+      "label": "plan_change",
+      "entities": {"invoice_ids": ["INV-19870", "INV-20112", "INV-20431"], "amounts": ["$980.00", "$1,240.00", "$1,240.00"], "dates": ["2026-08-01", "2026-09-01", "2026-10-01"]},
+      "fault": {"kind": "rate_limited", "step": "extract", "first_n_calls": 1, "status": 429, "retry_after_s": 1}
+    },
+    "oversized": {
+      "title": "Customer export: five years of tickets and attachments as one PDF",
+      "pages": 600,
+      "validate": false,
+      "label": "contract_review",
+      "entities": {},
+      "fault": {"kind": "context_length_exceeded", "step": "extract", "status": 400}
+    },
+    "poison": {
+      "title": "Invoice INV-20977 with a corrupted attachment",
+      "pages": 4,
+      "validate": false,
+      "label": "billing_question",
+      "entities": {"invoice_ids": ["INV-20977"], "amounts": ["$310.00"], "dates": ["2026-10-14"]},
+      "fault": {"kind": "malformed_output", "step": "classify", "status": 200, "output": {"label": "<<unparseable>>"}}
+    }
+  }
+}
