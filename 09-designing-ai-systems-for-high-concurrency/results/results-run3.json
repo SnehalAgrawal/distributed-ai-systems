@@ -1,0 +1,268 @@
+{
+ "environment": {
+  "code_frozen": true,
+  "dev": false,
+  "isolation": [
+   {
+    "ac_power": true,
+    "battery": "-InternalBattery-0 (id=34734179)\t93%; charging; 0:24 remaining present: true",
+    "foreign_processes": [],
+    "load_1m": 1.78,
+    "ports_in_use": [],
+    "problems": [],
+    "sleep_overshoot_median_ms": 4.13,
+    "thermal": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded",
+    "utc": "2026-11-29T10:39:56Z",
+    "when": "before"
+   },
+   {
+    "ac_power": true,
+    "battery": "-InternalBattery-0 (id=34734179)\t95%; charging; 0:20 remaining present: true",
+    "foreign_processes": [],
+    "load_1m": 1.94,
+    "ports_in_use": [],
+    "problems": [],
+    "sleep_overshoot_median_ms": 5.02,
+    "thermal": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded",
+    "utc": "2026-11-29T10:43:40Z",
+    "when": "after"
+   }
+  ],
+  "machine": "arm64",
+  "macos": "26.7.3",
+  "python": "3.12.13",
+  "reportable": true
+ },
+ "results": {
+  "h1": {
+   "A": {
+    "interval_ms": 25,
+    "lambda_per_s": 20.0,
+    "little_L": 20.009,
+    "max_in_flight": 21,
+    "mean_duration_s": 1.0,
+    "measured_L": 20.013,
+    "rel_err": 0.0,
+    "send_lag_p99_ms": 1.21
+   },
+   "B": {
+    "interval_ms": 50,
+    "lambda_per_s": 20.0,
+    "little_L": 40.008,
+    "max_in_flight": 41,
+    "mean_duration_s": 2.0,
+    "measured_L": 40.008,
+    "rel_err": 0.0,
+    "send_lag_p99_ms": 1.21
+   }
+  },
+  "h2": {
+   "accept_all": {
+    "admitted": 100,
+    "admitted_within_patience_share": 0.8,
+    "completed_after_user_left": 160,
+    "good_latency_p95_s": 4.506,
+    "goodput": 80,
+    "goodput_share": 0.333,
+    "refusal_p50_s": null,
+    "refusal_p95_s": null,
+    "refused": 0,
+    "requests": 240,
+    "send_lag_p99_ms": 1.21,
+    "standin_generations_completed": 240,
+    "users_gave_up": 160
+   },
+   "bounded": {
+    "admitted": 140,
+    "admitted_within_patience_share": 1.0,
+    "completed_after_user_left": 0,
+    "good_latency_p95_s": 2.976,
+    "goodput": 140,
+    "goodput_share": 0.583,
+    "refusal_p50_s": 2.002,
+    "refusal_p95_s": 2.002,
+    "refused": 100,
+    "requests": 240,
+    "send_lag_p99_ms": 1.16,
+    "standin_generations_completed": 140,
+    "users_gave_up": 0
+   }
+  },
+  "h3": {
+   "cancel": {
+    "generated_max": 11,
+    "generated_median": 11.0,
+    "generated_total": 660,
+    "received_median": 10.0,
+    "requests": 60,
+    "send_lag_p99_ms": 1.28
+   },
+   "no_cancel": {
+    "generated_max": 80,
+    "generated_median": 80.0,
+    "generated_total": 4800,
+    "received_median": 10.0,
+    "requests": 60,
+    "send_lag_p99_ms": 3.64
+   }
+  },
+  "h4": {
+   "none": {
+    "acme_users": {
+     "refused": 0,
+     "refused_share": 0.0,
+     "requests": 150,
+     "ttft_p50_s": 7.665,
+     "ttft_p95_s": 9.377
+    },
+    "globex_users": {
+     "refused": 0,
+     "refused_share": 0.0,
+     "requests": 30,
+     "ttft_p50_s": 7.52,
+     "ttft_p95_s": 9.527
+    },
+    "send_lag_p99_ms": 1.28,
+    "svc_sync": {
+     "admitted": 307,
+     "attempts": 307,
+     "max_streams": 100
+    }
+   },
+   "per_tenant": {
+    "acme_users": {
+     "refused": 1,
+     "refused_share": 0.007,
+     "requests": 150,
+     "ttft_p50_s": 4.564,
+     "ttft_p95_s": 4.979
+    },
+    "globex_users": {
+     "refused": 0,
+     "refused_share": 0.0,
+     "requests": 30,
+     "ttft_p50_s": 0.028,
+     "ttft_p95_s": 0.029
+    },
+    "send_lag_p99_ms": 2.97,
+    "svc_sync": {
+     "admitted": 50,
+     "attempts": 320,
+     "max_streams": 10
+    }
+   },
+   "per_user": {
+    "acme_users": {
+     "refused": 0,
+     "refused_share": 0.0,
+     "requests": 150,
+     "ttft_p50_s": 0.028,
+     "ttft_p95_s": 0.029
+    },
+    "globex_users": {
+     "refused": 0,
+     "refused_share": 0.0,
+     "requests": 30,
+     "ttft_p50_s": 0.028,
+     "ttft_p95_s": 0.029
+    },
+    "send_lag_p99_ms": 3.81,
+    "svc_sync": {
+     "admitted": 30,
+     "attempts": 1500,
+     "max_streams": 2
+    }
+   }
+  },
+  "h5": {
+   "blind": {
+    "background": {
+     "gave_up": 0,
+     "refused": 12,
+     "refused_share": 0.133,
+     "requests": 90,
+     "ttft_p95_s": 1.968
+    },
+    "live": {
+     "gave_up": 0,
+     "refused": 28,
+     "refused_share": 0.233,
+     "requests": 120,
+     "ttft_p95_s": 2.009
+    },
+    "send_lag_p99_ms": 1.26
+   },
+   "priority": {
+    "background": {
+     "gave_up": 0,
+     "refused": 87,
+     "refused_share": 0.967,
+     "requests": 90,
+     "ttft_p95_s": 0.029
+    },
+    "live": {
+     "gave_up": 0,
+     "refused": 0,
+     "refused_share": 0.0,
+     "requests": 120,
+     "ttft_p95_s": 0.029
+    },
+    "send_lag_p99_ms": 1.61
+   }
+  },
+  "h6": {
+   "held": {
+    "completed": 75,
+    "latency_p50_s": 5.978,
+    "latency_p95_s": 6.011,
+    "pool_timeouts": 125,
+    "requests": 200,
+    "send_lag_p99_ms": 1.2,
+    "timeout_share": 0.625
+   },
+   "released": {
+    "completed": 200,
+    "latency_p50_s": 1.026,
+    "latency_p95_s": 1.027,
+    "pool_timeouts": 0,
+    "requests": 200,
+    "send_lag_p99_ms": 1.31,
+    "timeout_share": 0.0
+   }
+  },
+  "sim": {
+   "h7": {
+    "four_of_five": {
+     "slow": 2190,
+     "slow_share": 0.0219
+    },
+    "hedge": {
+     "extra_calls": 24602,
+     "extra_calls_share": 0.0492,
+     "slow": 1255,
+     "slow_share": 0.01255
+    },
+    "wait_all": {
+     "slow": 22306,
+     "slow_share": 0.22306
+    }
+   },
+   "h8": {
+    "ramped": {
+     "backlog_left": 0,
+     "drain_s": 50.9,
+     "peak_attempts_per_s": 60,
+     "r429_after_recovery": 132,
+     "r429_normal": 72
+    },
+    "release_all": {
+     "backlog_left": 0,
+     "drain_s": 25.0,
+     "peak_attempts_per_s": 1220,
+     "r429_after_recovery": 25595,
+     "r429_normal": 10500
+    }
+   }
+  }
+ }
+}

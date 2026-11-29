@@ -1,0 +1,8 @@
+{
+ "frozen_at_utc": "2026-11-29T10:00:18Z",
+ "sha256": {
+  "PROTOCOL.md": "ad6cf3632aa79db1aaf3b68d18fd7c7163e9b4d6468fa419947264d067ea7e3e",
+  "data/config.json": "8fd9787143262e6fbe2e9f8a075f8c7aa061b0daf634a2eb6688825c4f6ca8a2",
+  "data/predictions.json": "92f88319c671c47a1d1860857df88a3479bf14ee0ed9f7df2501cef15bb214cb"
+ }
+}

@@ -1,0 +1,7 @@
+r1: admitted after 0.0 s
+r2: admitted after 0.0 s
+r3: admitted after 0.0 s
+r4: admitted after 1.5 s
+r5: admitted after 1.5 s
+r6: admitted after 1.5 s
+r7: shed after 2.0 s (busy, try again)

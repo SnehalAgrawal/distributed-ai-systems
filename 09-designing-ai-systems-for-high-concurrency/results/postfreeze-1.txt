@@ -1,0 +1,35 @@
+Post-freeze diagnostics (PROTOCOL-ADDENDUM-1.md). Not predictions; the frozen code and reported runs are unchanged.
+
+D0  the copy reproduces sim.h8 with default switches
+    release_all  identical: drain 25.0 s, 429s 25595 (new traffic 10500), peak 1220/s
+    ramped       identical: drain 50.9 s, 429s 132 (new traffic 72), peak 60/s
+
+D1  where the drain gap comes from
+    release_all (as run)       drain 25.0 s, 429s 25595 (new traffic 10500), peak 1220/s
+    ramped (as run)            drain 50.9 s, 429s 132 (new traffic 72), peak 60/s
+    (a) spare capacity only    drain 41.0 s, 429s 0 (new traffic 0), peak 50/s
+    (b) ramped, no halving     drain 42.8 s, 429s 9133 (new traffic 2808), peak 622/s
+
+D2  what each design costs new arrivals (normal requests arriving 120-150 s)
+    release_all                600 requests: mean wait 17.03 s, max 39.0 s, 580 delayed; 647 distinct new requests refused, 10500 429s on new traffic
+    ramped                     600 requests: mean wait 0.11 s, max 2.1 s, 47 delayed; 71 distinct new requests refused, 72 429s on new traffic
+    (a) spare capacity only    600 requests: mean wait 0.0 s, max 0.0 s, 0 delayed; 0 distinct new requests refused, 0 429s on new traffic
+
+D3  alignment of the release with the provider's 1 s windows, and tie order within a tick
+    windows shifted 0.0 s  release_all  drain 25.0 s, 429s 25595 (new traffic 10500), peak 1220/s, new requests refused at least once 647
+    windows shifted 0.0 s  ramped       drain 50.9 s, 429s 132 (new traffic 72), peak 60/s, new requests refused at least once 71
+    windows shifted 0.3 s  release_all  drain 28.0 s, 429s 25349 (new traffic 8271), peak 1214/s, new requests refused at least once 483
+    windows shifted 0.3 s  ramped       drain 46.3 s, 429s 125 (new traffic 59), peak 62/s, new requests refused at least once 58
+    windows shifted 0.5 s  release_all  drain 31.0 s, 429s 25185 (new traffic 6460), peak 1210/s, new requests refused at least once 362
+    windows shifted 0.5 s  ramped       drain 45.5 s, 429s 122 (new traffic 63), peak 60/s, new requests refused at least once 61
+    windows shifted 0.7 s  release_all  drain 34.0 s, 429s 25021 (new traffic 4277), peak 1206/s, new requests refused at least once 230
+    windows shifted 0.7 s  ramped       drain 51.5 s, 429s 96 (new traffic 53), peak 58/s, new requests refused at least once 53
+    ties normal_first        release_all  drain 26.0 s, 429s 25595 (new traffic 9843), peak 1220/s, new requests refused at least once 595
+    ties normal_first        ramped       drain 53.4 s, 429s 94 (new traffic 25), peak 59/s, new requests refused at least once 25
+    ties shuffle             release_all  drain 26.0 s, 429s 25595 (new traffic 10148), peak 1220/s, new requests refused at least once 627
+    ties shuffle             ramped       drain 52.6 s, 429s 94 (new traffic 43), peak 59/s, new requests refused at least once 41
+
+D4  from the three reported runs' recorded files (no new run)
+    run1 20261129T103227Z: H5 priority live TTFT p95 0.030 s, max 0.156 s (n 120); H2 accept_all: 160 users gave up, 20 of their replies had started before they left, 160 finished after; H4 acme TTFT p50/p95 none 7.669/9.382 s, per_tenant 4.557/4.97 s
+    run2 20261129T103612Z: H5 priority live TTFT p95 0.030 s, max 0.155 s (n 120); H2 accept_all: 160 users gave up, 20 of their replies had started before they left, 160 finished after; H4 acme TTFT p50/p95 none 7.665/9.376 s, per_tenant 4.558/4.976 s
+    run3 20261129T103957Z: H5 priority live TTFT p95 0.029 s, max 0.155 s (n 120); H2 accept_all: 160 users gave up, 20 of their replies had started before they left, 160 finished after; H4 acme TTFT p50/p95 none 7.665/9.377 s, per_tenant 4.564/4.979 s

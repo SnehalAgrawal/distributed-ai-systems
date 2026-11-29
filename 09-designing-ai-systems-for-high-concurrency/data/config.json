@@ -1,0 +1,22 @@
+{
+ "_note": "Parameters for PROTOCOL.md. Every timing is a stand-in fixture, not a claim about any provider or engine.",
+ "ports": {"standin": 8520, "app": 8521},
+ "gates": {"ac_power": true, "max_load_1m": 3.0, "max_sleep_overshoot_ms": 10.0, "sleep_samples": 20, "sleep_s": 0.05, "max_send_lag_p99_ms": 20.0},
+ "h1": {"rate_per_s": 20, "requests": 240, "tokens": 40, "intervals_ms": {"A": 25, "B": 50}, "window_s": [4, 12], "sample_every_ms": 20},
+ "h2": {"cap": 10, "tokens": 40, "interval_ms": 25, "rate_per_s": 20, "requests": 240, "patience_s": 5.0,
+        "bounded": {"max_in_flight": 10, "max_wait_s": 2.0, "retry_after_s": 5},
+        "closed_loop_users": 20},
+ "h3": {"tokens": 80, "interval_ms": 25, "rate_per_s": 5, "requests": 60, "disconnect_after_tokens": 10},
+ "h4": {"cap": 20, "tokens": 40, "interval_ms": 25, "duration_s": 15,
+        "svc_sync": {"tenant": "acme", "user": "svc_sync", "workers": 100},
+        "acme_users": {"count": 50, "every_s": 5, "offset_step_s": 0.1, "offset_s": 0.0},
+        "globex_users": {"count": 10, "every_s": 5, "offset_step_s": 0.5, "offset_s": 0.05},
+        "per_user": {"max_streams": 2, "bucket_tokens": 6000, "refill_per_min": 6000, "charge_input": 200, "charge_output": 40, "retry_after_s": 1},
+        "per_tenant": {"max_in_flight": 10, "max_wait_s": 5.0, "retry_after_s": 1}},
+ "h5": {"cap": 10, "tokens": 40, "interval_ms": 25, "duration_s": 15, "live_per_s": 8, "background_per_s": 6, "patience_s": 5.0,
+        "max_in_flight": 10, "max_wait_s": 2.0, "background_admit_below": 7, "background_retry_after_s": 30},
+ "h6": {"tokens": 40, "interval_ms": 25, "rate_per_s": 20, "requests": 200, "pool": 5, "read_ms": 10, "write_ms": 10, "pool_timeout_s": 5.0},
+ "h7": {"requests": 100000, "branches": 5, "seed": 53, "normal_ms": [300, 500], "slow_ms": [2000, 4000], "p_slow": 0.05, "slow_threshold_ms": 1000, "hedge_after_ms": 500},
+ "h8": {"tick_s": 0.1, "normal_per_s": 20, "outage_s": [60, 120], "end_s": 300, "provider_max_per_s": 50, "provider_floor_per_s": 20, "provider_growth": 1.5, "retry_after_s": 1,
+        "ramped": {"start_per_s": 10, "step_per_s": 10, "jitter_s": 1.0, "seed": 53}}
+}

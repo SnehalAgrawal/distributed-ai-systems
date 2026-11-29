@@ -1,0 +1,22 @@
+run 20261129T103227Z; REPORTABLE
+before: AC True, load 1.65, sleep overshoot 3.96 ms, foreign processes 0; after: load 2.18, sleep overshoot 4.34 ms; thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power
+
+VALIDITY  generator send lag p99 <= 20 ms in every design: yes
+
+PASS  P1 Little's law: A: L 20.01 vs lambda*W 20.006 (W 1.0 s); B: L 40.01 vs 40.009 (W 2.0 s)
+PASS  P1 concurrency follows latency: L_B / L_A = 2.000
+PASS  P2 accept_all: goodput 80/240 (0.333), users gave up 160, replies completed after the user left 160
+PASS  P2 bounded: goodput 140/240 (0.583), admitted 140 (1.0 within patience), refused 100 after p50 2.002 s / p95 2.003 s, completed after the user left 0
+PASS  P3 no_cancel: tokens generated per request: median 80.0, user received 10.0
+PASS  P3 cancel: tokens generated per request: median 11.0, max 11, user received 10.0
+PASS  P4 none: TTFT p95 acme users 9.382 s, globex users 9.532 s; svc_sync max streams 100
+PASS  P4 per_user: TTFT p95 acme users 0.029 s, globex users 0.032 s; normal users refused 0; svc_sync admitted 30 of 1500 attempts, max streams 2
+PASS  P4 per_tenant: globex users TTFT p95 0.029 s, refused 0; acme users TTFT p95 4.97 s, refused 1/150
+PASS  P5 blind: live refused 27/120, background refused 13/90
+PASS  P5 priority: live refused 0/120, live TTFT p95 0.03 s; background refused 87/90
+PASS  P6 held: completed 75/200, pool timeouts 125, latency p95 6.011 s
+PASS  P6 released: completed 200/200, pool timeouts 0, latency p95 1.027 s
+PASS  P7 wait_all: slow share 0.22306 (predicted 0.2262 ± 0.005)
+PASS  P7 four_of_five: slow share 0.0219 (predicted 0.0226 ± 0.003)
+PASS  P7 hedge: slow share 0.01255 (predicted 0.0124 ± 0.003), extra calls 0.0492
+FAIL  P8 herd: release_all: peak 1220/s, 429s 25595 (normal traffic 10500), drained in 25.0 s; ramped: peak 60/s, 429s 132 (normal 72), drained in 50.9 s

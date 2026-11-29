@@ -1,0 +1,18 @@
+run 20261129T104342Z; NEGATIVE CONTROL
+before: AC True, load 1.94, sleep overshoot 5.01 ms, foreign processes 0; after: load 1.84, sleep overshoot 4.79 ms; thermal after: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power
+
+VALIDITY  generator send lag p99 <= 20 ms in every design: yes
+
+FAIL  P2 accept_all: goodput 240/240 (1.0), users gave up 0, replies completed after the user left 0
+FAIL  P2 bounded: goodput 140/240 (0.583), admitted 140 (1.0 within patience), refused 100 after p50 2.002 s / p95 2.002 s, completed after the user left 0
+PASS  P3 no_cancel: tokens generated per request: median 80.0, user received 10.0
+FAIL  P3 cancel: tokens generated per request: median 80.0, max 80, user received 10.0
+PASS  P4 none: TTFT p95 acme users 9.38 s, globex users 9.53 s; svc_sync max streams 100
+FAIL  P4 per_user: TTFT p95 acme users 9.378 s, globex users 9.528 s; normal users refused 0; svc_sync admitted 307 of 307 attempts, max streams 100
+PASS  P4 per_tenant: globex users TTFT p95 0.029 s, refused 0; acme users TTFT p95 4.968 s, refused 1/150
+FAIL  P7 wait_all: slow share 0.04961 (predicted 0.2262 ± 0.005)
+FAIL  P7 four_of_five: slow share 0.04961 (predicted 0.0226 ± 0.003)
+PASS  P7 hedge: slow share 0.01148 (predicted 0.0124 ± 0.003), extra calls 0.04961
+FAIL  P8 herd: release_all: peak 1220/s, 429s 25595 (normal traffic 10500), drained in 25.0 s; ramped: peak 60/s, 429s 132 (normal 72), drained in 50.9 s
+
+negative control: expected failures ['P2 accept_all', 'P3 cancel', 'P4 per_user', 'P7 wait_all']; all present (as expected)
