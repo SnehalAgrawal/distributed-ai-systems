@@ -1,0 +1,14 @@
+{
+ "frozen_at_utc": "2026-11-29T06:55:57Z",
+ "sha256": {
+  "PROTOCOL.md": "e81a103a1e84bccd112a10acb323b94012a9c79116a71eb995c3e3a621e19042",
+  "data/blind-labels/labels.jsonl": "fb6593ee488e842b0144236620a885bb8267bbb9f7000db4ad2d31a4e1790ece",
+  "data/blind-labels/worksheet.md": "38ff6c2349273e758f072f9561b4045268a402a8ef9456241fbe4ed02c4b3be7",
+  "data/config.json": "290f39a99505a9537b31fa66436dbb98e573c7f4faa7f296d6cb2632a498d1fa",
+  "data/guards.json": "fcd1bc462150923e4d5f7fe14bfc732d6df759e448f5ca0bd13992d962e04fd0",
+  "data/predictions.json": "8dddb07187c3a2e49382c76e5c7ae41288bdc53832f7f2c40cfe8eac91da2f46",
+  "data/semantic.json": "324d6bdb77204f1d251524ebd43007a0d6d7bc0337ec66f077cf9a6c41dfc4db",
+  "data/traffic.json": "bbad9129ba86c9cb1e5503f5fc4fb23cf018e836d0e9df01c44c907e2b385b74",
+  "data/world.json": "3a3d5ad8315d69d1d7bed266ad85aaf320aefb3a535b7b80f68669db86caa03e"
+ }
+}

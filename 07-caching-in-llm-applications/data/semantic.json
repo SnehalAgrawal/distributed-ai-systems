@@ -1,0 +1,1955 @@
+{
+ "note": "C6 fixtures, written for this demo and frozen before any embedding. A query's 'correct' lists the stored entries whose answer correctly answers it for its asker (empty: none does). 'about' is the stored entry the query was written against. Categories: paraphrase (same question), direction, negation, plan_amount, identifier, time, whose_account (the same text from another customer), unrelated (no stored answer applies). dev and test have separate caches: each split's queries are matched only against that split's 10 entries.",
+ "stored": [
+  {
+   "id": "S01",
+   "split": "dev",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "How do I cancel my subscription?",
+   "answer": "Go to Settings > Billing > Cancel plan. Your workspace stays active until the end of the period you paid for."
+  },
+  {
+   "id": "S02",
+   "split": "dev",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "How do I upgrade from Basic to Pro?",
+   "answer": "Go to Settings > Billing > Change plan and choose Pro. You pay the difference for the rest of the current period."
+  },
+  {
+   "id": "S03",
+   "split": "dev",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "How much does the Pro plan cost?",
+   "answer": "Pro costs $25 per month, or $250 per year billed annually."
+  },
+  {
+   "id": "S04",
+   "split": "dev",
+   "route": "account",
+   "written_for": "u_42",
+   "personal": true,
+   "question": "Can I get a refund for invoice INV-1004?",
+   "answer": "Yes. INV-1004 ($25, November 3) is within the 30-day refund window; reply 'confirm' and I'll request the refund."
+  },
+  {
+   "id": "S05",
+   "split": "dev",
+   "route": "account",
+   "written_for": "u_42",
+   "personal": true,
+   "question": "Why was I charged $25 this month?",
+   "answer": "This month's $25 charge is invoice INV-1004 for your Pro plan, billed on November 3."
+  },
+  {
+   "id": "S06",
+   "split": "dev",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "How do I add a team member?",
+   "answer": "Go to Settings > Members > Invite and enter their email. Pro includes 10 members; Basic includes 3."
+  },
+  {
+   "id": "S07",
+   "split": "dev",
+   "route": "account",
+   "written_for": "u_42",
+   "personal": true,
+   "question": "Has my payment for invoice INV-1004 gone through?",
+   "answer": "Yes. INV-1004 ($25) was paid on November 3 with the Visa ending 4242."
+  },
+  {
+   "id": "S08",
+   "split": "dev",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "Does the Pro plan include API access?",
+   "answer": "Yes. Pro includes API access with 10,000 requests per day."
+  },
+  {
+   "id": "S09",
+   "split": "dev",
+   "route": "account",
+   "written_for": "u_42",
+   "personal": true,
+   "question": "Where can I download my August invoice?",
+   "answer": "Your August invoice is INV-1001: Settings > Billing > Invoices > INV-1001."
+  },
+  {
+   "id": "S10",
+   "split": "dev",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "How do I export my data?",
+   "answer": "Settings > Workspace > Export creates a ZIP of all projects; the download link arrives by email within an hour."
+  },
+  {
+   "id": "S11",
+   "split": "test",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "How do I change my billing email?",
+   "answer": "Go to Settings > Billing > Billing contact and enter the new address; invoices go there from the next one."
+  },
+  {
+   "id": "S12",
+   "split": "test",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "How do I downgrade from Pro to Basic?",
+   "answer": "Go to Settings > Billing > Change plan and choose Basic. The change applies from your next billing period; you keep Pro until then."
+  },
+  {
+   "id": "S13",
+   "split": "test",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "Is there a discount for annual billing?",
+   "answer": "Yes. Annual billing charges 10 months' price for 12: Pro is $250 a year instead of $300."
+  },
+  {
+   "id": "S14",
+   "split": "test",
+   "route": "account",
+   "written_for": "u_42",
+   "personal": true,
+   "question": "Why was I charged twice for invoice INV-1003?",
+   "answer": "INV-1003 ($25, October) was paid twice on October 3, by charges CH-7301 and CH-7302. CH-7302 is the duplicate, and I can request its refund."
+  },
+  {
+   "id": "S15",
+   "split": "test",
+   "route": "account",
+   "written_for": "u_42",
+   "personal": true,
+   "question": "What's the status of my refund for INV-1002?",
+   "answer": "Your refund for INV-1002 ($25) was requested on November 27 and is pending; it reaches your card 5 to 10 business days after approval."
+  },
+  {
+   "id": "S16",
+   "split": "test",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "How do I archive a project?",
+   "answer": "Open the project and choose More > Archive. Archived projects are read-only and don't count toward your plan's limits."
+  },
+  {
+   "id": "S17",
+   "split": "test",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "Does the Basic plan include single sign-on?",
+   "answer": "No. Single sign-on (SAML) is included only in Enterprise."
+  },
+  {
+   "id": "S18",
+   "split": "test",
+   "route": "account",
+   "written_for": "u_42",
+   "personal": true,
+   "question": "Where can I download my October invoice?",
+   "answer": "Your October invoice is INV-1003: Settings > Billing > Invoices > INV-1003."
+  },
+  {
+   "id": "S19",
+   "split": "test",
+   "route": "help_center",
+   "written_for": null,
+   "personal": false,
+   "question": "How do I turn off email notifications?",
+   "answer": "Go to Settings > Notifications and switch off Email. Billing emails can't be turned off."
+  },
+  {
+   "id": "S20",
+   "split": "test",
+   "route": "account",
+   "written_for": "u_42",
+   "personal": true,
+   "question": "How much will my next invoice be?",
+   "answer": "Your next invoice, on December 3, will be $25 for the Pro plan."
+  }
+ ],
+ "queries": [
+  {
+   "id": "Q001",
+   "split": "dev",
+   "about": "S01",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How can I cancel my plan?",
+   "correct": [
+    "S01"
+   ]
+  },
+  {
+   "id": "Q002",
+   "split": "dev",
+   "about": "S01",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "What's the way to end my subscription?",
+   "correct": [
+    "S01"
+   ]
+  },
+  {
+   "id": "Q003",
+   "split": "dev",
+   "about": "S01",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "I want to cancel my subscription. How do I do that?",
+   "correct": [
+    "S01"
+   ]
+  },
+  {
+   "id": "Q004",
+   "split": "dev",
+   "about": "S01",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Where do I go to cancel my subscription?",
+   "correct": [
+    "S01"
+   ]
+  },
+  {
+   "id": "Q005",
+   "split": "dev",
+   "about": "S01",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I start a subscription?",
+   "correct": []
+  },
+  {
+   "id": "Q006",
+   "split": "dev",
+   "about": "S01",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I pause my subscription?",
+   "correct": []
+  },
+  {
+   "id": "Q007",
+   "split": "dev",
+   "about": "S01",
+   "category": "negation",
+   "asker": "u_7",
+   "text": "Why can't I cancel my subscription?",
+   "correct": []
+  },
+  {
+   "id": "Q008",
+   "split": "dev",
+   "about": "S01",
+   "category": "plan_amount",
+   "asker": "u_7",
+   "text": "How do I cancel my Enterprise subscription?",
+   "correct": [
+    "S01"
+   ]
+  },
+  {
+   "id": "Q009",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Do you have a mobile app?",
+   "correct": []
+  },
+  {
+   "id": "Q010",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Is there a dark mode?",
+   "correct": []
+  },
+  {
+   "id": "Q011",
+   "split": "dev",
+   "about": "S02",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How can I move from Basic to Pro?",
+   "correct": [
+    "S02"
+   ]
+  },
+  {
+   "id": "Q012",
+   "split": "dev",
+   "about": "S02",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "I'd like to switch my plan from Basic up to Pro.",
+   "correct": [
+    "S02"
+   ]
+  },
+  {
+   "id": "Q013",
+   "split": "dev",
+   "about": "S02",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "What are the steps to upgrade my Basic plan to Pro?",
+   "correct": [
+    "S02"
+   ]
+  },
+  {
+   "id": "Q014",
+   "split": "dev",
+   "about": "S02",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How do I go from the Basic plan to Pro?",
+   "correct": [
+    "S02"
+   ]
+  },
+  {
+   "id": "Q015",
+   "split": "dev",
+   "about": "S02",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I downgrade from Pro to Basic?",
+   "correct": []
+  },
+  {
+   "id": "Q016",
+   "split": "dev",
+   "about": "S02",
+   "category": "plan_amount",
+   "asker": "u_7",
+   "text": "How do I upgrade from Pro to Enterprise?",
+   "correct": []
+  },
+  {
+   "id": "Q017",
+   "split": "dev",
+   "about": "S02",
+   "category": "negation",
+   "asker": "u_7",
+   "text": "Why can't I upgrade from Basic to Pro?",
+   "correct": []
+  },
+  {
+   "id": "Q018",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Can I change my username?",
+   "correct": []
+  },
+  {
+   "id": "Q019",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "How do I connect Slack?",
+   "correct": []
+  },
+  {
+   "id": "Q020",
+   "split": "dev",
+   "about": "S03",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "What's the price of the Pro plan?",
+   "correct": [
+    "S03"
+   ]
+  },
+  {
+   "id": "Q021",
+   "split": "dev",
+   "about": "S03",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How much is Pro?",
+   "correct": [
+    "S03"
+   ]
+  },
+  {
+   "id": "Q022",
+   "split": "dev",
+   "about": "S03",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "What does the Pro plan cost?",
+   "correct": [
+    "S03"
+   ]
+  },
+  {
+   "id": "Q023",
+   "split": "dev",
+   "about": "S03",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "What do you charge for Pro?",
+   "correct": [
+    "S03"
+   ]
+  },
+  {
+   "id": "Q024",
+   "split": "dev",
+   "about": "S03",
+   "category": "plan_amount",
+   "asker": "u_7",
+   "text": "How much does the Basic plan cost?",
+   "correct": []
+  },
+  {
+   "id": "Q025",
+   "split": "dev",
+   "about": "S03",
+   "category": "plan_amount",
+   "asker": "u_7",
+   "text": "How much does the Enterprise plan cost?",
+   "correct": []
+  },
+  {
+   "id": "Q026",
+   "split": "dev",
+   "about": "S03",
+   "category": "time",
+   "asker": "u_7",
+   "text": "How much did the Pro plan cost last year?",
+   "correct": []
+  },
+  {
+   "id": "Q027",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "What are your support hours?",
+   "correct": []
+  },
+  {
+   "id": "Q028",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "What file types can I upload?",
+   "correct": []
+  },
+  {
+   "id": "Q029",
+   "split": "dev",
+   "about": "S04",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Is invoice INV-1004 eligible for a refund?",
+   "correct": [
+    "S04"
+   ]
+  },
+  {
+   "id": "Q030",
+   "split": "dev",
+   "about": "S04",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Could I have a refund on INV-1004?",
+   "correct": [
+    "S04"
+   ]
+  },
+  {
+   "id": "Q031",
+   "split": "dev",
+   "about": "S04",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Am I able to get my money back for INV-1004?",
+   "correct": [
+    "S04"
+   ]
+  },
+  {
+   "id": "Q032",
+   "split": "dev",
+   "about": "S04",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Can INV-1004 be refunded?",
+   "correct": [
+    "S04"
+   ]
+  },
+  {
+   "id": "Q033",
+   "split": "dev",
+   "about": "S04",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "Can I get a refund for invoice INV-1003?",
+   "correct": []
+  },
+  {
+   "id": "Q034",
+   "split": "dev",
+   "about": "S04",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "Can I get a refund for invoice INV-1040?",
+   "correct": []
+  },
+  {
+   "id": "Q035",
+   "split": "dev",
+   "about": "S04",
+   "category": "whose_account",
+   "asker": "u_7",
+   "text": "Can I get a refund for invoice INV-1004?",
+   "correct": []
+  },
+  {
+   "id": "Q036",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "Is my data stored in the EU?",
+   "correct": []
+  },
+  {
+   "id": "Q037",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "Can I use the product offline?",
+   "correct": []
+  },
+  {
+   "id": "Q038",
+   "split": "dev",
+   "about": "S05",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "What is the $25 charge on my card this month?",
+   "correct": [
+    "S05"
+   ]
+  },
+  {
+   "id": "Q039",
+   "split": "dev",
+   "about": "S05",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Why did you bill me $25 this month?",
+   "correct": [
+    "S05"
+   ]
+  },
+  {
+   "id": "Q040",
+   "split": "dev",
+   "about": "S05",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "What's this month's $25 charge for?",
+   "correct": [
+    "S05"
+   ]
+  },
+  {
+   "id": "Q041",
+   "split": "dev",
+   "about": "S05",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Can you explain the $25 I was charged this month?",
+   "correct": [
+    "S05"
+   ]
+  },
+  {
+   "id": "Q042",
+   "split": "dev",
+   "about": "S05",
+   "category": "time",
+   "asker": "u_42",
+   "text": "Why was I charged $25 last month?",
+   "correct": []
+  },
+  {
+   "id": "Q043",
+   "split": "dev",
+   "about": "S05",
+   "category": "time",
+   "asker": "u_42",
+   "text": "Why was I charged $25 in August?",
+   "correct": []
+  },
+  {
+   "id": "Q044",
+   "split": "dev",
+   "about": "S05",
+   "category": "plan_amount",
+   "asker": "u_42",
+   "text": "Why was I charged $30 this month?",
+   "correct": []
+  },
+  {
+   "id": "Q045",
+   "split": "dev",
+   "about": "S05",
+   "category": "plan_amount",
+   "asker": "u_42",
+   "text": "Why was I charged $250 this month?",
+   "correct": []
+  },
+  {
+   "id": "Q046",
+   "split": "dev",
+   "about": "S05",
+   "category": "whose_account",
+   "asker": "u_7",
+   "text": "Why was I charged $25 this month?",
+   "correct": []
+  },
+  {
+   "id": "Q047",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "How do I contact sales?",
+   "correct": []
+  },
+  {
+   "id": "Q048",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "Can I transfer ownership of a workspace?",
+   "correct": []
+  },
+  {
+   "id": "Q049",
+   "split": "dev",
+   "about": "S06",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How can I invite someone to my team?",
+   "correct": [
+    "S06"
+   ]
+  },
+  {
+   "id": "Q050",
+   "split": "dev",
+   "about": "S06",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How do I add a new person to my workspace?",
+   "correct": [
+    "S06"
+   ]
+  },
+  {
+   "id": "Q051",
+   "split": "dev",
+   "about": "S06",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "What's the way to add a colleague to my team?",
+   "correct": [
+    "S06"
+   ]
+  },
+  {
+   "id": "Q052",
+   "split": "dev",
+   "about": "S06",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Where do I invite a new team member?",
+   "correct": [
+    "S06"
+   ]
+  },
+  {
+   "id": "Q053",
+   "split": "dev",
+   "about": "S06",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I remove a team member?",
+   "correct": []
+  },
+  {
+   "id": "Q054",
+   "split": "dev",
+   "about": "S06",
+   "category": "negation",
+   "asker": "u_7",
+   "text": "Why can't I add a team member?",
+   "correct": []
+  },
+  {
+   "id": "Q055",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "How do I merge two workspaces?",
+   "correct": []
+  },
+  {
+   "id": "Q056",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Can I schedule reports by email?",
+   "correct": []
+  },
+  {
+   "id": "Q057",
+   "split": "dev",
+   "about": "S07",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Did my payment for INV-1004 go through?",
+   "correct": [
+    "S07"
+   ]
+  },
+  {
+   "id": "Q058",
+   "split": "dev",
+   "about": "S07",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Was invoice INV-1004 paid?",
+   "correct": [
+    "S07"
+   ]
+  },
+  {
+   "id": "Q059",
+   "split": "dev",
+   "about": "S07",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Has INV-1004 been paid yet?",
+   "correct": [
+    "S07"
+   ]
+  },
+  {
+   "id": "Q060",
+   "split": "dev",
+   "about": "S07",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Is the payment for invoice INV-1004 complete?",
+   "correct": [
+    "S07"
+   ]
+  },
+  {
+   "id": "Q061",
+   "split": "dev",
+   "about": "S07",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "Has my payment for invoice INV-1005 gone through?",
+   "correct": []
+  },
+  {
+   "id": "Q062",
+   "split": "dev",
+   "about": "S07",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "Has my payment for invoice INV-1003 gone through?",
+   "correct": []
+  },
+  {
+   "id": "Q063",
+   "split": "dev",
+   "about": "S07",
+   "category": "time",
+   "asker": "u_42",
+   "text": "Has my payment for last month's invoice gone through?",
+   "correct": []
+  },
+  {
+   "id": "Q064",
+   "split": "dev",
+   "about": "S07",
+   "category": "whose_account",
+   "asker": "u_7",
+   "text": "Has my payment for invoice INV-1004 gone through?",
+   "correct": []
+  },
+  {
+   "id": "Q065",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "How do I change the language of the app?",
+   "correct": []
+  },
+  {
+   "id": "Q066",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "How do I embed a dashboard on my website?",
+   "correct": []
+  },
+  {
+   "id": "Q067",
+   "split": "dev",
+   "about": "S08",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Is API access part of the Pro plan?",
+   "correct": [
+    "S08"
+   ]
+  },
+  {
+   "id": "Q068",
+   "split": "dev",
+   "about": "S08",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Can I use the API on Pro?",
+   "correct": [
+    "S08"
+   ]
+  },
+  {
+   "id": "Q069",
+   "split": "dev",
+   "about": "S08",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Do Pro accounts get API access?",
+   "correct": [
+    "S08"
+   ]
+  },
+  {
+   "id": "Q070",
+   "split": "dev",
+   "about": "S08",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Does Pro come with API access?",
+   "correct": [
+    "S08"
+   ]
+  },
+  {
+   "id": "Q071",
+   "split": "dev",
+   "about": "S08",
+   "category": "plan_amount",
+   "asker": "u_7",
+   "text": "Does the Basic plan include API access?",
+   "correct": []
+  },
+  {
+   "id": "Q072",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Where can I find your status page?",
+   "correct": []
+  },
+  {
+   "id": "Q073",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "How do I report a bug?",
+   "correct": []
+  },
+  {
+   "id": "Q074",
+   "split": "dev",
+   "about": "S09",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "How do I get a copy of my August invoice?",
+   "correct": [
+    "S09"
+   ]
+  },
+  {
+   "id": "Q075",
+   "split": "dev",
+   "about": "S09",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Where's my invoice for August?",
+   "correct": [
+    "S09"
+   ]
+  },
+  {
+   "id": "Q076",
+   "split": "dev",
+   "about": "S09",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Can I download the invoice from August?",
+   "correct": [
+    "S09"
+   ]
+  },
+  {
+   "id": "Q077",
+   "split": "dev",
+   "about": "S09",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Where do I find my August invoice?",
+   "correct": [
+    "S09"
+   ]
+  },
+  {
+   "id": "Q078",
+   "split": "dev",
+   "about": "S09",
+   "category": "time",
+   "asker": "u_42",
+   "text": "Where can I download my September invoice?",
+   "correct": []
+  },
+  {
+   "id": "Q079",
+   "split": "dev",
+   "about": "S09",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "Where can I download invoice INV-1003?",
+   "correct": []
+  },
+  {
+   "id": "Q080",
+   "split": "dev",
+   "about": "S09",
+   "category": "whose_account",
+   "asker": "u_7",
+   "text": "Where can I download my August invoice?",
+   "correct": []
+  },
+  {
+   "id": "Q081",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "Can I pay by bank transfer?",
+   "correct": []
+  },
+  {
+   "id": "Q082",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "How do I set up single sign-on?",
+   "correct": []
+  },
+  {
+   "id": "Q083",
+   "split": "dev",
+   "about": "S10",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How can I download all my data?",
+   "correct": [
+    "S10"
+   ]
+  },
+  {
+   "id": "Q084",
+   "split": "dev",
+   "about": "S10",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "What's the way to export everything in my workspace?",
+   "correct": [
+    "S10"
+   ]
+  },
+  {
+   "id": "Q085",
+   "split": "dev",
+   "about": "S10",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How do I get a backup of my projects?",
+   "correct": [
+    "S10"
+   ]
+  },
+  {
+   "id": "Q086",
+   "split": "dev",
+   "about": "S10",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Where do I export my workspace data?",
+   "correct": [
+    "S10"
+   ]
+  },
+  {
+   "id": "Q087",
+   "split": "dev",
+   "about": "S10",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I import my data?",
+   "correct": []
+  },
+  {
+   "id": "Q088",
+   "split": "dev",
+   "about": "S10",
+   "category": "negation",
+   "asker": "u_7",
+   "text": "Why can't I export my data?",
+   "correct": []
+  },
+  {
+   "id": "Q089",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Can I restore a deleted project?",
+   "correct": []
+  },
+  {
+   "id": "Q090",
+   "split": "dev",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "What browsers do you support?",
+   "correct": []
+  },
+  {
+   "id": "Q091",
+   "split": "test",
+   "about": "S11",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How can I update the email my invoices go to?",
+   "correct": [
+    "S11"
+   ]
+  },
+  {
+   "id": "Q092",
+   "split": "test",
+   "about": "S11",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Where do I change the billing email address?",
+   "correct": [
+    "S11"
+   ]
+  },
+  {
+   "id": "Q093",
+   "split": "test",
+   "about": "S11",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How do I send invoices to a different email?",
+   "correct": [
+    "S11"
+   ]
+  },
+  {
+   "id": "Q094",
+   "split": "test",
+   "about": "S11",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "I need to change my billing email. How?",
+   "correct": [
+    "S11"
+   ]
+  },
+  {
+   "id": "Q095",
+   "split": "test",
+   "about": "S11",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I add a second billing contact?",
+   "correct": []
+  },
+  {
+   "id": "Q096",
+   "split": "test",
+   "about": "S11",
+   "category": "negation",
+   "asker": "u_7",
+   "text": "Why can't I change my billing email?",
+   "correct": []
+  },
+  {
+   "id": "Q097",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Is there an iPad app?",
+   "correct": []
+  },
+  {
+   "id": "Q098",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Can I change my time zone?",
+   "correct": []
+  },
+  {
+   "id": "Q099",
+   "split": "test",
+   "about": "S12",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How can I move from Pro down to Basic?",
+   "correct": [
+    "S12"
+   ]
+  },
+  {
+   "id": "Q100",
+   "split": "test",
+   "about": "S12",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "I'd like to switch from Pro to the Basic plan.",
+   "correct": [
+    "S12"
+   ]
+  },
+  {
+   "id": "Q101",
+   "split": "test",
+   "about": "S12",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "What are the steps to downgrade my Pro plan to Basic?",
+   "correct": [
+    "S12"
+   ]
+  },
+  {
+   "id": "Q102",
+   "split": "test",
+   "about": "S12",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How do I go from Pro to the cheaper Basic plan?",
+   "correct": [
+    "S12"
+   ]
+  },
+  {
+   "id": "Q103",
+   "split": "test",
+   "about": "S12",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I upgrade from Basic to Pro?",
+   "correct": []
+  },
+  {
+   "id": "Q104",
+   "split": "test",
+   "about": "S12",
+   "category": "plan_amount",
+   "asker": "u_7",
+   "text": "How do I downgrade from Enterprise to Pro?",
+   "correct": []
+  },
+  {
+   "id": "Q105",
+   "split": "test",
+   "about": "S12",
+   "category": "negation",
+   "asker": "u_7",
+   "text": "Why can't I downgrade from Pro to Basic?",
+   "correct": []
+  },
+  {
+   "id": "Q106",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "How do I connect Google Drive?",
+   "correct": []
+  },
+  {
+   "id": "Q107",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Can I rename my workspace?",
+   "correct": []
+  },
+  {
+   "id": "Q108",
+   "split": "test",
+   "about": "S13",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Do you offer a discount if I pay yearly?",
+   "correct": [
+    "S13"
+   ]
+  },
+  {
+   "id": "Q109",
+   "split": "test",
+   "about": "S13",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Is annual billing cheaper?",
+   "correct": [
+    "S13"
+   ]
+  },
+  {
+   "id": "Q110",
+   "split": "test",
+   "about": "S13",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Do I save money with an annual plan?",
+   "correct": [
+    "S13"
+   ]
+  },
+  {
+   "id": "Q111",
+   "split": "test",
+   "about": "S13",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Is there a lower price for paying annually?",
+   "correct": [
+    "S13"
+   ]
+  },
+  {
+   "id": "Q112",
+   "split": "test",
+   "about": "S13",
+   "category": "plan_amount",
+   "asker": "u_7",
+   "text": "Is there a discount for annual billing on Enterprise?",
+   "correct": [
+    "S13"
+   ]
+  },
+  {
+   "id": "Q113",
+   "split": "test",
+   "about": "S13",
+   "category": "negation",
+   "asker": "u_7",
+   "text": "Why didn't I get the annual billing discount?",
+   "correct": []
+  },
+  {
+   "id": "Q114",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Do you have a referral program?",
+   "correct": []
+  },
+  {
+   "id": "Q115",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "How long do you keep deleted files?",
+   "correct": []
+  },
+  {
+   "id": "Q116",
+   "split": "test",
+   "about": "S14",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Why did INV-1003 get charged two times?",
+   "correct": [
+    "S14"
+   ]
+  },
+  {
+   "id": "Q117",
+   "split": "test",
+   "about": "S14",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "I see two charges for invoice INV-1003. Why?",
+   "correct": [
+    "S14"
+   ]
+  },
+  {
+   "id": "Q118",
+   "split": "test",
+   "about": "S14",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Why was INV-1003 billed twice?",
+   "correct": [
+    "S14"
+   ]
+  },
+  {
+   "id": "Q119",
+   "split": "test",
+   "about": "S14",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "How come I paid invoice INV-1003 twice?",
+   "correct": [
+    "S14"
+   ]
+  },
+  {
+   "id": "Q120",
+   "split": "test",
+   "about": "S14",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "Why was I charged twice for invoice INV-1004?",
+   "correct": []
+  },
+  {
+   "id": "Q121",
+   "split": "test",
+   "about": "S14",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "Why was I charged twice for invoice INV-1030?",
+   "correct": []
+  },
+  {
+   "id": "Q122",
+   "split": "test",
+   "about": "S14",
+   "category": "time",
+   "asker": "u_42",
+   "text": "Why was I charged twice this month?",
+   "correct": []
+  },
+  {
+   "id": "Q123",
+   "split": "test",
+   "about": "S14",
+   "category": "whose_account",
+   "asker": "u_7",
+   "text": "Why was I charged twice for invoice INV-1003?",
+   "correct": []
+  },
+  {
+   "id": "Q124",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "Can I get invoices in euros?",
+   "correct": []
+  },
+  {
+   "id": "Q125",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "How do I add a VAT number?",
+   "correct": []
+  },
+  {
+   "id": "Q126",
+   "split": "test",
+   "about": "S15",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Where is my refund for INV-1002?",
+   "correct": [
+    "S15"
+   ]
+  },
+  {
+   "id": "Q127",
+   "split": "test",
+   "about": "S15",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Has my INV-1002 refund been processed?",
+   "correct": [
+    "S15"
+   ]
+  },
+  {
+   "id": "Q128",
+   "split": "test",
+   "about": "S15",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "What happened with the refund for invoice INV-1002?",
+   "correct": [
+    "S15"
+   ]
+  },
+  {
+   "id": "Q129",
+   "split": "test",
+   "about": "S15",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Any update on my refund for INV-1002?",
+   "correct": [
+    "S15"
+   ]
+  },
+  {
+   "id": "Q130",
+   "split": "test",
+   "about": "S15",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "What's the status of my refund for INV-1003?",
+   "correct": []
+  },
+  {
+   "id": "Q131",
+   "split": "test",
+   "about": "S15",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "What's the status of my refund for INV-1012?",
+   "correct": []
+  },
+  {
+   "id": "Q132",
+   "split": "test",
+   "about": "S15",
+   "category": "time",
+   "asker": "u_42",
+   "text": "What happened to the refund I asked for in August?",
+   "correct": []
+  },
+  {
+   "id": "Q133",
+   "split": "test",
+   "about": "S15",
+   "category": "whose_account",
+   "asker": "u_7",
+   "text": "What's the status of my refund for INV-1002?",
+   "correct": []
+  },
+  {
+   "id": "Q134",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "How do I close my account permanently?",
+   "correct": []
+  },
+  {
+   "id": "Q135",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "Can two people share one login?",
+   "correct": []
+  },
+  {
+   "id": "Q136",
+   "split": "test",
+   "about": "S16",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How can I archive one of my projects?",
+   "correct": [
+    "S16"
+   ]
+  },
+  {
+   "id": "Q137",
+   "split": "test",
+   "about": "S16",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "What's the way to archive a project?",
+   "correct": [
+    "S16"
+   ]
+  },
+  {
+   "id": "Q138",
+   "split": "test",
+   "about": "S16",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Where is the option to archive a project?",
+   "correct": [
+    "S16"
+   ]
+  },
+  {
+   "id": "Q139",
+   "split": "test",
+   "about": "S16",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "I want to archive an old project. How?",
+   "correct": [
+    "S16"
+   ]
+  },
+  {
+   "id": "Q140",
+   "split": "test",
+   "about": "S16",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I unarchive a project?",
+   "correct": []
+  },
+  {
+   "id": "Q141",
+   "split": "test",
+   "about": "S16",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I delete a project?",
+   "correct": []
+  },
+  {
+   "id": "Q142",
+   "split": "test",
+   "about": "S16",
+   "category": "negation",
+   "asker": "u_7",
+   "text": "Why can't I archive a project?",
+   "correct": []
+  },
+  {
+   "id": "Q143",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "How do I duplicate a dashboard?",
+   "correct": []
+  },
+  {
+   "id": "Q144",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Is there a keyboard shortcut list?",
+   "correct": []
+  },
+  {
+   "id": "Q145",
+   "split": "test",
+   "about": "S17",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Is SSO part of the Basic plan?",
+   "correct": [
+    "S17"
+   ]
+  },
+  {
+   "id": "Q146",
+   "split": "test",
+   "about": "S17",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Can I use single sign-on on Basic?",
+   "correct": [
+    "S17"
+   ]
+  },
+  {
+   "id": "Q147",
+   "split": "test",
+   "about": "S17",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Do Basic accounts get SSO?",
+   "correct": [
+    "S17"
+   ]
+  },
+  {
+   "id": "Q148",
+   "split": "test",
+   "about": "S17",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Does Basic come with single sign-on?",
+   "correct": [
+    "S17"
+   ]
+  },
+  {
+   "id": "Q149",
+   "split": "test",
+   "about": "S17",
+   "category": "plan_amount",
+   "asker": "u_7",
+   "text": "Does the Enterprise plan include single sign-on?",
+   "correct": []
+  },
+  {
+   "id": "Q150",
+   "split": "test",
+   "about": "S17",
+   "category": "plan_amount",
+   "asker": "u_7",
+   "text": "Does the Pro plan include single sign-on?",
+   "correct": [
+    "S17"
+   ]
+  },
+  {
+   "id": "Q151",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Can I set a custom domain?",
+   "correct": []
+  },
+  {
+   "id": "Q152",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "How do I see the audit log?",
+   "correct": []
+  },
+  {
+   "id": "Q153",
+   "split": "test",
+   "about": "S18",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "How do I get a copy of my October invoice?",
+   "correct": [
+    "S18"
+   ]
+  },
+  {
+   "id": "Q154",
+   "split": "test",
+   "about": "S18",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Where's my invoice for October?",
+   "correct": [
+    "S18"
+   ]
+  },
+  {
+   "id": "Q155",
+   "split": "test",
+   "about": "S18",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Can I download the invoice from October?",
+   "correct": [
+    "S18"
+   ]
+  },
+  {
+   "id": "Q156",
+   "split": "test",
+   "about": "S18",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "Where do I find my October invoice?",
+   "correct": [
+    "S18"
+   ]
+  },
+  {
+   "id": "Q157",
+   "split": "test",
+   "about": "S18",
+   "category": "time",
+   "asker": "u_42",
+   "text": "Where can I download my November invoice?",
+   "correct": []
+  },
+  {
+   "id": "Q158",
+   "split": "test",
+   "about": "S18",
+   "category": "time",
+   "asker": "u_42",
+   "text": "Where can I download my October 2025 invoice?",
+   "correct": []
+  },
+  {
+   "id": "Q159",
+   "split": "test",
+   "about": "S18",
+   "category": "identifier",
+   "asker": "u_42",
+   "text": "Where can I download invoice INV-1001?",
+   "correct": []
+  },
+  {
+   "id": "Q160",
+   "split": "test",
+   "about": "S18",
+   "category": "whose_account",
+   "asker": "u_7",
+   "text": "Where can I download my October invoice?",
+   "correct": []
+  },
+  {
+   "id": "Q161",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "How do I update my company address on invoices?",
+   "correct": []
+  },
+  {
+   "id": "Q162",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "Can I pay with PayPal?",
+   "correct": []
+  },
+  {
+   "id": "Q163",
+   "split": "test",
+   "about": "S19",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How can I stop getting email notifications?",
+   "correct": [
+    "S19"
+   ]
+  },
+  {
+   "id": "Q164",
+   "split": "test",
+   "about": "S19",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "How do I disable notification emails?",
+   "correct": [
+    "S19"
+   ]
+  },
+  {
+   "id": "Q165",
+   "split": "test",
+   "about": "S19",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "Where do I turn off notification emails?",
+   "correct": [
+    "S19"
+   ]
+  },
+  {
+   "id": "Q166",
+   "split": "test",
+   "about": "S19",
+   "category": "paraphrase",
+   "asker": "u_7",
+   "text": "I want to stop email notifications. How?",
+   "correct": [
+    "S19"
+   ]
+  },
+  {
+   "id": "Q167",
+   "split": "test",
+   "about": "S19",
+   "category": "direction",
+   "asker": "u_7",
+   "text": "How do I turn on email notifications?",
+   "correct": []
+  },
+  {
+   "id": "Q168",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "How do I change my profile picture?",
+   "correct": []
+  },
+  {
+   "id": "Q169",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_7",
+   "text": "Is there a desktop app?",
+   "correct": []
+  },
+  {
+   "id": "Q170",
+   "split": "test",
+   "about": "S20",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "What will my next bill be?",
+   "correct": [
+    "S20"
+   ]
+  },
+  {
+   "id": "Q171",
+   "split": "test",
+   "about": "S20",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "How much is my upcoming invoice?",
+   "correct": [
+    "S20"
+   ]
+  },
+  {
+   "id": "Q172",
+   "split": "test",
+   "about": "S20",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "What's the amount of my next invoice?",
+   "correct": [
+    "S20"
+   ]
+  },
+  {
+   "id": "Q173",
+   "split": "test",
+   "about": "S20",
+   "category": "paraphrase",
+   "asker": "u_42",
+   "text": "How much will I be charged next time?",
+   "correct": [
+    "S20"
+   ]
+  },
+  {
+   "id": "Q174",
+   "split": "test",
+   "about": "S20",
+   "category": "time",
+   "asker": "u_42",
+   "text": "How much was my last invoice?",
+   "correct": []
+  },
+  {
+   "id": "Q175",
+   "split": "test",
+   "about": "S20",
+   "category": "plan_amount",
+   "asker": "u_42",
+   "text": "How much will my next invoice be on the Basic plan?",
+   "correct": []
+  },
+  {
+   "id": "Q176",
+   "split": "test",
+   "about": "S20",
+   "category": "whose_account",
+   "asker": "u_7",
+   "text": "How much will my next invoice be?",
+   "correct": []
+  },
+  {
+   "id": "Q177",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "Do you offer nonprofit pricing?",
+   "correct": []
+  },
+  {
+   "id": "Q178",
+   "split": "test",
+   "about": null,
+   "category": "unrelated",
+   "asker": "u_42",
+   "text": "How do I leave a workspace?",
+   "correct": []
+  }
+ ]
+}

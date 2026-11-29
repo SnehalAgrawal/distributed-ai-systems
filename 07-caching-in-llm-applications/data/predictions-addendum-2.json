@@ -1,0 +1,4 @@
+{
+ "note": "Frozen with PROTOCOL-ADDENDUM-2.md.",
+ "c3_run_scope": {"scoped_reads_per_run": [2, 1], "uncached_reads_per_run": [4, 1], "read_after_own_write_invoice": "INV-1003"}
+}

@@ -1,0 +1,19 @@
+{
+ "frozen_at_utc": "2026-11-29T07:33:35Z",
+ "sha256": {
+  "python/assistant.py": "bd1d1704f433cf1d3617b2776221ccc8decf05e63575cb4bd6b0096309c1a985",
+  "python/common.py": "ce06ae27d0c078cd18e3cb31d2b6ca961b808d6d76f6853bc2d365bf8e62652c",
+  "python/compare.py": "563b5ae79f26135928d2ccb4003e79b8c5cf08873523671d9b61ada3eee9d65b",
+  "python/freeze.py": "dbc60f7b2ca732b0bd93a95e912fb98afcfa093993ab0b2f2c555d5aa8a196a5",
+  "python/key_builder.py": "48b543e6e37a3e095824747372cd04ead5ee0ab030c23d814fd60a17d3d0a850",
+  "python/make_traffic.py": "4c63691569bd6653f60e9d579f0e0072e352b09c2383f3db80a7127ce2549f3d",
+  "python/model.py": "a3e244a1db43b741e5f96590958c734b502e742858d766fea83ed16a7b5ddd6c",
+  "python/ollama_lock.py": "f7527cc4b0521e6af5634c8b1236c7483415935db500164fc8700dc828cd5594",
+  "python/promptcache.py": "16c61d75aec85643947384599b812d1dd2d0fb9d183efc73fd9a369a6d6e8760",
+  "python/report.py": "5db6b7be7243d485bdaf8f6a82fd685a7c75c9876391da92f94eaa82082b5204",
+  "python/run.py": "8cafed0ba4cf7d5d8fdabd69b490de1e4f3381dab885dc964128ca04e85fe412",
+  "python/scenarios.py": "2ffad089608f85fe77199ee2ec029b037279eb9f70fa2e84f6ca2e4aa99573f4",
+  "python/semantic.py": "51da076ec17efa905c809a506838087d9a8035d2b63640d0cb7eaeabdaf35ce3",
+  "python/test_demo.py": "95e731305c018c817142597e7ac0ada566af99eb71693e6448c309daae90158e"
+ }
+}

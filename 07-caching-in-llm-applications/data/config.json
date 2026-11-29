@@ -1,0 +1,174 @@
+{
+ "note": "Configuration for C1-C6. Times are fake-clock seconds; nothing in C1-C5 reads the wall clock.",
+ "start": {
+  "prompt_version": "support-v7",
+  "model_alias": "example-model-latest",
+  "alias_points_to": "example-model-2026-10-01",
+  "index_version": "kb-2026-11-20",
+  "tools_version": "tools-v3",
+  "params": {"temperature": 0, "max_tokens": 400}
+ },
+ "c1": {
+  "base": {"tenant_id": "acme", "user_id": null, "model": "example-model-2026-10-01", "prompt_version": "support-v7",
+           "params": {"temperature": 0, "max_tokens": 400}, "tools_version": "tools-v3", "index_version": "kb-2026-11-20",
+           "question": "How do I cancel my subscription?"},
+  "field_changes": {
+   "tenant_id": "globex",
+   "user_id": "u_42",
+   "model": "example-model-2026-11-15",
+   "prompt_version": "support-v8",
+   "params": {"temperature": 0.7, "max_tokens": 400},
+   "tools_version": "tools-v4",
+   "index_version": "kb-2026-11-24",
+   "question": "How do I cancel my plan?"
+  },
+  "same_question_variants": [
+   "  how do I  cancel my subscription?",
+   "HOW DO I CANCEL MY SUBSCRIPTION?",
+   "How do I cancel my subscription?\n",
+   "Ｈow do I cancel my subscription?"
+  ],
+  "different_question_variants": [
+   "How do I cancel my subscription",
+   "How do I cancel my subscription ?",
+   "How do I cancel my  subscription?!"
+  ]
+ },
+ "c2": {
+  "_note": "One day of traffic through the response cache, under six key designs. Events change the configuration between requests.",
+  "steps": [
+   {"req": 1, "tenant": "acme", "user": "u_42", "q": "How do I cancel my subscription?"},
+   {"req": 2, "tenant": "acme", "user": "u_7", "q": "  how do I  cancel my subscription?"},
+   {"req": 3, "tenant": "globex", "user": "u_42", "q": "How do I cancel my subscription?"},
+   {"req": 4, "tenant": "acme", "user": "u_42", "q": "What's the status of my refund?"},
+   {"req": 5, "tenant": "acme", "user": "u_7", "q": "What's the status of my refund?"},
+   {"req": 6, "tenant": "globex", "user": "u_42", "q": "What's the status of my refund?"},
+   {"event": "index", "to": "kb-2026-11-24"},
+   {"req": 7, "tenant": "acme", "user": "u_7", "q": "How do I cancel my subscription?"},
+   {"event": "prompt", "to": "support-v8"},
+   {"req": 8, "tenant": "acme", "user": "u_42", "q": "How do I cancel my subscription?"},
+   {"req": 9, "tenant": "globex", "user": "u_42", "q": "How do I cancel my subscription?"},
+   {"event": "alias", "to": "example-model-2026-11-15"},
+   {"req": 10, "tenant": "acme", "user": "u_7", "q": "How do I cancel my subscription?"},
+   {"req": 11, "tenant": "acme", "user": "u_42", "q": "how do I cancel my subscription?"}
+  ],
+  "designs": {
+   "full": "the published key builder with every input",
+   "no_tenant": "tenant_id passed as the constant 'all'",
+   "no_user": "user_id always None, also on account routes",
+   "no_prompt": "prompt_version passed as the constant 'support'",
+   "alias": "model passed as the alias name instead of the snapshot it resolves to",
+   "no_index": "index_version passed as the constant 'kb'"
+  },
+  "eval": {
+   "_note": "C2e: an evaluation of support-v8 run through a cache warmed under support-v7. A reply is graded 'new prompt' when it carries v8's source marker.",
+   "tenant": "acme",
+   "questions": ["How do I cancel my subscription?", "How do I upgrade to Pro?", "How much does Pro cost?",
+                 "How do I invite a team member?", "How do I export my data?", "I forgot my password, what now?"],
+   "designs": ["full", "no_prompt", "off"]
+  }
+ },
+ "c3": {
+  "invoices_caller": {
+   "_note": "C3a: get_invoices() takes no customer argument; it reads the signed-in customer's records.",
+   "ttl": 300,
+   "asks": [{"t": 0, "user": "u_42"}, {"t": 30, "user": "u_7"}],
+   "designs": {"with_caller": "tool, schema version, arguments, tenant, user", "no_caller": "tool, schema version, arguments"}
+  },
+  "refund_staleness": {
+   "_note": "C3b: acme u_42. The cached entry is valid while now < expires_at.",
+   "start_state": {"status": "none"},
+   "events": [
+    {"t": 0, "ask": true},
+    {"t": 60, "write": "request_refund", "by": "app", "invoice": "INV-1002", "date": "November 29"},
+    {"t": 120, "ask": true},
+    {"t": 125, "ask": true},
+    {"t": 200, "write": "approve_refund", "by": "billing", "date": "November 29"},
+    {"t": 240, "ask": true},
+    {"t": 420, "ask": true}
+   ],
+   "designs": {
+    "ttl300": {"ttl": 300, "evict_on_own_write": false},
+    "ttl300_evict": {"ttl": 300, "evict_on_own_write": true},
+    "ttl60_evict": {"ttl": 60, "evict_on_own_write": true},
+    "no_cache": {"ttl": 0, "evict_on_own_write": false}
+   }
+  },
+  "negative_cache": {
+   "_note": "C3c: billing returns 503 for acme u_42's get_invoices until t=30.",
+   "outage_until": 30,
+   "asks": [0, 60, 200],
+   "designs": {
+    "error_as_empty": {"ttl": 300, "error_ttl": 300, "error_as": "empty"},
+    "negative_ttl": {"ttl": 300, "error_ttl": 20, "error_as": "error"},
+    "no_error_cache": {"ttl": 300, "error_ttl": 0, "error_as": "error"}
+   }
+  },
+  "run_scope": {
+   "_note": "C3d: one agent run for acme u_42, then a second run.",
+   "runs": [
+    ["get_refund_status", "get_refund_status", "get_refund_status", "request_refund:INV-1003", "get_refund_status"],
+    ["get_refund_status"]
+   ]
+  }
+ },
+ "c4": {
+  "release": {"traffic_file": "traffic.json", "release_at": 300, "from": "support-v7", "to": "support-v8", "minute": 60},
+  "coalesce": {"threads": 100, "tenant": "acme", "q": "How do I cancel my subscription?", "gate_timeout_s": 10,
+               "designs": ["none", "single_flight", "single_flight_leader_fails_share_error", "single_flight_leader_fails_reelect"]}
+ },
+ "c5": {
+  "_note": "A calculator: documented prompt-cache rules applied to hypothetical traffic. Not a benchmark of any provider. Token counts are the assistant's assumed prompt sizes.",
+  "prompt": {"tools": 1500, "system": 700, "policy": 2600, "account": 200, "conversation": 400, "question": 50},
+  "short_prompt": {"tools": 400, "system": 300, "policy": 200, "account": 200, "conversation": 400, "question": 50},
+  "response_starts_after_s": 0.8,
+  "request_duration_s": 6.0,
+  "rules": {
+   "anthropic_5m": {"ttl_s": 300, "refresh_on_read": true, "write": 1.25, "read": 0.1, "min_tokens": 1024,
+                    "source": "Anthropic prompt caching docs (read 2026-11-29): 5-minute default, refreshed on use, write 1.25x, read 0.1x; minimum 512-4,096 by model (1,024 chosen here)"},
+   "anthropic_1h": {"ttl_s": 3600, "refresh_on_read": true, "write": 2.0, "read": 0.1, "min_tokens": 1024,
+                    "source": "Anthropic prompt caching docs: 1-hour option, write 2x, read 0.1x"},
+   "openai_30m_refresh": {"ttl_s": 1800, "refresh_on_read": true, "write": 1.25, "read": 0.1, "min_tokens": 1024,
+                          "source": "OpenAI prompt caching guide, GPT-5.6+: 30m default, write 1.25x, read 0.1x; refresh on read ASSUMED (not stated in the parts read)"},
+   "openai_30m_norefresh": {"ttl_s": 1800, "refresh_on_read": false, "write": 1.25, "read": 0.1, "min_tokens": 1024,
+                            "source": "as above, with the opposite assumption: the lifetime counts from the write"}
+  },
+  "availability": "an entry can be read only after the writing request's response starts (documented by Anthropic; assumed for the OpenAI rule sets)",
+  "layouts": {
+   "stable_first": "tools, system, policy, then the breakpoint; account, conversation and question after it",
+   "timestamp_on_top": "as stable_first, with the current time in the first line of the system prompt",
+   "short": "stable_first with the short prompt: the cached part is below the minimum"
+  },
+  "traffic": {
+   "busy": {"requests": 360, "every_s": 10},
+   "sparse": {"requests": 24, "every_s": 1200},
+   "batch_at_once": {"requests": 5000, "concurrency": 5000},
+   "batch_c50": {"requests": 5000, "concurrency": 50},
+   "batch_warm_first": {"requests": 5000, "concurrency": 50, "warm_first": true}
+  },
+  "cases": [
+   ["anthropic_5m", "stable_first", "busy"],
+   ["anthropic_5m", "timestamp_on_top", "busy"],
+   ["anthropic_5m", "short", "busy"],
+   ["anthropic_5m", "stable_first", "sparse"],
+   ["anthropic_1h", "stable_first", "sparse"],
+   ["openai_30m_refresh", "stable_first", "sparse"],
+   ["openai_30m_norefresh", "stable_first", "sparse"],
+   ["anthropic_5m", "stable_first", "batch_at_once"],
+   ["anthropic_5m", "stable_first", "batch_c50"],
+   ["anthropic_5m", "stable_first", "batch_warm_first"]
+  ]
+ },
+ "c6": {
+  "ollama": "http://127.0.0.1:11434",
+  "endpoint": "/api/embed",
+  "model": "nomic-embed-text:latest",
+  "expected_digest_prefix": "0a109f422b47",
+  "configs": {"clustering": "clustering: ", "search_query": "search_query: "},
+  "primary_config": "clustering",
+  "thresholds": {"from": 0.5, "to": 1.0, "step": 0.01},
+  "selection_rule": "On dev only: the smallest threshold with zero wrong hits in categories direction, negation, plan_amount, identifier, time and unrelated. If none below 1.00 has zero, the threshold maximizing (correct hits - those wrong hits), ties to the higher threshold. whose_account is excluded from selection: identical text cannot be separated by any threshold below 1.00, and it is handled by scope.",
+  "lock": {"dir": "snehalagrawal-ollama.lock", "quiet_s": 60, "server_log": "~/.ollama/logs/server.log"}
+ },
+ "ports": "none: C1-C5 run in one process; C6 talks only to the local Ollama server"
+}

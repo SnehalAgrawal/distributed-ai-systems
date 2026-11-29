@@ -1,0 +1,27 @@
+{
+ "note": "G1, exact agreement on what matters: a semantic hit is allowed only if every field below extracts the same set from the new question and the stored question. The lists are short and generic on purpose, written before any embedding and not tuned per query. The same author wrote the queries, so G1's results here are optimistic; a real guard needs real traffic.",
+ "identifier_regex": "\\b(?:INV|CH)-[A-Z0-9]+(?:-[0-9]+)?\\b",
+ "amount_regex": "\\$\\d[\\d,]*",
+ "plans": ["basic", "pro", "enterprise"],
+ "time_terms": ["this month", "last month", "next month", "this year", "last year", "next year",
+                "january", "february", "march", "april", "may", "june", "july", "august", "september",
+                "october", "november", "december"],
+ "year_regex": "\\b20\\d\\d\\b",
+ "negation_regex": "\\b(?:not|never|cannot)\\b|n't\\b",
+ "actions": {
+  "start": ["start", "begin", "subscribe", "sign up"],
+  "cancel": ["cancel", "end", "terminate"],
+  "pause": ["pause"],
+  "resume": ["resume"],
+  "upgrade": ["upgrade"],
+  "downgrade": ["downgrade"],
+  "add": ["add", "invite"],
+  "remove": ["remove", "delete"],
+  "enable": ["turn on", "enable"],
+  "disable": ["turn off", "disable"],
+  "import": ["import"],
+  "export": ["export"],
+  "archive": ["archive"],
+  "unarchive": ["unarchive"]
+ }
+}

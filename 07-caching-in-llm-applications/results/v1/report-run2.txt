@@ -1,0 +1,68 @@
+run 20261129T070232Z; reportable (code frozen, all scenarios, isolation matched)
+
+PASS  C1 published snippet: True False False False
+PASS  C1 key prefixes: resp:v1:acme:shared: / resp:v1:acme:u_42:
+PASS  C1 every input changes the key: tenant_id, user_id, model, prompt_version, params, tools_version, index_version, question
+PASS  C1 same-question variants hit: [True, True, True, True]
+PASS  C1 punctuation variants miss: [True, True, True]
+PASS  C1 refuses an empty tenant: True
+
+PASS  C2 full: hits [2, 11], wrong none, model calls 9/11
+PASS  C2 no_tenant: hits [2, 3, 6, 9, 11], wrong {'3': ['tenant'], '6': ['tenant'], '9': ['tenant']}, model calls 6/11
+PASS  C2 no_user: hits [2, 5, 11], wrong {'5': ['user']}, model calls 8/11
+PASS  C2 no_prompt: hits [2, 8, 11], wrong {'8': ['prompt']}, model calls 8/11
+PASS  C2 alias: hits [2, 10, 11], wrong {'10': ['model'], '11': ['model']}, model calls 8/11
+PASS  C2 no_index: hits [2, 7, 11], wrong {'7': ['index']}, model calls 8/11
+PASS  C2 off: hits [], wrong none, model calls 11/11
+PASS  C2e eval through cache, full: 0/6 from cache, 6/6 graded as the new prompt
+PASS  C2e eval through cache, no_prompt: 6/6 from cache, 0/6 graded as the new prompt
+PASS  C2e eval through cache, off: 0/6 from cache, 6/6 graded as the new prompt
+
+PASS  C3a with_caller: tool calls 2, another customer's list served 0
+PASS  C3a no_caller: tool calls 1, another customer's list served 1
+PASS  C3b ttl300: tool calls 2, stale 3/5 (t0:none t120:none* t125:none* t240:none* t420:approved; * = stale)
+PASS  C3b ttl300_evict: tool calls 3, stale 1/5 (t0:none t120:pending t125:pending t240:pending* t420:approved; * = stale)
+PASS  C3b ttl60_evict: tool calls 4, stale 0/5 (t0:none t120:pending t125:pending t240:approved t420:approved; * = stale)
+PASS  C3b no_cache: tool calls 5, stale 0/5 (t0:none t120:pending t125:pending t240:approved t420:approved; * = stale)
+PASS  C3c error_as_empty: tool calls 1, 'no invoices were found' 3/3, 'couldn't check' 0/3
+PASS  C3c negative_ttl: tool calls 2, 'no invoices were found' 0/3, 'couldn't check' 1/3
+PASS  C3c no_error_cache: tool calls 2, 'no invoices were found' 0/3, 'couldn't check' 1/3
+PASS  C3d run scope: billing reads 3 scoped vs 5 uncached; read after own write: pending INV-1003
+
+PASS  C4a no coalescing: 105 model calls for 6000 requests; [290,300) 0, [300,304) 40, [300,310) 54, peak concurrent 40
+PASS  C4a coalescing: 22 model calls, 83 waited; [300,310) 11, peak concurrent 8
+PASS  C4b none: 100 threads: model calls 100, served 100, errors 0
+PASS  C4b single_flight: 100 threads: model calls 1, served 100, errors 0
+PASS  C4b single_flight_leader_fails_share_error: 100 threads: model calls 1, served 0, errors 100
+PASS  C4b single_flight_leader_fails_reelect: 100 threads: model calls 2, served 99, errors 1
+
+PASS  C5 anthropic_5m/stable_first/busy: writes 1, reads 359, uncached 0; cached part x0.10319, whole input x0.21015
+PASS  C5 anthropic_5m/timestamp_on_top/busy: writes 360, reads 0, uncached 0; cached part x1.25, whole input x1.22018
+PASS  C5 anthropic_5m/short/busy: writes 0, reads 0, uncached 360; cached part x1.0, whole input x1.0
+PASS  C5 anthropic_5m/stable_first/sparse: writes 24, reads 0, uncached 0; cached part x1.25, whole input x1.22018
+PASS  C5 anthropic_1h/stable_first/sparse: writes 1, reads 23, uncached 0; cached part x0.17917, whole input x0.27706
+PASS  C5 openai_30m_refresh/stable_first/sparse: writes 1, reads 23, uncached 0; cached part x0.14792, whole input x0.24954
+PASS  C5 openai_30m_norefresh/stable_first/sparse: writes 12, reads 12, uncached 0; cached part x0.675, whole input x0.71376
+PASS  C5 anthropic_5m/stable_first/batch_at_once: writes 5000, reads 0, uncached 0; cached part x1.25, whole input x1.22018
+PASS  C5 anthropic_5m/stable_first/batch_c50: writes 50, reads 4950, uncached 0; cached part x0.1115, whole input x0.21747
+PASS  C5 anthropic_5m/stable_first/batch_warm_first: writes 1, reads 4999, uncached 0; cached part x0.10023, whole input x0.20754
+
+PASS  P6.1 [clustering] dev no separating threshold: highest wrong contrast 0.997028 vs lowest paraphrase 0.764577
+PASS  P6.1 [clustering] test no separating threshold: highest wrong contrast 0.989879 vs lowest paraphrase 0.749152
+PASS  P6.2 [clustering] whose_account: similarity to own text min 1.0; wrong at every threshold <= 0.99: True
+PASS  P6.6 [clustering] scope by user (construction): whose_account wrong hits [0, 0]
+PASS  P6.1 [search_query] dev no separating threshold: highest wrong contrast 0.991383 vs lowest paraphrase 0.663957
+PASS  P6.1 [search_query] test no separating threshold: highest wrong contrast 0.95123 vs lowest paraphrase 0.6615
+PASS  P6.2 [search_query] whose_account: similarity to own text min 1.0; wrong at every threshold <= 0.99: True
+PASS  P6.6 [search_query] scope by user (construction): whose_account wrong hits [0, 0]
+PASS  P6.3 test at the dev threshold: wrong hits outside whose_account 22, paraphrase recall 0.925
+PASS  P6.4 unrelated hits on test: 1/20
+FAIL  P6.5 G1 removes identifier, plan_amount, time wrong hits: G1 wrong hits: direction 0, negation 0, plan_amount 0, identifier 0, time 1, whose_account 4, unrelated 1; paraphrase recall 0.825
+PASS  P6.7 personal entries served to another customer: shared 4, curated only 0
+C6 model nomic-embed-text:latest digest 0a109f422b47, Ollama 0.40.19; isolation: server log during the run {'GET /api/tags': 1, 'GET /api/version': 1, 'POST /api/embed': 5}; expected {'POST /api/embed': 5, 'GET /api/tags': 1, 'GET /api/version': 1}; matches
+C6 [clustering] threshold chosen on dev: 0.82 (no zero-wrong threshold below 1.00 on dev; maximized correct - wrong)
+   dev: correct hits 40, paraphrase recall 0.975, wrong hits 28 (direction 5/5, negation 4/4, plan_amount 5/7, identifier 5/5, time 5/5, whose_account 4/4, unrelated 0/20)
+   test: correct hits 39, paraphrase recall 0.925, wrong hits 26 (direction 5/5, negation 4/4, plan_amount 3/5, identifier 5/5, time 4/5, whose_account 4/4, unrelated 1/20)
+C6 [search_query] threshold chosen on dev: 0.78 (no zero-wrong threshold below 1.00 on dev; maximized correct - wrong)
+   dev: correct hits 38, paraphrase recall 0.925, wrong hits 24 (direction 3/5, negation 4/4, plan_amount 4/7, identifier 4/5, time 5/5, whose_account 4/4, unrelated 0/20)
+   test: correct hits 34, paraphrase recall 0.8, wrong hits 20 (direction 2/5, negation 4/4, plan_amount 3/5, identifier 4/5, time 3/5, whose_account 4/4, unrelated 0/20)

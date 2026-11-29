@@ -1,0 +1,4 @@
+PASS  C1-C5 identical across 3 runs: 024e4a41bd8547a2
+PASS  P6.8 [clustering] similarity digests identical: c43860e9d733286d; vector digests identical
+PASS  P6.8 [search_query] similarity digests identical: 2236522686e8490d; vector digests identical
+PASS  C6 analysis identical: dce63bd0f27b33d0

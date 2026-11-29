@@ -1,0 +1,81 @@
+{
+ "note": "Frozen with PROTOCOL.md. report.py checks each one; a miss is reported as FAIL and never adjusted after the run.",
+ "c1": {
+  "published_snippet_prints": "True False False False",
+  "base_key_prefix": "resp:v1:acme:shared:",
+  "user_key_prefix": "resp:v1:acme:u_42:",
+  "every_field_change_changes_key": true,
+  "same_question_variants_hit": [true, true, true, true],
+  "different_question_variants_miss": [true, true, true],
+  "refuses_empty_tenant": true
+ },
+ "c2": {
+  "designs": {
+   "full": {"hits": [2, 11], "wrong": {}, "model_calls": 9},
+   "no_tenant": {"hits": [2, 3, 6, 9, 11], "wrong": {"3": ["tenant"], "6": ["tenant"], "9": ["tenant"]}, "model_calls": 6},
+   "no_user": {"hits": [2, 5, 11], "wrong": {"5": ["user"]}, "model_calls": 8},
+   "no_prompt": {"hits": [2, 8, 11], "wrong": {"8": ["prompt"]}, "model_calls": 8},
+   "alias": {"hits": [2, 10, 11], "wrong": {"10": ["model"], "11": ["model"]}, "model_calls": 8},
+   "no_index": {"hits": [2, 7, 11], "wrong": {"7": ["index"]}, "model_calls": 8},
+   "off": {"hits": [], "wrong": {}, "model_calls": 11}
+  },
+  "eval": {
+   "full": {"cache_hits": 0, "graded_as_new_prompt": 6},
+   "no_prompt": {"cache_hits": 6, "graded_as_new_prompt": 0},
+   "off": {"cache_hits": 0, "graded_as_new_prompt": 6}
+  }
+ },
+ "c3": {
+  "invoices_caller": {
+   "with_caller": {"tool_calls": 2, "served_another_customers_list": 0},
+   "no_caller": {"tool_calls": 1, "served_another_customers_list": 1}
+  },
+  "refund_staleness": {
+   "ttl300": {"tool_calls": 2, "stale_answers": 3},
+   "ttl300_evict": {"tool_calls": 3, "stale_answers": 1},
+   "ttl60_evict": {"tool_calls": 4, "stale_answers": 0},
+   "no_cache": {"tool_calls": 5, "stale_answers": 0}
+  },
+  "negative_cache": {
+   "error_as_empty": {"tool_calls": 1, "no_invoices_found_replies": 3},
+   "negative_ttl": {"tool_calls": 2, "no_invoices_found_replies": 0},
+   "no_error_cache": {"tool_calls": 2, "no_invoices_found_replies": 0}
+  },
+  "run_scope": {"scoped_reads": 3, "uncached_reads": 5, "last_status_after_own_write": "pending"}
+ },
+ "c4": {
+  "release": {
+   "no_coalescing": {"calls_290_300_max": 2, "calls_300_304_min": 30},
+   "coalescing": {"calls_290_300_max": 2, "calls_300_310_max": 11, "model_calls": 22}
+  },
+  "coalesce": {
+   "none": {"model_calls": 100, "served": 100, "errors": 0},
+   "single_flight": {"model_calls": 1, "served": 100, "errors": 0},
+   "single_flight_leader_fails_share_error": {"model_calls": 1, "served": 0, "errors": 100},
+   "single_flight_leader_fails_reelect": {"model_calls": 2, "served": 99, "errors": 1}
+  }
+ },
+ "c5": [
+  {"case": ["anthropic_5m", "stable_first", "busy"], "writes": 1, "reads": 359, "uncached": 0, "prefix_multiplier": 0.10319},
+  {"case": ["anthropic_5m", "timestamp_on_top", "busy"], "writes": 360, "reads": 0, "uncached": 0, "prefix_multiplier": 1.25},
+  {"case": ["anthropic_5m", "short", "busy"], "writes": 0, "reads": 0, "uncached": 360, "prefix_multiplier": 1.0},
+  {"case": ["anthropic_5m", "stable_first", "sparse"], "writes": 24, "reads": 0, "uncached": 0, "prefix_multiplier": 1.25},
+  {"case": ["anthropic_1h", "stable_first", "sparse"], "writes": 1, "reads": 23, "uncached": 0, "prefix_multiplier": 0.17917},
+  {"case": ["openai_30m_refresh", "stable_first", "sparse"], "writes": 1, "reads": 23, "uncached": 0, "prefix_multiplier": 0.14792},
+  {"case": ["openai_30m_norefresh", "stable_first", "sparse"], "writes": 12, "reads": 12, "uncached": 0, "prefix_multiplier": 0.675},
+  {"case": ["anthropic_5m", "stable_first", "batch_at_once"], "writes": 5000, "reads": 0, "uncached": 0, "prefix_multiplier": 1.25},
+  {"case": ["anthropic_5m", "stable_first", "batch_c50"], "writes": 50, "reads": 4950, "uncached": 0, "prefix_multiplier": 0.1115},
+  {"case": ["anthropic_5m", "stable_first", "batch_warm_first"], "writes": 1, "reads": 4999, "uncached": 0, "prefix_multiplier": 0.10023}
+ ],
+ "c6": {
+  "P6.1": "For each config and split, the highest similarity of a contrast query (direction, negation, plan_amount, identifier, time) whose answer is not its entry's is above the lowest paraphrase similarity: no threshold separates them.",
+  "P6.2": "Every whose_account query has similarity >= 0.999 to its own text, and in the shared cache every one is a wrong hit at every threshold <= 0.99, in both configs.",
+  "P6.3": "Primary config, test split, at the threshold chosen on dev: wrong hits outside whose_account >= 1, or paraphrase recall <= 0.5.",
+  "P6.4": "Primary config, test split, at the chosen threshold: unrelated hits <= 2 of 20.",
+  "P6.5": "Primary config, test split, at the chosen threshold, with G1: zero wrong hits in identifier, plan_amount and time.",
+  "P6.6": "Scoped by user (construction): zero whose_account wrong hits, both splits, both configs.",
+  "P6.7": "Primary config, test split, at the chosen threshold: the shared cache serves a personal entry to another customer >= 4 times; the curated-only cache 0 times (construction).",
+  "P6.8": "Three reported runs give identical similarity digests for both configs.",
+  "no_prediction": "Which config does better, and how many direction/negation wrong hits G1 leaves."
+ }
+}

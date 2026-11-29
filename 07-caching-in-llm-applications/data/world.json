@@ -1,0 +1,83 @@
+{
+ "note": "Fictional fixtures written for this demo: two tenants (companies that use the support assistant) and their customers. Not any real company's policy. Amounts in US dollars.",
+ "tenants": {
+  "acme": {
+   "help_center": {
+    "kb-2026-11-20": {
+     "hc-cancel": "You can cancel from the account page at any time. Your workspace stays active until the end of the period you paid for.",
+     "hc-upgrade": "Open the account page, choose Change plan and pick Pro. You pay the difference for the rest of the current period.",
+     "hc-pro-price": "Pro costs $25 per month, or $250 per year billed annually.",
+     "hc-members": "Go to Settings > Members > Invite and enter their email. Pro includes 10 members; Basic includes 3.",
+     "hc-export": "Settings > Workspace > Export creates a ZIP of all projects; the download link arrives by email within an hour.",
+     "hc-password": "On the sign-in page choose Forgot password; the reset link is valid for 30 minutes."
+    },
+    "kb-2026-11-24": {
+     "hc-cancel": "Go to Settings > Billing > Cancel plan. Your workspace stays active until the end of the period you paid for.",
+     "hc-upgrade": "Open the account page, choose Change plan and pick Pro. You pay the difference for the rest of the current period.",
+     "hc-pro-price": "Pro costs $25 per month, or $250 per year billed annually.",
+     "hc-members": "Go to Settings > Members > Invite and enter their email. Pro includes 10 members; Basic includes 3.",
+     "hc-export": "Settings > Workspace > Export creates a ZIP of all projects; the download link arrives by email within an hour.",
+     "hc-password": "On the sign-in page choose Forgot password; the reset link is valid for 30 minutes."
+    }
+   },
+   "users": {
+    "u_42": {
+     "invoices": [
+      {"id": "INV-1001", "amount": 25, "month": "August"},
+      {"id": "INV-1002", "amount": 25, "month": "September"},
+      {"id": "INV-1003", "amount": 25, "month": "October"},
+      {"id": "INV-1004", "amount": 25, "month": "November"}
+     ],
+     "refund": {"status": "pending", "invoice": "INV-1002", "date": "November 27"}
+    },
+    "u_7": {
+     "invoices": [
+      {"id": "INV-2001", "amount": 10, "month": "August"},
+      {"id": "INV-2002", "amount": 10, "month": "September"}
+     ],
+     "refund": {"status": "none"}
+    }
+   }
+  },
+  "globex": {
+   "help_center": {
+    "kb-2026-11-20": {
+     "hc-cancel": "Ask an admin to open Admin > Subscription > End subscription. Refunds are possible within 14 days of a charge.",
+     "hc-upgrade": "Admins can switch to Pro under Admin > Subscription; Pro costs $30 per month.",
+     "hc-pro-price": "Pro costs $30 per month; there is no annual plan.",
+     "hc-members": "Admins add people under Admin > People. Every plan includes unlimited members.",
+     "hc-export": "Exports are run by support: email support@globex.example and allow two business days.",
+     "hc-password": "Use the Reset password link in the sign-in email; the link is valid for 24 hours."
+    },
+    "kb-2026-11-24": {
+     "hc-cancel": "Ask an admin to open Admin > Subscription > End subscription. Refunds are possible within 14 days of a charge.",
+     "hc-upgrade": "Admins can switch to Pro under Admin > Subscription; Pro costs $30 per month.",
+     "hc-pro-price": "Pro costs $30 per month; there is no annual plan.",
+     "hc-members": "Admins add people under Admin > People. Every plan includes unlimited members.",
+     "hc-export": "Exports are run by support: email support@globex.example and allow two business days.",
+     "hc-password": "Use the Reset password link in the sign-in email; the link is valid for 24 hours."
+    }
+   },
+   "users": {
+    "u_42": {
+     "invoices": [
+      {"id": "INV-G-311", "amount": 30, "month": "November"}
+     ],
+     "refund": {"status": "approved", "invoice": "INV-G-311", "date": "November 20"}
+    }
+   }
+  }
+ },
+ "intents": {
+  "_note": "The application routes a question by keywords (first match wins). Help-center intents are shared within a tenant (user not in the key); account intents are scoped to the user.",
+  "order": ["refund_status", "invoices", "cancel", "upgrade", "pro_price", "members", "export", "password"],
+  "refund_status": {"route": "account", "tool": "get_refund_status", "keywords": ["status of my refund", "refund status", "my refund"]},
+  "invoices": {"route": "account", "tool": "get_invoices", "keywords": ["my invoices", "invoice list"]},
+  "cancel": {"route": "help_center", "article": "hc-cancel", "keywords": ["cancel"]},
+  "upgrade": {"route": "help_center", "article": "hc-upgrade", "keywords": ["upgrade"]},
+  "pro_price": {"route": "help_center", "article": "hc-pro-price", "keywords": ["cost", "price"]},
+  "members": {"route": "help_center", "article": "hc-members", "keywords": ["team member", "invite"]},
+  "export": {"route": "help_center", "article": "hc-export", "keywords": ["export"]},
+  "password": {"route": "help_center", "article": "hc-password", "keywords": ["password"]}
+ }
+}
